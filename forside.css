@@ -162,3 +162,5 @@
     .hjem .side{--luft:12px}
     .hjem .side .f-linje{width:min(12em,var(--maks,12em))}
   }
+  /* slagordet står alltid samlet på sin egen linje */
+  .f-linje .slagord{display:block;white-space:nowrap}
