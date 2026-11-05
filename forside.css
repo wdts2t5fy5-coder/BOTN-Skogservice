@@ -1,50 +1,104 @@
-  /* Forsiden: Jotax (skog) til venstre, Jotax Studio til høyre, delt av en skrå kløft
-     som i merket. Bygger på styles.css. */
+  /* Forsiden: merket står stort og skrått midt på skjermen, dreid så de ytre skrå kantene på
+     venstre halvdel (nede) og høyre halvdel (oppe) står loddrett. Kløften mellom halvdelene er skillet:
+     venstre halvdel er Jotax (skog), høyre er Jotax Studio. Bygger på styles.css. */
 
-  /* --x er hvor kløften står midt på skjermen. Registrert, så den kan gli når man holder musa over en side */
-  @property --x{syntax:'<percentage>';inherits:true;initial-value:55%}
+  @property --rot{syntax:'<angle>';inherits:true;initial-value:55.86deg}
+  @property --skyv-l{syntax:'<length-percentage>';inherits:true;initial-value:0%}
+  @property --skyv-r{syntax:'<length-percentage>';inherits:true;initial-value:0%}
+  .hjem{--rot:55.86deg;--skyv-l:0%;--skyv-r:0%;--str:min(66vh,50vw);--rom:clamp(24px,5.5vw,96px);position:relative;height:100vh;height:100svh;min-height:620px;max-height:1150px;overflow:hidden;background:#0A0806;color:var(--bein)}
 
-  .split{--x:55%;--d:9svh;--g:6px;--rom:clamp(24px,5vw,80px);position:relative;height:100vh;height:100svh;min-height:600px;max-height:1100px;overflow:hidden;background:#0B0907;transition:--x .8s cubic-bezier(.2,.7,.2,1);scroll-margin-top:0}
-  .flate{position:absolute;inset:0;overflow:hidden;color:var(--bein)}
-  /* kløften heller som de skrå kantene i merket, men brattere, så begge sider får plass */
-  .f-skog{background:var(--skog);clip-path:polygon(0 0,calc(var(--x) + var(--d) - var(--g)) 0,calc(var(--x) - var(--d) - var(--g)) 100%,0 100%)}
-  .f-studio{background:#11161B;clip-path:polygon(calc(var(--x) + var(--d) + var(--g)) 0,100% 0,100% 100%,calc(var(--x) - var(--d) + var(--g)) 100%)}
+  /* bakgrunnsbildene fyller hver sin halvdel av skjermen, delt langs kløften gjennom midten.
+     Skillelinja går gjennom midten med samme vinkel som merket (--rot), så den følger med når merket rettes opp.
+     --skyv-l og --skyv-r flytter skillet sidelengs i overgangen til undersidene */
+  .bak{position:absolute;inset:0;display:block}
+  .bak img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .8s ease,transform 1.4s cubic-bezier(.2,.7,.2,1)}
+  .bak-l{--skyv:var(--skyv-l);clip-path:polygon(calc(50% + 3000px * sin(var(--rot)) + var(--skyv)) calc(50% - 3000px * cos(var(--rot))),calc(50% - 3000px * sin(var(--rot)) + var(--skyv)) calc(50% + 3000px * cos(var(--rot))),calc(50% - 3000px * sin(var(--rot)) - 4000px * cos(var(--rot))) calc(50% + 3000px * cos(var(--rot)) - 4000px * sin(var(--rot))),calc(50% + 3000px * sin(var(--rot)) - 4000px * cos(var(--rot))) calc(50% - 3000px * cos(var(--rot)) - 4000px * sin(var(--rot))))}
+  .bak-r{--skyv:var(--skyv-r);clip-path:polygon(calc(50% + 3000px * sin(var(--rot)) + var(--skyv)) calc(50% - 3000px * cos(var(--rot))),calc(50% - 3000px * sin(var(--rot)) + var(--skyv)) calc(50% + 3000px * cos(var(--rot))),calc(50% - 3000px * sin(var(--rot)) + 4000px * cos(var(--rot))) calc(50% + 3000px * cos(var(--rot)) + 4000px * sin(var(--rot))),calc(50% + 3000px * sin(var(--rot)) + 4000px * cos(var(--rot))) calc(50% - 3000px * cos(var(--rot)) + 4000px * sin(var(--rot))))}
+  .bak-l img{object-position:30% 50%;filter:sepia(.25) saturate(.8) brightness(.78)}
+  .bak-r img{object-position:70% 50%;filter:brightness(.95)}
+  .slor{position:absolute;inset:0;pointer-events:none}
+  .bak-l .slor{background:radial-gradient(70% 70% at 10% 25%,rgba(20,16,13,.62),rgba(20,16,13,0) 70%)}
+  .bak-r .slor{background:radial-gradient(70% 70% at 90% 78%,rgba(11,14,18,.62),rgba(11,14,18,0) 70%)}
 
-  /* bakgrunnsbildene: bytt img/forside-skog.jpg og img/forside-studio.jpg */
-  .f-bilde{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.2;transform:scale(1.04);transition:opacity .8s ease,transform 1.4s cubic-bezier(.2,.7,.2,1)}
-  .f-skog .f-bilde{object-position:30% 50%;filter:sepia(.3) saturate(.75) brightness(.9)}
-  .f-studio .f-bilde{object-position:70% 50%}
-  .f-slor{position:absolute;inset:0;pointer-events:none}
-  .f-skog .f-slor{background:linear-gradient(0deg,rgba(20,16,13,.9) 0%,rgba(20,16,13,.35) 40%,rgba(20,16,13,.15) 100%),radial-gradient(90% 70% at 20% 0%,rgba(210,154,104,.12),rgba(210,154,104,0) 60%)}
-  .f-studio .f-slor{background:linear-gradient(0deg,rgba(11,14,18,.92) 0%,rgba(11,14,18,.4) 40%,rgba(11,14,18,.15) 100%),radial-gradient(90% 70% at 80% 0%,rgba(141,181,200,.12),rgba(141,181,200,0) 60%)}
+  /* scenen: merket i full størrelse, dreid. Bredden følger merkets proporsjoner */
+  .scene{position:absolute;left:50%;top:50%;height:var(--str);aspect-ratio:376.4/389.2;transform:translate(-50%,-50%) rotate(var(--rot));pointer-events:none}
+  /* hver halvdel har sin egen boks (161 av 376,4 i bredden), så den kan gli over til ikonet på undersiden */
+  .halv{position:absolute;top:0;height:100%;width:42.77%;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+  .halv-l{left:0}
+  .halv-r{left:57.23%}
+  .halv svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  /* når siden lastes, glir halvdelene rolig inn mot hverandre. Bare bevegelse, ikke gjennomsiktighet, så glasset er glass hele veien */
+  .halv-l{animation:inn-l 2.2s cubic-bezier(.22,.61,.36,1) .15s backwards}
+  .halv-r{animation:inn-r 2.2s cubic-bezier(.22,.61,.36,1) .15s backwards}
+  @keyframes inn-l{from{transform:translateX(-16px)}}
+  @keyframes inn-r{from{transform:translateX(16px)}}
 
-  .f-innhold{position:absolute;z-index:2;bottom:clamp(56px,10vh,120px);display:grid;gap:18px;justify-items:start}
-  .f-skog .f-innhold{left:var(--rom);right:calc(100% - var(--x) + clamp(36px,4vw,72px))}
-  .f-studio .f-innhold{left:calc(var(--x) + clamp(36px,4vw,72px));right:var(--rom)}
-  .f-merke{width:30px;height:72px;fill:currentColor;color:var(--rust-lys)}
-  .f-studio .f-merke{color:#8DB5C8}
-  .f-navn{margin:0;font-family:"Montserrat",var(--body);font-weight:600;font-size:clamp(30px,3.6vw,54px);line-height:1;letter-spacing:.16em;text-transform:uppercase;margin-right:-.16em}
-  .f-navn span{color:#8DB5C8}
-  .f-linje{max-width:24em;font-size:clamp(17px,1.4vw,20px);line-height:1.55;color:rgba(241,233,218,.9)}
-  /* hele flaten er en lenke; kløften klipper bort det som er utenfor, også klikkflaten */
-  a.flate{text-decoration:none}
-  a.flate:focus-visible{outline:none}
-  a.flate:focus-visible .f-knapp{outline:2px solid var(--bein);outline-offset:4px}
-  .f-knapp{margin-top:6px}
-  .f-knapp span{transition:transform .3s ease}
-  .flate:hover .f-knapp span{transform:translateX(4px)}
-  .f-studio .btn-rust{background:#2F5568;border-color:#2F5568}
-  .f-studio .btn-rust:hover,.f-studio:hover .btn-rust{background:#3A6880;border-color:#3A6880}
-  .f-skog:hover .btn-rust{background:var(--rust-hover);border-color:var(--rust-hover)}
+  /* glasset: sløret, lysere utgave av bildet bak, med en lys kant og et skjær over */
+  .skygge path{fill:rgba(0,0,0,.22);filter:blur(14px);transform:translate(0,6px)}
+  /* klart glass: bakgrunnen synes tydelig gjennom, med et svakt skjær og en skarp, lys kant */
+  .glass{position:absolute;top:0;left:0;height:100%;width:100%;-webkit-backdrop-filter:blur(2px) saturate(1.15) brightness(1.1);backdrop-filter:blur(2px) saturate(1.15) brightness(1.1)}
+  .halv-l .glass{background:linear-gradient(200deg,rgba(255,240,220,.16) 0%,rgba(255,240,220,.04) 38%,rgba(255,240,220,.02) 62%,rgba(255,240,220,.08) 100%);
+    clip-path:polygon(98.02% 0.02%,19.88% 21.92%,0.06% 27.67%,0.06% 43.85%,1.04% 44.20%,33.86% 36.72%,34.25% 36.52%,34.52% 33.75%,61.65% 26.55%,65.29% 25.66%,65.84% 25.88%,65.60% 73.72%,63.40% 73.31%,34.48% 65.48%,34.25% 61.35%,6.37% 55.12%,2.18% 54.25%,0.46% 54.19%,0.02% 54.41%,0.06% 72.42%,48.76% 86.32%,83.78% 96.08%,98.68% 99.99%,99.54% 99.90%,99.98% 99.39%,100.01% 0.25%,99.39% 0.00%)}
+  .halv-r .glass{background:linear-gradient(200deg,rgba(170,205,230,.22) 0%,rgba(170,205,230,.1) 38%,rgba(170,205,230,.07) 62%,rgba(170,205,230,.14) 100%);
+    clip-path:polygon(0.62% 0.04%,0.00% 0.28%,0.01% 99.13%,0.21% 99.69%,1.74% 99.94%,47.80% 87.29%,100.00% 72.30%,100.00% 54.39%,99.23% 54.13%,95.96% 54.59%,65.56% 61.35%,64.96% 65.56%,39.87% 72.43%,33.88% 73.94%,33.42% 73.78%,33.50% 25.76%,33.85% 25.61%,40.81% 27.37%,65.12% 33.84%,65.12% 36.44%,65.51% 36.75%,90.06% 42.43%,99.07% 44.26%,100.00% 43.86%,100.00% 27.61%,54.86% 14.70%,2.05% 0.06%)}
+  .kant path{fill:none;stroke:rgba(255,255,255,.8);stroke-width:1.6;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+  .halv-l .kant path{stroke:rgba(255,240,225,.88)}
+  .halv-r .kant path{stroke:rgba(214,236,248,.8)}
+  .hjem:has(.lenke-l:focus-visible) .halv-l .kant path,.hjem:has(.lenke-r:focus-visible) .halv-r .kant path{stroke:#fff;stroke-width:2.5}
 
-  /* PC: siden man peker på blir litt bredere og viser bildet sitt */
-  @media (hover:hover) and (min-width:761px){
-    .split:has(.f-skog:hover),.split:has(.f-skog:focus-visible){--x:61%}
-    .split:has(.f-studio:hover),.split:has(.f-studio:focus-visible){--x:48%}
-    .flate:hover .f-bilde,.flate:focus-visible .f-bilde{opacity:.62;transform:none}
+  /* tekst og knapper: Jotax oppe til venstre, Studio nede til høyre */
+  /* navnet til venstre og beskrivelsen til høyre for det. Jotax oppe til venstre, Jotax Studio nede til høyre.
+     --nfs er størrelsen på navnet, --tfs og --tlh størrelse og linjehøyde på beskrivelsen */
+  /* --luft er avstanden fra bunnen av merket til toppen av versalene i teksten */
+  .side{--luft:clamp(20px,1.8vw,30px);--nfs:clamp(30px,3.3vw,50px);--tfs:clamp(15px,1.12vw,17px);--tlh:1.5;position:absolute;z-index:2;pointer-events:none;display:grid;justify-items:start;color:var(--bein)}
+  .side-l{left:var(--rom);top:clamp(120px,17vh,180px)}
+  .side-r{right:var(--rom);bottom:clamp(72px,12vh,140px);justify-items:end;text-align:right}
+  .side-r .f-navn{justify-items:end}
+  .side-l .s-merke{color:var(--rust-lys)}
+  .side-r .s-merke{color:#8DB5C8}
+  .side-r .f-linje{margin-top:calc(var(--luft) - var(--opp) - var(--nfs) * .1415)}
+  .f-navn{grid-row:1;margin:0;font-family:"Montserrat",var(--body);font-weight:600;font-size:var(--nfs);line-height:1;letter-spacing:.16em;text-transform:uppercase;text-shadow:0 2px 24px rgba(6,8,7,.5)}
+  /* logohalvdelen står foran ordet på samme linje. Hos Studio kommer STUDIO på linjen under */
+  .f-navn{display:grid;row-gap:.2em;justify-items:start}
+  .f-rad{display:flex;align-items:center;gap:.42em}
+  .f-navn .ord{margin-right:-.16em}
+  .f-navn .tillegg{color:#A9CADB}
+  .s-merke{width:.5em;height:1.2em;fill:currentColor}
+  /* PC: beskrivelsen står under merket. Mobil: merket til venstre og beskrivelsen til høyre, trappet ned.
+     På mobil flukter toppen av versalene i teksten med bunnen av merket, på PC er det litt luft imellom.
+     Versalene i Karla starter (lh/2 − 0,2925) av tekstens størrelse ned i linja, så teksten trekkes opp så mye.
+     Hos Jotax er logohalvdelen nederst i merket. Hos Studio er det grunnlinja i STUDIO, som står 0,1415 av navnets størrelse over bunnen av raden */
+  .f-linje{--opp:calc(var(--tfs) * (var(--tlh) / 2 - .2925));grid-row:2;width:17em;font-size:var(--tfs);line-height:var(--tlh);margin-top:calc(var(--luft) - var(--opp));color:rgba(241,233,218,.94);text-shadow:0 1px 16px rgba(6,8,7,.7)}
+  .glass{pointer-events:auto;cursor:pointer}
+  .glass:focus{outline:none}
+
+  /* PC: når man peker på glasshalvdelen, lyser siden opp, og glasshalvdelen glir litt ut fra kløften */
+  @media (hover:hover){
+    .hjem:has(.lenke-l:hover,.lenke-l:focus-visible) .bak-l img{filter:sepia(.15) saturate(.95) brightness(.95);transform:scale(1.02)}
+    .hjem:has(.lenke-r:hover,.lenke-r:focus-visible) .bak-r img{filter:brightness(1.12);transform:scale(1.02)}
+    .hjem:has(.lenke-l:hover,.lenke-l:focus-visible) .halv-l{transform:translateX(-10px)}
+    .hjem:has(.lenke-r:hover,.lenke-r:focus-visible) .halv-r{transform:translateX(10px)}
   }
 
-  .ned{position:absolute;z-index:3;left:50%;bottom:18px;transform:translateX(-50%);font:600 11px/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:rgba(230,220,202,.7);text-decoration:none;padding:8px}
+  /* ---------- overgang når man velger en side ----------
+     1. Merket og skillet mellom bakgrunnene rettes opp sammen (0–0,65 s).
+     2. Merket blir stående rett i et sekund.
+     3. Merket tones ut, og den andre siden glir ut av skjermen sammen med skillet (1,65–2,25 s).
+     4. Undersiden åpnes, og logohalvdelen tegnes opp der som en skisse */
+  .hjem{--gli:cubic-bezier(.65,0,.3,1)}
+  .hjem.gar{--rot:0deg;transition:--rot .65s var(--gli),--skyv-l .6s var(--gli) 1.65s,--skyv-r .6s var(--gli) 1.65s}
+  .hjem.gar.gar-r{--skyv-r:-100%}
+  .hjem.gar.gar-l{--skyv-l:100%}
+  .hjem.gar .halv{transform:none;opacity:0;transition:opacity .5s ease 1.65s,transform .6s var(--gli) 1.65s}
+  .hjem.gar.gar-r .halv-l{transform:translateX(-110vw)}
+  .hjem.gar.gar-l .halv-r{transform:translateX(110vw)}
+  .hjem.gar .bak{transition:transform .6s var(--gli) 1.65s}
+  .hjem.gar .bak img{transform:none}
+  .hjem.gar.gar-r .bak-l{transform:translateX(-100%)}
+  .hjem.gar.gar-l .bak-r{transform:translateX(100%)}
+  .hjem.gar .side,.hjem.gar .ned{opacity:0;transform:translateY(10px);transition:opacity .45s ease,transform .45s ease}
+
+  .ned{position:absolute;z-index:3;left:var(--rom);bottom:22px;font:600 11px/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:rgba(230,220,202,.7);text-decoration:none;padding:8px 0}
   .ned:hover{color:var(--bein)}
 
   /* ---------- felles: hvem, hvor og kontakt ---------- */
@@ -60,17 +114,27 @@
   .felles-side .portrett{max-width:300px;justify-self:start}
   .felles-side .contact-val{font-size:clamp(21px,2.2vw,28px)}
 
-  /* ---------- mobil: flatene stables, kløften blir en skrå linje ---------- */
-  @media (max-width:760px){
-    .split{--s:13vw;height:auto;min-height:0;max-height:none;display:grid}
-    .flate{position:relative;inset:auto;display:grid;align-content:end}
-    .f-skog{min-height:62svh;padding:104px 20px calc(var(--s) + 34px);clip-path:polygon(0 0,100% 0,100% calc(100% - var(--s)),0 100%)}
-    .f-studio{min-height:54svh;margin-top:calc(-1 * var(--s));padding:calc(var(--s) + 40px) 20px 64px;clip-path:polygon(0 calc(var(--s) + var(--g)),100% var(--g),100% 100%,0 100%)}
-    .f-innhold,.f-skog .f-innhold,.f-studio .f-innhold{position:relative;inset:auto;left:auto;right:auto;bottom:auto}
-    .f-bilde{opacity:.34;transform:none}
-    .f-merke{width:24px;height:58px}
-    .f-knapp{width:100%}
+  /* ---------- høy og smal skjerm: samme vinkel, merket fyller bredden. Jotax øverst, Studio nederst ---------- */
+  /* smal PC og nettbrett på tvers: litt mindre merke, så teksten i hjørnene går klar av glasset */
+  @media (max-width:1200px){
+    .hjem{--str:min(60vh,44vw)}
+  }
+  @media (max-aspect-ratio:4/5),(max-width:700px){
+    /* merket rekker 0,685 av --str ut fra midten i alle retninger. Med 16 px marg og plass til at
+       halvdelene glir litt ut, holder det seg innenfor skjermen */
+    .hjem{--str:min(calc(73vw - 38px),calc(73vh - 30px))}
+    /* mobil: begge blokkene står til venstre, med merket til venstre og beskrivelsen trappet ned til høyre */
+    .side{--luft:0px;--nfs:clamp(25px,7.2vw,40px);--tfs:13.5px;--tlh:1.4;left:18px;right:16px;width:auto}
+    .side-l{top:104px}
+    .side-r{bottom:68px}
+    .side{grid-template-columns:auto auto;column-gap:12px;justify-items:start;text-align:left}
+    .side-r .f-navn{justify-items:start}
+    .f-navn{grid-column:1}
+    .f-linje{grid-column:2}
+    .f-linje{width:auto;max-width:none}
     .ned{display:none}
+  }
+  @media (max-width:760px){
     .felles,.hvor{grid-template-columns:1fr}
     .felles-side .portrett{max-width:260px;margin-top:0}
   }

@@ -14,8 +14,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=Karla:wght@400;500;600;700&family=Montserrat:wght@600&display=swap" />
-  <link rel="stylesheet" href="/styles.css?v=20261105" />
-  <link rel="stylesheet" href="/forside.css?v=20261105" />
+  <link rel="stylesheet" href="/styles.css?v=20261106d" />
+  <link rel="stylesheet" href="/forside.css?v=20261106d" />
 </head>
 <body>
 <!-- merket, og de to halvdelene hver for seg: venstre er skog, høyre er studio -->
@@ -46,32 +46,45 @@
   </nav>
 </div>
 
-<header class="split" id="top">
+<header class="hjem" id="top">
   <h1 class="sr-only">Jotax og Jotax Studio</h1>
 
-  <a class="flate f-skog" href="/skog/" id="tjenester">
-    <img class="f-bilde" src="/img/forside-skog.jpg" width="1672" height="941" fetchpriority="high" decoding="async" alt="" />
-    <span class="f-slor" aria-hidden="true"></span>
-    <span class="f-innhold">
-      <svg class="f-merke" aria-hidden="true"><use href="#jx-l" /></svg>
-      <span class="f-navn">Jotax</span>
-      <span class="f-linje">Trefelling, vegetasjonsrydding og eiendomsservice. Du peker, jeg feller.</span>
-      <span class="btn btn-rust f-knapp">Til skogen <span aria-hidden="true">→</span></span>
-    </span>
-  </a>
+  <!-- bakgrunnen: hele bildet på hver side, delt på skrå gjennom midten. Bytt img/forside-skog.jpg og img/forside-studio.jpg -->
+  <span class="bak bak-l" aria-hidden="true">
+    <img src="/img/forside-skog.jpg" width="1672" height="941" fetchpriority="high" decoding="async" alt="" />
+    <span class="slor"></span>
+  </span>
+  <span class="bak bak-r" aria-hidden="true">
+    <img src="/img/forside-studio.jpg" width="1600" height="1000" decoding="async" alt="" />
+    <span class="slor"></span>
+  </span>
 
-  <a class="flate f-studio" href="/studio/">
-    <img class="f-bilde" src="/img/forside-studio.jpg" width="1600" height="1000" decoding="async" alt="" />
-    <span class="f-slor" aria-hidden="true"></span>
-    <span class="f-innhold">
-      <svg class="f-merke" aria-hidden="true"><use href="#jx-r" /></svg>
-      <span class="f-navn">Jotax <span>Studio</span></span>
-      <span class="f-linje">Nettsider, IT og administrasjon for småbedrifter. Ryddig, enkelt og forklart.</span>
-      <span class="btn btn-rust f-knapp">Til studioet <span aria-hidden="true">→</span></span>
+  <!-- merket, stort og dreid 56 grader, så de ytre skrå kantene står loddrett. Kløften mellom halvdelene er skillet, halvdelene er glass. Bildene møtes midt i kløften.
+       Glasshalvdelene er lenkene til hver side -->
+  <div class="scene">
+    <span class="halv halv-l">
+      <svg aria-hidden="true" class="skygge" viewBox="337.4 0 161 389.2" preserveAspectRatio="none" focusable="false"><path d="M 495.21,0.07 369.41,85.31 337.49,107.70 337.49,170.66 339.07,172.01 391.91,142.92 392.54,142.12 392.97,131.36 436.66,103.34 442.52,99.85 443.41,100.74 443.02,286.92 439.48,285.34 392.91,254.83 392.54,238.76 347.66,214.53 340.91,211.14 338.14,210.92 337.43,211.78 337.50,281.84 415.91,335.95 472.29,373.96 496.28,389.18 497.66,388.81 498.37,386.84 498.41,0.98 497.41,0.00Z" /></svg>
+      <a class="glass lenke-l" href="/skog/" aria-label="Jotax: trefelling, vegetasjonsrydding og eiendomsservice"></a>
+      <svg aria-hidden="true" class="kant" viewBox="337.4 0 161 389.2" preserveAspectRatio="none" focusable="false"><path d="M 495.21,0.07 369.41,85.31 337.49,107.70 337.49,170.66 339.07,172.01 391.91,142.92 392.54,142.12 392.97,131.36 436.66,103.34 442.52,99.85 443.41,100.74 443.02,286.92 439.48,285.34 392.91,254.83 392.54,238.76 347.66,214.53 340.91,211.14 338.14,210.92 337.43,211.78 337.50,281.84 415.91,335.95 472.29,373.96 496.28,389.18 497.66,388.81 498.37,386.84 498.41,0.98 497.41,0.00Z" /></svg>
     </span>
-  </a>
+    <span class="halv halv-r">
+      <svg aria-hidden="true" class="skygge" viewBox="552.8 0 161 389.2" preserveAspectRatio="none" focusable="false"><path d="M 553.80,0.14 552.81,1.09 552.83,385.80 553.15,387.98 555.61,388.97 629.72,339.72 713.72,281.39 713.72,211.67 712.48,210.67 707.22,212.47 658.31,238.79 657.34,255.16 616.97,281.91 607.32,287.76 606.59,287.16 606.72,100.24 607.28,99.68 618.47,106.54 657.59,131.71 657.60,141.84 658.22,143.04 697.72,165.14 712.22,172.25 713.72,170.69 713.72,107.47 641.08,57.22 556.11,0.24Z" /></svg>
+      <a class="glass lenke-r" href="/studio/" aria-label="Jotax Studio: nettsider, IT og administrasjon"></a>
+      <svg aria-hidden="true" class="kant" viewBox="552.8 0 161 389.2" preserveAspectRatio="none" focusable="false"><path d="M 553.80,0.14 552.81,1.09 552.83,385.80 553.15,387.98 555.61,388.97 629.72,339.72 713.72,281.39 713.72,211.67 712.48,210.67 707.22,212.47 658.31,238.79 657.34,255.16 616.97,281.91 607.32,287.76 606.59,287.16 606.72,100.24 607.28,99.68 618.47,106.54 657.59,131.71 657.60,141.84 658.22,143.04 697.72,165.14 712.22,172.25 713.72,170.69 713.72,107.47 641.08,57.22 556.11,0.24Z" /></svg>
+    </span>
+  </div>
 
-  <a class="ned" href="#om">Hvem står bak</a>
+  <div class="side side-l" aria-hidden="true">
+    <span class="f-navn"><span class="f-rad"><svg class="s-merke" aria-hidden="true"><use href="#jx-l" /></svg><span class="ord">Jotax</span></span></span>
+    <span class="f-linje">Trefelling, vegetasjonsrydding og eiendomsservice. Du peker, jeg feller.</span>
+  </div>
+
+  <div class="side side-r" aria-hidden="true">
+    <span class="f-linje">Nettsider, IT og administrasjon for småbedrifter. Ryddig, enkelt og forklart.</span>
+    <span class="f-navn"><span class="f-rad"><svg class="s-merke" aria-hidden="true"><use href="#jx-r" /></svg><span class="ord">Jotax</span></span><span class="ord tillegg">Studio</span></span>
+  </div>
+
+  <a class="ned" href="#om">Hvem står bak ↓</a>
 </header>
 
 <main>
@@ -125,5 +138,26 @@
 </footer>
 
 <script src="/site.js"></script>
+<script>
+  /* ---------- overgangen fra forsiden til Skog eller Studio ---------- */
+  (function () {
+    const hjem = document.querySelector('.hjem');
+    if (!hjem) return;
+    const rolig = matchMedia('(prefers-reduced-motion: reduce)');
+    const nullstill = () => hjem.classList.remove('gar', 'gar-l', 'gar-r');
+    document.querySelectorAll('.hjem .glass, .bar-links a[href="/skog/"], .bar-links a[href="/studio/"]').forEach((a) => {
+      a.addEventListener('click', (e) => {
+        if (rolig.matches || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        e.preventDefault();
+        if (hjem.classList.contains('gar')) return;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        hjem.classList.add('gar', a.getAttribute('href') === '/skog/' ? 'gar-l' : 'gar-r');
+        setTimeout(() => { location.href = a.href; }, 2250);
+      });
+    });
+    // tilbakeknappen kan vise siden fra hurtiglageret, med overgangen ferdig: start på nytt
+    window.addEventListener('pageshow', (e) => { if (e.persisted) nullstill(); });
+  })();
+</script>
 </body>
 </html>

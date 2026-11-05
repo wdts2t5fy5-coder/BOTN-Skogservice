@@ -28,6 +28,11 @@
     --flate:rgba(230,220,202,.04);
   }
 
+  /* myk overgang mellom sidene i nettlesere som støtter det */
+  @view-transition{navigation:auto}
+  ::view-transition-group(root){animation-duration:.55s}
+  @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+
   *{box-sizing:border-box}
   html{background:var(--fjell);-webkit-text-size-adjust:100%}
   @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
@@ -93,17 +98,21 @@
     background:linear-gradient(180deg,#1b1a17 0%,#2c2a25 45%,#17150f 100%)}
   .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 45%;filter:sepia(.3) saturate(.78) brightness(.94) contrast(1.02);animation:fjord-in 1.4s ease both}
   .hero-veil{position:absolute;inset:0;z-index:1;pointer-events:none;background:
-    linear-gradient(90deg,rgba(20,16,13,.74) 0%,rgba(20,16,13,.34) 46%,rgba(20,16,13,0) 78%),
+    linear-gradient(270deg,rgba(20,16,13,.74) 0%,rgba(20,16,13,.34) 46%,rgba(20,16,13,0) 78%),
     linear-gradient(180deg,rgba(20,16,13,.62) 0%,rgba(20,16,13,0) 26%),
     linear-gradient(0deg,rgba(20,16,13,.92) 0%,rgba(20,16,13,.5) 14%,rgba(20,16,13,0) 42%)}
   @keyframes fjord-in{from{opacity:0;transform:scale(1.05)}to{opacity:1;transform:none}}
 
-  .hero-inner{position:relative;z-index:3;display:grid;gap:clamp(20px,2.6vw,32px);justify-items:start;padding-top:120px;padding-bottom:clamp(64px,8vw,112px)}
+  .hero-inner{position:relative;z-index:3;display:grid;gap:clamp(20px,2.6vw,32px);justify-items:end;text-align:right;padding-top:120px;padding-bottom:clamp(64px,8vw,112px)}
+  /* venstre halvdel av merket, tegnet opp som en skisse */
+  .h-tegn{position:absolute;z-index:2;left:clamp(-40px,4vw,120px);top:50%;height:min(74%,640px);aspect-ratio:161/389;transform:translateY(-52%);overflow:visible;fill:rgba(197,138,88,.04);stroke:var(--rust-lys);stroke-width:1.2;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0;animation:skisse 2.4s cubic-bezier(.5,.1,.2,1) .3s both}
+  .h-tegn use{vector-effect:non-scaling-stroke}
+  @keyframes skisse{from{stroke-dashoffset:1;fill-opacity:0}}
   .hero-eyebrow{margin:0;font:600 12px/1.4 var(--body);letter-spacing:.2em;text-transform:uppercase;color:rgba(230,220,202,.82)}
   .hero-eyebrow a{color:var(--rust-lys);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px}
   .hero h1{margin:0;font-family:var(--display);font-optical-sizing:auto;font-variation-settings:'SOFT' 70,'WONK' 1;font-weight:500;font-size:clamp(56px,10.4vw,150px);line-height:.92;letter-spacing:-.025em;color:var(--bein);text-shadow:0 4px 40px rgba(6,8,7,.4)}
   .hero-ingress{max-width:33em;font-size:clamp(17.5px,1.55vw,21px);line-height:1.6;color:rgba(241,233,218,.94);text-shadow:0 1px 18px rgba(6,8,7,.5)}
-  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
+  .hero-cta{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:12px;margin-top:4px}
   .rise{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
   .rise-2{animation-delay:.2s}.rise-3{animation-delay:.38s}.rise-4{animation-delay:.56s}
   @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -393,6 +402,7 @@
        så den lyse seksjonen ikke stikker fram før man har rullet */
     .hero{min-height:calc(100vh - 12px);min-height:calc(100lvh - 12px)}
     .hero-img{object-position:63% 50%}
+    .h-tegn{height:56%;top:34%;left:-22%;opacity:.3}
     .hero-inner{padding-top:104px}
     .hero-cta .btn{flex:1 1 100%}
     .remse-inner{justify-content:center;text-align:center}
