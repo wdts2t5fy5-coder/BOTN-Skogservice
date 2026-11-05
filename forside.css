@@ -128,18 +128,19 @@
   }
 
   /* ---------- overgang når man velger en side ----------
-     1. Merket og skillet mellom bakgrunnene rettes opp sammen (0–0,65 s).
-     2. Merket blir stående rett i et sekund.
-     3. Merket tones ut, og den andre siden glir ut av skjermen sammen med skillet (1,65–2,25 s).
-     4. Undersiden åpnes, og logohalvdelen tegnes opp der som en skisse */
-  .hjem{--gli:cubic-bezier(.65,0,.3,1)}
-  .hjem.gar{--rot:0deg;transition:--rot .65s var(--gli),--skyv-l .6s var(--gli) 1.65s,--skyv-r .6s var(--gli) 1.65s}
+     1. Merket og skillet mellom bakgrunnene rettes mykt opp sammen (0–1,1 s).
+     2. Straks merket står rett, trekker halvdelen som skal bort rolig ut til siden sammen med skillet (1,1–2,3 s).
+     3. Den valgte halvdelen blir hengende, og toner så ut (2,6–3,1 s). Siden byttes etter 3,15 s (se index.html).
+     4. Undersiden åpnes, og logohalvdelen tegnes opp der */
+  .hjem{--gli:cubic-bezier(.65,0,.3,1);--rett:cubic-bezier(.45,.05,.2,1);--trekk:cubic-bezier(.5,0,.35,1)}
+  .hjem.gar{--rot:0deg;transition:--rot 1.1s var(--rett),--skyv-l 1.2s var(--trekk) 1.1s,--skyv-r 1.2s var(--trekk) 1.1s}
   .hjem.gar.gar-r{--skyv-r:-100%}
   .hjem.gar.gar-l{--skyv-l:100%}
-  .hjem.gar .halv{transform:none;opacity:0;transition:opacity .5s ease 1.65s,transform .6s var(--gli) 1.65s}
+  .hjem.gar .halv{transform:none;opacity:0;transition:opacity .5s ease 2.6s,transform .6s var(--rett)}
+  .hjem.gar.gar-r .halv-l,.hjem.gar.gar-l .halv-r{transition:opacity .3s ease 2.3s,transform 1.2s var(--trekk) 1.1s}
   .hjem.gar.gar-r .halv-l{transform:translateX(-110vw)}
   .hjem.gar.gar-l .halv-r{transform:translateX(110vw)}
-  .hjem.gar .bak{transition:transform .6s var(--gli) 1.65s}
+  .hjem.gar .bak{transition:transform 1.2s var(--trekk) 1.1s}
   .hjem.gar .bak img{transform:none}
   .hjem.gar.gar-r .bak-l{transform:translateX(-100%)}
   .hjem.gar.gar-l .bak-r{transform:translateX(100%)}

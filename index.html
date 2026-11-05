@@ -14,8 +14,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=Karla:wght@400;500;600;700&family=Montserrat:wght@600&display=swap" />
-  <link rel="stylesheet" href="/styles.css?v=20261107m" />
-  <link rel="stylesheet" href="/forside.css?v=20261107m" />
+  <link rel="stylesheet" href="/styles.css?v=20261107n" />
+  <link rel="stylesheet" href="/forside.css?v=20261107n" />
 </head>
 <body>
 <!-- merket, og de to halvdelene hver for seg: venstre er skog, høyre er studio -->
@@ -137,7 +137,7 @@
   </div>
 </footer>
 
-<script src="/site.js?v=20261107m"></script>
+<script src="/site.js?v=20261107n"></script>
 <script>
   /* ---------- overgangen fra forsiden til Skog eller Studio ---------- */
   (function () {
@@ -152,7 +152,7 @@
         if (hjem.classList.contains('gar')) return;
         window.scrollTo({ top: 0, behavior: 'smooth' });
         hjem.classList.add('gar', a.getAttribute('href') === '/skog/' ? 'gar-l' : 'gar-r');
-        setTimeout(() => { location.href = a.href; }, 2250);
+        setTimeout(() => { location.href = a.href; }, 3150);
       });
     });
     // tilbakeknappen kan vise siden fra hurtiglageret, med overgangen ferdig: start på nytt
