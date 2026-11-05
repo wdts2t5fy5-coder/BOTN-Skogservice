@@ -53,7 +53,7 @@
   .side{--luft:clamp(20px,1.8vw,30px);--nfs:clamp(30px,3.3vw,50px);--tfs:clamp(15px,1.12vw,17px);--tlh:1.5;position:absolute;z-index:2;pointer-events:none;display:grid;justify-items:start;color:var(--bein)}
   .side-l{left:var(--rom);top:clamp(120px,17vh,180px)}
   .side-r{right:var(--rom);bottom:clamp(72px,12vh,140px);justify-items:end;text-align:right}
-  .side-r .f-navn{justify-items:end}
+  .side-r .f-navn{justify-items:start;justify-self:end}
   .side-l .s-merke{color:var(--rust-lys)}
   .side-r .s-merke{color:#8DB5C8}
   .side .f-navn:has(.tillegg) + .f-linje,.side-r .f-linje{margin-top:calc(var(--luft) - var(--opp) - var(--nfs) * .1415)}
@@ -62,7 +62,7 @@
   .f-navn{display:grid;row-gap:.2em;justify-items:start}
   .f-rad{display:flex;align-items:center;gap:.42em}
   .f-navn .ord{margin-right:-.16em}
-  .f-navn .tillegg{color:#A9CADB;justify-self:center}
+  .f-navn .tillegg{color:#A9CADB;justify-self:start;margin-left:.92em}  /* starter der JOTAX starter: merket (.5em) og mellomrommet (.42em) stikker frem */
   .side-l .f-navn .tillegg{color:var(--rust-lys)}
   .s-merke{width:.5em;height:1.2em;fill:currentColor}
   /* PC: beskrivelsen står under merket. Mobil: merket til venstre og beskrivelsen til høyre, trappet ned.
