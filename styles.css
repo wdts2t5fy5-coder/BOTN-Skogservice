@@ -21,6 +21,8 @@
     --kant-bredde:1px;
     --kant-skog:#C58A58;
     --kant-studio:#8DB5C8;
+    --tone-skog:rgba(197,138,88,.16);
+    --tone-studio:rgba(141,181,200,.16);
     --rund:8px;               /* felter og knapper */
     --rund-stor:14px;         /* bilder */
     --ujevn:22px 14px 26px 16px;                       /* kort: litt skjevt, som noe som er hogd til */
@@ -129,6 +131,10 @@
   /* den hele kanten fra forsiden glir over i lyskanten */
   .tegning .kant .hel{stroke:currentColor;stroke-width:calc(var(--kb,.62) * 1.6);opacity:0;animation:hel-ut 1.6s ease .5s both}
   .tegning .kant .lys{animation:glass-inn 1.6s ease .5s both}
+  /* glasset kommer farget fra forsiden og klarner */
+  .h-glass{animation:tone-ut 1.6s ease .5s both;--tone:var(--tone-skog)}
+  .s-glass{animation:tone-ut 1.6s ease .5s both;--tone:var(--tone-studio)}
+  @keyframes tone-ut{from{background-color:var(--tone)}}
   @keyframes hel-ut{from{opacity:.95}}
   @keyframes glass-inn{from{opacity:0}}
   .hero-eyebrow{margin:0;font:600 12px/1.4 var(--body);letter-spacing:.2em;text-transform:uppercase;color:rgba(230,220,202,.82)}
