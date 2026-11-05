@@ -116,8 +116,18 @@
   /* venstre halvdel av merket, tegnet opp som en skisse */
   /* merkehalvdelen på undersidene ligger nøyaktig der den stoppet på forsiden etter opprettingen: samme størrelse (--str),
      midt i en skjermhøyde som forsidens topp, og med venstre eller høyre halvdel der den var i hele merket */
-  .tegning{--str:min(128vh,104vw);--sw:calc(var(--str) * 376.4 / 389.2);position:absolute;top:calc(clamp(620px,100svh,1150px) / 2);height:var(--str);aspect-ratio:161/389.2;transform:translateY(-50%);pointer-events:none}
-  @media (max-aspect-ratio:4/5),(max-width:700px){.tegning{--str:min(150vw,96vh)}}
+  .hero,.s-hero{--str:min(128vh,104vw);--sw:calc(var(--str) * 376.4 / 389.2);--glipe:clamp(28px,3.5vw,64px);--marg:clamp(20px,4.5vw,72px)}
+  .tegning{position:absolute;top:calc(clamp(620px,100svh,1150px) / 2);height:var(--str);aspect-ratio:161/389.2;transform:translateY(-50%);pointer-events:none}
+  @media (max-aspect-ratio:4/5),(max-width:700px){.hero,.s-hero{--str:min(150vw,96vh)}}
+  /* teksten og knappene står ved siden av glasset, aldri over det. Skog: til høyre for halvdelen. Overskriften krymper med plassen (cqi) */
+  .hero .hero-inner{max-width:none;padding-inline:0;margin-left:calc(50% - var(--sw) / 2 + var(--sw) * .4277 + var(--glipe));margin-right:var(--marg);container-type:inline-size}
+  .hero .hero-inner h1{font-size:min(clamp(56px,10.4vw,150px),19cqi)}
+  /* mobil: glasset fyller toppen, teksten kommer under det */
+  @media (max-aspect-ratio:4/5),(max-width:700px){
+    .hero{align-items:start}
+    .hero .hero-inner{margin-inline:18px;padding-top:calc(clamp(620px,100svh,1150px) / 2 + var(--str) / 2 + 28px);justify-items:start;text-align:left}
+    .hero .hero-cta{justify-content:flex-start}
+  }
   .h-tegn{z-index:2;left:calc(50% - var(--sw) / 2)}
   /* samme klare glass og lyse kant som på forsiden: kanten tegnes først, så kommer glasset */
   .h-tegn > *{position:absolute;inset:0;width:100%;height:100%;overflow:visible}

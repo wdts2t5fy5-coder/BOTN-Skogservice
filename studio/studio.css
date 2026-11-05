@@ -48,6 +48,14 @@
   .s-ingress{max-width:34em;font-size:clamp(17.5px,1.55vw,21px);line-height:1.6;color:rgba(232,236,236,.9)}
   .s-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
   .s-cta .btn-rust{color:#F1F4F4}
+  /* teksten og knappene står til venstre for glasshalvdelen, aldri over den */
+  .s-hero .s-hero-inner{max-width:none;padding-inline:0;margin-left:var(--marg);margin-right:calc(50% + var(--sw) / 2 - var(--sw) * .5723 + var(--glipe));container-type:inline-size}
+  .s-hero .s-hero-inner h1{font-size:min(clamp(50px,8.4vw,124px),12.5cqi)}
+  @media (max-aspect-ratio:4/5),(max-width:700px){
+    .s-hero{align-items:start}
+    .s-hero .s-hero-inner{margin-inline:18px;padding-top:calc(clamp(620px,100svh,1150px) / 2 + var(--str) / 2 + 28px)}
+    .s-hero .s-hero-inner h1{font-size:clamp(44px,12vw,64px)}
+  }
 
   /* ---------- om studio ---------- */
   .s-om{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(36px,6vw,96px);align-items:start}
