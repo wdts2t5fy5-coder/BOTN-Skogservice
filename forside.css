@@ -45,7 +45,7 @@
   .halv-l .kant path{stroke:var(--kant-skog)}
   .halv-r .kant path{stroke:var(--kant-studio)}
   /* en svak glød som sakte går rundt ytterlinjen, hele tiden. --kb (fra site.js) gir 1px uansett størrelse */
-  .kant .glod{vector-effect:none;stroke-width:calc(var(--kb,.6) * 2.2);stroke-linecap:round;stroke-dasharray:.42 .58;opacity:.75;animation:glod 30s linear infinite}
+  .kant .glod{vector-effect:none;stroke-width:calc(var(--kb,.6) * 2.2);stroke-linecap:round;stroke-dasharray:.84 .16;opacity:.75;animation:glod 30s linear infinite}
   /* bare glød og glass: den faste kantlinjen vises bare ved tastaturfokus */
   .kant path:not(.glod){stroke:transparent}
   .halv-l .kant .glod{stroke:var(--kant-skog);filter:drop-shadow(0 0 3px var(--kant-skog))}
