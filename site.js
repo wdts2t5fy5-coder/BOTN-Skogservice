@@ -80,10 +80,10 @@
 
 /* opptegningen av merket: hold streken på 1px selv om tegningen skaleres */
 (() => {
-  const svgs = document.querySelectorAll('.tegning .kant');
+  const svgs = document.querySelectorAll('.tegning .kant, .hjem .kant');
   if (!svgs.length) return;
   const sett = () => svgs.forEach((s) => {
-    const k = s.getBoundingClientRect().height / s.viewBox.baseVal.height;
+    const k = s.clientHeight / s.viewBox.baseVal.height;
     if (k > 0) s.style.setProperty('--kb', (1 / k).toFixed(3));
   });
   sett();
