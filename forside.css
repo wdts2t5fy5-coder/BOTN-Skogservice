@@ -1,0 +1,76 @@
+  /* Forsiden: Jotax (skog) til venstre, Jotax Studio til høyre, delt av en skrå kløft
+     som i merket. Bygger på styles.css. */
+
+  /* --x er hvor kløften står midt på skjermen. Registrert, så den kan gli når man holder musa over en side */
+  @property --x{syntax:'<percentage>';inherits:true;initial-value:55%}
+
+  .split{--x:55%;--d:9svh;--g:6px;--rom:clamp(24px,5vw,80px);position:relative;height:100vh;height:100svh;min-height:600px;max-height:1100px;overflow:hidden;background:#0B0907;transition:--x .8s cubic-bezier(.2,.7,.2,1);scroll-margin-top:0}
+  .flate{position:absolute;inset:0;overflow:hidden;color:var(--bein)}
+  /* kløften heller som de skrå kantene i merket, men brattere, så begge sider får plass */
+  .f-skog{background:var(--skog);clip-path:polygon(0 0,calc(var(--x) + var(--d) - var(--g)) 0,calc(var(--x) - var(--d) - var(--g)) 100%,0 100%)}
+  .f-studio{background:#11161B;clip-path:polygon(calc(var(--x) + var(--d) + var(--g)) 0,100% 0,100% 100%,calc(var(--x) - var(--d) + var(--g)) 100%)}
+
+  /* bakgrunnsbildene: bytt img/forside-skog.jpg og img/forside-studio.jpg */
+  .f-bilde{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.2;transform:scale(1.04);transition:opacity .8s ease,transform 1.4s cubic-bezier(.2,.7,.2,1)}
+  .f-skog .f-bilde{object-position:30% 50%;filter:sepia(.3) saturate(.75) brightness(.9)}
+  .f-studio .f-bilde{object-position:70% 50%}
+  .f-slor{position:absolute;inset:0;pointer-events:none}
+  .f-skog .f-slor{background:linear-gradient(0deg,rgba(20,16,13,.9) 0%,rgba(20,16,13,.35) 40%,rgba(20,16,13,.15) 100%),radial-gradient(90% 70% at 20% 0%,rgba(210,154,104,.12),rgba(210,154,104,0) 60%)}
+  .f-studio .f-slor{background:linear-gradient(0deg,rgba(11,14,18,.92) 0%,rgba(11,14,18,.4) 40%,rgba(11,14,18,.15) 100%),radial-gradient(90% 70% at 80% 0%,rgba(141,181,200,.12),rgba(141,181,200,0) 60%)}
+
+  .f-innhold{position:absolute;z-index:2;bottom:clamp(56px,10vh,120px);display:grid;gap:18px;justify-items:start}
+  .f-skog .f-innhold{left:var(--rom);right:calc(100% - var(--x) + clamp(36px,4vw,72px))}
+  .f-studio .f-innhold{left:calc(var(--x) + clamp(36px,4vw,72px));right:var(--rom)}
+  .f-merke{width:30px;height:72px;fill:currentColor;color:var(--rust-lys)}
+  .f-studio .f-merke{color:#8DB5C8}
+  .f-navn{margin:0;font-family:"Montserrat",var(--body);font-weight:600;font-size:clamp(30px,3.6vw,54px);line-height:1;letter-spacing:.16em;text-transform:uppercase;margin-right:-.16em}
+  .f-navn span{color:#8DB5C8}
+  .f-linje{max-width:24em;font-size:clamp(17px,1.4vw,20px);line-height:1.55;color:rgba(241,233,218,.9)}
+  /* hele flaten er en lenke; kløften klipper bort det som er utenfor, også klikkflaten */
+  a.flate{text-decoration:none}
+  a.flate:focus-visible{outline:none}
+  a.flate:focus-visible .f-knapp{outline:2px solid var(--bein);outline-offset:4px}
+  .f-knapp{margin-top:6px}
+  .f-knapp span{transition:transform .3s ease}
+  .flate:hover .f-knapp span{transform:translateX(4px)}
+  .f-studio .btn-rust{background:#2F5568;border-color:#2F5568}
+  .f-studio .btn-rust:hover,.f-studio:hover .btn-rust{background:#3A6880;border-color:#3A6880}
+  .f-skog:hover .btn-rust{background:var(--rust-hover);border-color:var(--rust-hover)}
+
+  /* PC: siden man peker på blir litt bredere og viser bildet sitt */
+  @media (hover:hover) and (min-width:761px){
+    .split:has(.f-skog:hover),.split:has(.f-skog:focus-visible){--x:61%}
+    .split:has(.f-studio:hover),.split:has(.f-studio:focus-visible){--x:48%}
+    .flate:hover .f-bilde,.flate:focus-visible .f-bilde{opacity:.62;transform:none}
+  }
+
+  .ned{position:absolute;z-index:3;left:50%;bottom:18px;transform:translateX(-50%);font:600 11px/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:rgba(230,220,202,.7);text-decoration:none;padding:8px}
+  .ned:hover{color:var(--bein)}
+
+  /* ---------- felles: hvem, hvor og kontakt ---------- */
+  .felles{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(40px,7vw,110px);align-items:start}
+  .felles-tekst{display:grid;gap:22px}
+  .felles-tekst p{max-width:56ch}
+  .felles-tekst h2{margin-bottom:6px}
+  .hvor{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,40px);margin:18px 0 0}
+  .hvor div{display:grid;gap:6px;align-content:start;padding-top:18px;border-top:1px solid var(--line)}
+  .hvor dt{font:700 11.5px/1.3 var(--body);letter-spacing:.15em;text-transform:uppercase;color:var(--accent)}
+  .hvor dd{margin:0}
+  .felles-side{display:grid;gap:clamp(28px,4vw,44px);scroll-margin-top:90px}
+  .felles-side .portrett{max-width:300px;justify-self:start}
+  .felles-side .contact-val{font-size:clamp(21px,2.2vw,28px)}
+
+  /* ---------- mobil: flatene stables, kløften blir en skrå linje ---------- */
+  @media (max-width:760px){
+    .split{--s:13vw;height:auto;min-height:0;max-height:none;display:grid}
+    .flate{position:relative;inset:auto;display:grid;align-content:end}
+    .f-skog{min-height:62svh;padding:104px 20px calc(var(--s) + 34px);clip-path:polygon(0 0,100% 0,100% calc(100% - var(--s)),0 100%)}
+    .f-studio{min-height:54svh;margin-top:calc(-1 * var(--s));padding:calc(var(--s) + 40px) 20px 64px;clip-path:polygon(0 calc(var(--s) + var(--g)),100% var(--g),100% 100%,0 100%)}
+    .f-innhold,.f-skog .f-innhold,.f-studio .f-innhold{position:relative;inset:auto;left:auto;right:auto;bottom:auto}
+    .f-bilde{opacity:.34;transform:none}
+    .f-merke{width:24px;height:58px}
+    .f-knapp{width:100%}
+    .ned{display:none}
+    .felles,.hvor{grid-template-columns:1fr}
+    .felles-side .portrett{max-width:260px;margin-top:0}
+  }

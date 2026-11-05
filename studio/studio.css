@@ -1,0 +1,110 @@
+  /* Jotax Studio: samme merke, skrift og oppbygging som skogsiden, men kjøligere.
+     Fargene byttes her, så alt i styles.css som bruker dem følger med. */
+  :root.studio{
+    --fjell:#0F1317;          /* blåsvart, som fjorden en kveld i november */
+    --fjell-2:#161C22;
+    --skog:#18212A;
+    --rust:#2F5568;           /* knapper */
+    --rust-hover:#3A6880;
+    --rust-lys:#8DB5C8;       /* aksent på mørk grunn */
+    --taake:#8E989F;
+    --bg:var(--fjell);
+    --muted:#A3AAAD;
+    --line:rgba(214,226,232,.13);
+    --accent:var(--rust-lys);
+    --flate:rgba(214,226,232,.04);
+  }
+  .studio .g-fjell{--muted:#A3AAAD;--line:rgba(214,226,232,.13);--flate:rgba(214,226,232,.04)}
+  .studio .g-skog{--muted:#AEB8BE;--line:rgba(214,226,232,.15);--accent:#9CC2D4;--flate:rgba(214,226,232,.05)}
+  .studio .g-bein{--accent:#2A5164}
+  .studio .bar.solid,.studio .bar.apen{background:rgba(15,19,23,.88)}
+  .studio .bar-links{background:var(--fjell)}
+  @media (min-width:981px){.studio .bar-links{background:none}}
+  .studio .sec.g-fjell{background-image:radial-gradient(130% 75% at 50% 0%,rgba(141,181,200,.07),rgba(141,181,200,0) 62%)}
+  .studio .sec.g-skog{background-image:radial-gradient(120% 80% at 78% 0%,rgba(141,181,200,.09),rgba(141,181,200,0) 60%)}
+  .studio .sec.g-bein{background-image:radial-gradient(100% 65% at 0% 0%,rgba(47,85,104,.06),rgba(47,85,104,0) 58%)}
+  .studio .foot{background-image:radial-gradient(90% 120% at 50% 100%,rgba(141,181,200,.06),rgba(141,181,200,0) 62%)}
+  .ordmerke .tillegg{color:var(--rust-lys)}
+
+  /* ---------- toppen: rutenett og høyre halvdel av merket, tegnet som en skisse ---------- */
+  .s-hero{position:relative;display:grid;align-items:end;min-height:clamp(600px,92vh,920px);min-height:clamp(600px,92svh,920px);overflow:hidden;background:var(--fjell);
+    background-image:
+      radial-gradient(70% 60% at 78% 30%,rgba(141,181,200,.13),rgba(141,181,200,0) 70%),
+      linear-gradient(rgba(141,181,200,.055) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(141,181,200,.055) 1px,transparent 1px);
+    background-size:auto,48px 48px,48px 48px;background-position:0 0,-1px -1px,-1px -1px}
+  .s-hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,var(--fjell) 0%,rgba(15,19,23,0) 38%)}
+  .s-tegn{position:absolute;z-index:0;right:clamp(-40px,4vw,120px);top:50%;height:min(74%,640px);aspect-ratio:161/389;transform:translateY(-52%);overflow:visible;fill:rgba(141,181,200,.035);stroke:var(--rust-lys);stroke-width:1.2;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0;vector-effect:non-scaling-stroke;animation:skisse 2.4s cubic-bezier(.5,.1,.2,1) .3s both}
+  .s-tegn use{vector-effect:non-scaling-stroke}
+  @keyframes skisse{from{stroke-dashoffset:1;fill-opacity:0}}
+  /* målestreker rundt halvdelen, som i en arbeidstegning */
+  .s-maal{position:absolute;z-index:0;right:clamp(-40px,4vw,120px);top:50%;height:min(74%,640px);aspect-ratio:161/389;transform:translateY(-52%);pointer-events:none}
+  .s-maal::before,.s-maal::after{content:"";position:absolute;border:0 dashed rgba(141,181,200,.35)}
+  .s-maal::before{left:-28px;top:0;bottom:0;border-left-width:1px}
+  .s-maal::after{left:0;right:0;bottom:-28px;border-bottom-width:1px}
+  .s-hero-inner{position:relative;z-index:2;display:grid;gap:clamp(20px,2.6vw,30px);justify-items:start;padding-top:130px;padding-bottom:clamp(64px,8vw,112px)}
+  .s-hero h1{margin:0;font-family:var(--display);font-optical-sizing:auto;font-variation-settings:'SOFT' 40,'WONK' 0;font-weight:450;font-size:clamp(50px,8.4vw,124px);line-height:.95;letter-spacing:-.03em;max-width:9.5em}
+  .s-hero h1 span{color:var(--rust-lys)}
+  .s-ingress{max-width:34em;font-size:clamp(17.5px,1.55vw,21px);line-height:1.6;color:rgba(232,236,236,.9)}
+  .s-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
+  .s-cta .btn-rust{color:#F1F4F4}
+
+  /* ---------- om studio ---------- */
+  .s-om{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(36px,6vw,96px);align-items:start}
+  .s-om-tekst{display:grid;gap:20px}
+  .s-om-tekst p{max-width:56ch}
+  .s-om .fakta{grid-template-columns:1fr;margin:0;gap:0}
+  .s-om .fakta div{grid-template-columns:minmax(120px,170px) minmax(0,1fr);gap:8px 24px;padding-block:20px 22px;align-items:baseline}
+  .s-om .fakta dt{font-size:clamp(24px,2.4vw,32px);color:var(--accent)}
+
+  /* ---------- tjenestene: tre rader med nummer, tekst og liste ---------- */
+  .rader{display:grid;margin:0;padding:0;list-style:none;border-bottom:1px solid var(--line)}
+  .rad{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(20px,5vw,80px);padding-block:clamp(40px,5vw,72px);border-top:1px solid var(--line);scroll-margin-top:80px}
+  .rad-hode{display:grid;gap:14px;align-content:start}
+  .rad-nr{font:500 12px/1 var(--mono);letter-spacing:.08em;color:var(--accent)}
+  .rad h3{font-size:clamp(32px,3.8vw,52px);line-height:1.02;letter-spacing:-.02em}
+  .rad-ikon{width:56px;height:56px;fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-top:10px}
+  .rad-tekst{display:grid;gap:22px;align-content:start}
+  .rad-tekst > p{max-width:58ch;font-size:clamp(17px,1.4vw,19.5px)}
+  .punkter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin:0;padding:0;list-style:none}
+  .punkter li{position:relative;padding:12px 0 12px 22px;border-top:1px solid var(--line);color:var(--muted)}
+  .punkter li::before{content:"";position:absolute;left:0;top:1.35em;width:9px;height:1px;background:var(--accent)}
+  .merknad{font-size:14.5px;color:var(--muted);max-width:60ch}
+
+  /* nettsider jeg har laget */
+  .arbeid{display:grid;gap:14px;margin-top:8px}
+  .arbeid-tittel{font:700 11.5px/1.3 var(--body);letter-spacing:.15em;text-transform:uppercase;color:var(--accent)}
+  .arbeid-liste{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+  .arbeid-kort{position:relative;display:grid;gap:6px;align-content:start;height:100%;padding:18px 18px 20px;border:1px solid var(--line);border-radius:var(--rund-stor);background:var(--flate);text-decoration:none;color:var(--fg);transition:border-color .25s ease,background-color .25s ease,transform .25s ease}
+  .arbeid-kort:hover{border-color:var(--accent);background:rgba(141,181,200,.07);transform:translateY(-2px)}
+  .arbeid-kort b{font-family:var(--display);font-variation-settings:'SOFT' 40;font-weight:500;font-size:21px;line-height:1.2}
+  .arbeid-kort span{font-size:14px;color:var(--muted)}
+  .arbeid-kort .domene{font:500 12px/1.4 var(--mono);color:var(--accent);margin-top:6px}
+  .arbeid-kort .domene::after{content:" ↗"}
+
+  /* ---------- slik jobber jeg ---------- */
+  .studio .steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+  /* ---------- kontakt ---------- */
+  .s-kontakt{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(36px,6vw,96px);align-items:end}
+  .s-kontakt .sec-head{margin-bottom:0}
+
+  @media (max-width:980px){
+    .s-om,.rad,.s-kontakt{grid-template-columns:1fr}
+    .rad{gap:18px}
+    .rad-ikon{display:none}
+    .arbeid-liste{grid-template-columns:1fr}
+    .s-tegn,.s-maal{opacity:.45;right:-14%}
+    .studio .steps{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    .punkter{grid-template-columns:1fr}
+    .s-om .fakta div{grid-template-columns:1fr}
+    .s-hero-inner{padding-top:110px}
+    .s-cta .btn{flex:1 1 100%}
+    .s-tegn,.s-maal{height:56%;top:34%;right:-22%;opacity:.22}
+  }
+  /* smale telefoner: STUDIO legger seg i små bokstaver under JOTAX, så toppmenyen får plass */
+  @media (max-width:480px){
+    .ordmerke .tillegg{display:block;margin-top:5px;font-size:10px;letter-spacing:.62em;margin-right:-.62em}
+  }

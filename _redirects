@@ -1,24 +1,28 @@
+# Skogsiden flyttet fra forsiden til /skog/ i november 2026. Forsiden er nå delt mellom Jotax og Jotax Studio.
+/galleri /skog/galleri 301
+/galleri.html /skog/galleri 301
+
 # Gamle adresser fra FjordFix-nettstedet. fjordfix.no og fjordfix.com viser nå denne siden,
 # og lenker fra Google og andre steder skal lande riktig i stedet for på en feilside.
-/kontakt /#kontakt 301
-/kontakt.html /#kontakt 301
-/takk /#kontakt 301
-/takk.html /#kontakt 301
-/priser /#kontakt 301
-/priser.html /#kontakt 301
-/tjenester /#tjenester 301
-/tjenester.html /#tjenester 301
-/vedlikehold /#tjenester 301
-/vedlikehold.html /#tjenester 301
-/om-fjordfix /#om 301
-/om-fjordfix.html /#om 301
-/tidsplan / 301
-/tidsplan.html / 301
-/personvern / 301
-/personvern.html / 301
-/nn/galleri /galleri 301
-/nn/galleri.html /galleri 301
-/en/galleri /galleri 301
-/en/galleri.html /galleri 301
-/nn/* / 301
-/en/* / 301
+/kontakt /skog/#kontakt 301
+/kontakt.html /skog/#kontakt 301
+/takk /skog/#kontakt 301
+/takk.html /skog/#kontakt 301
+/priser /skog/#kontakt 301
+/priser.html /skog/#kontakt 301
+/tjenester /skog/#tjenester 301
+/tjenester.html /skog/#tjenester 301
+/vedlikehold /skog/#tjenester 301
+/vedlikehold.html /skog/#tjenester 301
+/om-fjordfix /skog/#om 301
+/om-fjordfix.html /skog/#om 301
+/tidsplan /skog/ 301
+/tidsplan.html /skog/ 301
+/personvern /skog/ 301
+/personvern.html /skog/ 301
+/nn/galleri /skog/galleri 301
+/nn/galleri.html /skog/galleri 301
+/en/galleri /skog/galleri 301
+/en/galleri.html /skog/galleri 301
+/nn/* /skog/ 301
+/en/* /skog/ 301
