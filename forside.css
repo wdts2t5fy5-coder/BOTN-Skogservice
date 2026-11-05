@@ -44,14 +44,23 @@
   .kant path{fill:none;stroke:rgba(255,255,255,.8);stroke-width:var(--kant-bredde);stroke-linejoin:round;vector-effect:non-scaling-stroke}
   .halv-l .kant path{stroke:var(--kant-skog)}
   .halv-r .kant path{stroke:var(--kant-studio)}
-  /* en svak glød som sakte går rundt ytterlinjen, hele tiden. --kb (fra site.js) gir 1px uansett størrelse */
-  .kant .glod{vector-effect:none;stroke-width:calc(var(--kb,.6) * 2.2);stroke-linecap:round;stroke-dasharray:.84 .16;opacity:.75;animation:glod 30s linear infinite}
-  /* bare glød og glass: den faste kantlinjen vises bare ved tastaturfokus */
+  /* streken som hele tiden tegner seg rundt ytterlinjen: fem lag med felles front, så den er solid der den går og visner ut i halen.
+     Ett omløp tar 30s; hvert lag forskyves med (0,84 - lengden) × 30s. --kb (fra site.js) gir riktig tykkelse uansett størrelse */
+  .kant .glod{vector-effect:none;stroke-width:calc(var(--kb,.6) * 1.6);stroke-linecap:round;opacity:.42;animation:glod 30s linear infinite}
+  .kant .g1{stroke-dasharray:.168 .832;animation-delay:-20.16s}
+  .kant .g2{stroke-dasharray:.336 .664;animation-delay:-15.12s}
+  .kant .g3{stroke-dasharray:.504 .496;animation-delay:-10.08s}
+  .kant .g4{stroke-dasharray:.672 .328;animation-delay:-5.04s}
+  .kant .g5{stroke-dasharray:.84 .16;animation-delay:0s}
+  .halv-r .kant .g1{animation-delay:-35.16s}
+  .halv-r .kant .g2{animation-delay:-30.12s}
+  .halv-r .kant .g3{animation-delay:-25.08s}
+  .halv-r .kant .g4{animation-delay:-20.04s}
+  .halv-r .kant .g5{animation-delay:-15s}
+  /* bare streken og glasset: den faste kantlinjen vises bare ved tastaturfokus */
   .kant path:not(.glod){stroke:transparent}
-  .halv-l .kant .glod{stroke:var(--kant-skog);filter:drop-shadow(0 0 3px var(--kant-skog))}
-  .halv-r .kant .glod{stroke:var(--kant-studio);filter:drop-shadow(0 0 3px var(--kant-studio));animation-delay:-15s}
   @keyframes glod{from{stroke-dashoffset:0}to{stroke-dashoffset:-1}}
-  @media (prefers-reduced-motion:reduce){.kant .glod{stroke-dasharray:none;opacity:.45}}
+  @media (prefers-reduced-motion:reduce){.kant .glod{stroke-dasharray:none;opacity:.12}}
   .hjem:has(.lenke-l:focus-visible) .halv-l .kant path,.hjem:has(.lenke-r:focus-visible) .halv-r .kant path{stroke:#fff;stroke-width:2.5}
 
   /* tekst og knapper: Jotax oppe til venstre, Studio nede til høyre */
