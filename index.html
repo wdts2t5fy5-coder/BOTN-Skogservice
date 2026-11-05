@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=Karla:wght@400;500;600;700&family=Montserrat:wght@600&display=swap" />
   <link rel="stylesheet" href="/styles.css?v=20261107x" />
-  <link rel="stylesheet" href="/forside.css?v=20261107y" />
+  <link rel="stylesheet" href="/forside.css?v=20261107za" />
 </head>
 <body>
 <!-- merket, og de to halvdelene hver for seg: venstre er skog, høyre er studio -->
@@ -227,9 +227,18 @@
       cx /= 3 * A; cy /= 3 * A;
       hjem.style.setProperty('--l-x', cx + 'px'); hjem.style.setProperty('--l-y', cy + 'px');
       hjem.style.setProperty('--r-x', (B - cx) + 'px'); hjem.style.setProperty('--r-y', (H - cy) + 'px');
+      // beskrivelsen starter under J-en i JOTAX (Skog) og S-en i STUDIO
+      [['.side-l', '.f-rad .ord'], ['.side-r', '.tillegg']].forEach(([side, ord]) => {
+        const el = hjem.querySelector(side), o = el && el.querySelector(ord);
+        if (!o) return;
+        const venstre = o.getBoundingClientRect().left;
+        el.style.setProperty('--inn', (venstre - el.getBoundingClientRect().left) + 'px');
+        el.style.setProperty('--maks', Math.max(160, B - venstre - 18) + 'px'); // minst 18 px luft til høyre kant
+      });
     };
     plasser();
     addEventListener('resize', plasser);
+    if (document.fonts) document.fonts.ready.then(plasser);
 
     // tilbakeknappen kan vise siden fra hurtiglageret, med overgangen ferdig: start på nytt
     window.addEventListener('pageshow', (e) => { if (e.persisted) nullstill(); });
