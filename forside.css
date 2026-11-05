@@ -2,10 +2,10 @@
      venstre halvdel (nede) og høyre halvdel (oppe) står loddrett. Kløften mellom halvdelene er skillet:
      venstre halvdel er Jotax (skog), høyre er Jotax Studio. Bygger på styles.css. */
 
-  @property --rot{syntax:'<angle>';inherits:true;initial-value:55.86deg}
+  @property --rot{syntax:'<angle>';inherits:true;initial-value:45deg}
   @property --skyv-l{syntax:'<length-percentage>';inherits:true;initial-value:0%}
   @property --skyv-r{syntax:'<length-percentage>';inherits:true;initial-value:0%}
-  .hjem{--rot:55.86deg;--skyv-l:0%;--skyv-r:0%;--str:min(66vh,50vw);--rom:clamp(24px,5.5vw,96px);position:relative;height:100vh;height:100svh;min-height:620px;max-height:1150px;overflow:hidden;background:#0A0806;color:var(--bein)}
+  .hjem{--rot:45deg;--skyv-l:0%;--skyv-r:0%;--str:min(66vh,50vw);--rom:clamp(24px,5.5vw,96px);position:relative;height:100vh;height:100svh;min-height:620px;max-height:1150px;overflow:hidden;background:#0A0806;color:var(--bein)}
 
   /* bakgrunnsbildene fyller hver sin halvdel av skjermen, delt langs kløften gjennom midten.
      Skillelinja går gjennom midten med samme vinkel som merket (--rot), så den følger med når merket rettes opp.
