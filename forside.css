@@ -38,8 +38,8 @@
   /* klart glass: bakgrunnen synes tydelig gjennom, med et svakt skjær og en skarp, lys kant */
   .glass{position:absolute;top:0;left:0;height:100%;width:100%;-webkit-backdrop-filter:var(--glass-filter);backdrop-filter:var(--glass-filter);background:var(--glass-skjaer);background-color:transparent;transition:background-color .6s ease}
   /* bakgrunnen holdes mørk; i stedet farges glasset svakt av kantfargen når man holder over eller har valgt halvdelen */
-  .hjem:has(.lenke-l:hover,.lenke-l:focus-visible) .halv-l .glass,.hjem.gar-l .halv-l .glass{background-color:var(--tone-skog)}
-  .hjem:has(.lenke-r:hover,.lenke-r:focus-visible) .halv-r .glass,.hjem.gar-r .halv-r .glass{background-color:var(--tone-studio)}
+  .hjem:not(.gar):has(.lenke-l:hover,.lenke-l:focus-visible) .halv-l .glass{background-color:var(--tone-skog)}
+  .hjem:not(.gar):has(.lenke-r:hover,.lenke-r:focus-visible) .halv-r .glass{background-color:var(--tone-studio)}
   .halv-l .glass{
     clip-path:polygon(98.02% 0.02%,19.88% 21.92%,0.06% 27.67%,0.06% 43.85%,1.04% 44.20%,33.86% 36.72%,34.25% 36.52%,34.52% 33.75%,61.65% 26.55%,65.29% 25.66%,65.84% 25.88%,65.60% 73.72%,63.40% 73.31%,34.48% 65.48%,34.25% 61.35%,6.37% 55.12%,2.18% 54.25%,0.46% 54.19%,0.02% 54.41%,0.06% 72.42%,48.76% 86.32%,83.78% 96.08%,98.68% 99.99%,99.54% 99.90%,99.98% 99.39%,100.01% 0.25%,99.39% 0.00%)}
   .halv-r .glass{
@@ -55,7 +55,7 @@
   /* bare streken og glasset: den faste kantlinjen vises bare ved tastaturfokus */
   .kant path:not(.glod):not(.runde){stroke:transparent}
   @media (prefers-reduced-motion:reduce){.kant .glod{stroke-dasharray:none;opacity:.03}}
-  .hjem:has(.lenke-l:focus-visible) .halv-l .kant path,.hjem:has(.lenke-r:focus-visible) .halv-r .kant path{stroke:#fff;stroke-width:2.5}
+  .hjem:not(.gar):has(.lenke-l:focus-visible) .halv-l .kant path,.hjem:not(.gar):has(.lenke-r:focus-visible) .halv-r .kant path{stroke:#fff;stroke-width:2.5}
 
   /* tekst og knapper: Jotax oppe til venstre, Studio nede til høyre */
   /* navnet til venstre og beskrivelsen til høyre for det. Jotax oppe til venstre, Jotax Studio nede til høyre.
@@ -85,24 +85,26 @@
 
   /* PC: når man peker på glasshalvdelen, lyser siden opp, og glasshalvdelen glir litt ut fra kløften */
   @media (hover:hover){
-    .hjem:has(.lenke-l:hover,.lenke-l:focus-visible) .halv-l{transform:translateX(-10px)}
-    .hjem:has(.lenke-r:hover,.lenke-r:focus-visible) .halv-r{transform:translateX(10px)}
+    .hjem:not(.gar):has(.lenke-l:hover,.lenke-l:focus-visible) .halv-l{transform:translateX(-10px)}
+    .hjem:not(.gar):has(.lenke-r:hover,.lenke-r:focus-visible) .halv-r{transform:translateX(10px)}
   }
 
   /* ---------- overgang når man velger en side ----------
-     1. Merket og skillet mellom bakgrunnene rettes mykt opp sammen (0–1,1 s).
-     2. Straks merket står rett, trekker halvdelen som skal bort rolig ut til siden sammen med skillet (1,1–2,3 s).
-     3. Den valgte halvdelen blir liggende. Siden byttes etter 2,7 s (se index.html).
+     1. Merket og skillet mellom bakgrunnene rettes mykt opp sammen (0–1,2 s).
+     2. Før opprettingen er helt ferdig, begynner halvdelen som skal bort å trekke ut til siden sammen med skillet,
+        så det blir én sammenhengende bevegelse (0,7–2,0 s).
+     3. Den valgte halvdelen blir liggende. Fargen i glasset fra hover tones bort straks man har trykket. Siden byttes etter 2,5 s (se index.html).
      4. Undersiden åpnes med halvdelen på nøyaktig samme sted, og den hele kanten glir over i lyskanten */
-  .hjem{--gli:cubic-bezier(.65,0,.3,1);--rett:cubic-bezier(.45,.05,.2,1);--trekk:cubic-bezier(.5,0,.35,1)}
-  .hjem.gar{--rot:0deg;transition:--rot 1.1s var(--rett),--skyv-l 1.2s var(--trekk) 1.1s,--skyv-r 1.2s var(--trekk) 1.1s}
+  .hjem{--gli:cubic-bezier(.65,0,.3,1);--rett:cubic-bezier(.45,0,.25,1);--trekk:cubic-bezier(.55,0,.3,1)}
+  .hjem.gar{--rot:0deg;transition:--rot 1.2s var(--rett),--skyv-l 1.3s var(--trekk) .7s,--skyv-r 1.3s var(--trekk) .7s}
   .hjem.gar.gar-r{--skyv-r:-100%}
   .hjem.gar.gar-l{--skyv-l:100%}
   .hjem.gar .halv{transform:none;transition:transform .6s var(--rett)}
-  .hjem.gar.gar-r .halv-l,.hjem.gar.gar-l .halv-r{opacity:0;transition:opacity .3s ease 2.3s,transform 1.2s var(--trekk) 1.1s}
+  .hjem.gar.gar-r .halv-l,.hjem.gar.gar-l .halv-r{opacity:0;transition:opacity .3s ease 1.75s,transform 1.3s var(--trekk) .7s}
   .hjem.gar.gar-r .halv-l{transform:translateX(-110vw)}
   .hjem.gar.gar-l .halv-r{transform:translateX(110vw)}
-  .hjem.gar .bak{transition:transform 1.2s var(--trekk) 1.1s}
+  .hjem.gar .bak{transition:transform 1.3s var(--trekk) .7s}
+  .hjem.gar .halv .glass{background-color:transparent;transition:background-color .5s ease}
   .hjem.gar .bak img{transform:none}
   .hjem.gar.gar-r .bak-l{transform:translateX(-100%)}
   .hjem.gar.gar-l .bak-r{transform:translateX(100%)}
