@@ -159,7 +159,7 @@
        Streken er en slange som går rolig rundt ytterlinjen. Holder man over (eller velger) en halvdel,
        stopper halen og hodet får fart til det biter seg i halen: halvdelen står da med hel kant.
        Slipper man, trekker halen seg tilbake og hodet går ned til vanlig fart. */
-    const N = 20, LENGDE = 0.84, FART = 1 / 30, SPRINT = 0.3, TREKK = 0.16;
+    const N = 20, LENGDE = 0.92, FART = 1 / 30, SPRINT = 0.3, TREKK = 0.16;
     const slanger = [['.halv-l', '.lenke-l', 0], ['.halv-r', '.lenke-r', 0.5]].map(([h, l, start]) => {
       const halv = hjem.querySelector(h), lenke = hjem.querySelector(l);
       const s = { lag: [...halv.querySelectorAll('.glod')], hel: halv.querySelector('.runde'),
@@ -171,7 +171,7 @@
     });
     const tegn = (s) => {
       const lengde = s.hode - s.hale;
-      const hel = Math.min(1, Math.max(0, (lengde - 0.94) / 0.06));
+      const hel = Math.min(1, Math.max(0, (lengde - 0.97) / 0.03));
       s.lag.forEach((p, i) => {
         const l = lengde * (i + 1) / N;
         p.style.strokeDasharray = l + ' ' + (1 - l + 0.0001);
