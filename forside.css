@@ -5,7 +5,7 @@
   @property --rot{syntax:'<angle>';inherits:true;initial-value:45deg}
   @property --skyv-l{syntax:'<length-percentage>';inherits:true;initial-value:0%}
   @property --skyv-r{syntax:'<length-percentage>';inherits:true;initial-value:0%}
-  .hjem{--rot:45deg;--skyv-l:0%;--skyv-r:0%;--str:min(66vh,50vw);--rom:clamp(24px,5.5vw,96px);position:relative;height:100vh;height:100svh;min-height:620px;max-height:1150px;overflow:hidden;background:#0A0806;color:var(--bein)}
+  .hjem{--rot:45deg;--skyv-l:0%;--skyv-r:0%;--str:min(128vh,104vw);--rom:clamp(24px,5.5vw,96px);position:relative;height:100vh;height:100svh;min-height:620px;max-height:1150px;overflow:hidden;background:#0A0806;color:var(--bein)}
 
   /* bakgrunnsbildene fyller hver sin halvdel av skjermen, delt langs kløften gjennom midten.
      Skillelinja går gjennom midten med samme vinkel som merket (--rot), så den følger med når merket rettes opp.
@@ -124,14 +124,9 @@
   .felles-side .contact-val{font-size:clamp(21px,2.2vw,28px)}
 
   /* ---------- høy og smal skjerm: samme vinkel, merket fyller bredden. Jotax øverst, Studio nederst ---------- */
-  /* smal PC og nettbrett på tvers: litt mindre merke, så teksten i hjørnene går klar av glasset */
-  @media (max-width:1200px){
-    .hjem{--str:min(60vh,44vw)}
-  }
   @media (max-aspect-ratio:4/5),(max-width:700px){
-    /* merket rekker 0,685 av --str ut fra midten i alle retninger. Med 16 px marg og plass til at
-       halvdelene glir litt ut, holder det seg innenfor skjermen */
-    .hjem{--str:min(calc(73vw - 38px),calc(73vh - 30px))}
+    /* merket er kjempestort og går ut over kantene, som på PC */
+    .hjem{--str:min(150vw,96vh)}
     /* mobil: begge blokkene står til venstre, med merket til venstre og beskrivelsen trappet ned til høyre */
     .side{--luft:0px;--nfs:clamp(25px,7.2vw,40px);--tfs:13.5px;--tlh:1.4;left:18px;right:16px;width:auto}
     .side-l{top:104px}
