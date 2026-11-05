@@ -62,7 +62,7 @@
   .f-navn{display:grid;row-gap:.2em;justify-items:start}
   .f-rad{display:flex;align-items:center;gap:.42em}
   .f-navn .ord{margin-right:-.16em}
-  .f-navn .tillegg{color:#A9CADB}
+  .f-navn .tillegg{color:#A9CADB;justify-self:center}
   .side-l .f-navn .tillegg{color:var(--rust-lys)}
   .s-merke{width:.5em;height:1.2em;fill:currentColor}
   /* PC: beskrivelsen står under merket. Mobil: merket til venstre og beskrivelsen til høyre, trappet ned.
