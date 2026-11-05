@@ -45,11 +45,13 @@
   .halv-l .kant path{stroke:var(--kant-skog)}
   .halv-r .kant path{stroke:var(--kant-studio)}
   /* en svak glød som sakte går rundt ytterlinjen, hele tiden. --kb (fra site.js) gir 1px uansett størrelse */
-  .kant .glod{vector-effect:none;stroke-width:calc(var(--kb,.6) * 2.2);stroke-linecap:round;stroke-dasharray:.14 .86;opacity:.75;animation:glod 16s linear infinite}
+  .kant .glod{vector-effect:none;stroke-width:calc(var(--kb,.6) * 2.2);stroke-linecap:round;stroke-dasharray:.42 .58;opacity:.75;animation:glod 30s linear infinite}
+  /* bare glød og glass: den faste kantlinjen vises bare ved tastaturfokus */
+  .kant path:not(.glod){stroke:transparent}
   .halv-l .kant .glod{stroke:var(--kant-skog);filter:drop-shadow(0 0 3px var(--kant-skog))}
-  .halv-r .kant .glod{stroke:var(--kant-studio);filter:drop-shadow(0 0 3px var(--kant-studio));animation-delay:-8s}
+  .halv-r .kant .glod{stroke:var(--kant-studio);filter:drop-shadow(0 0 3px var(--kant-studio));animation-delay:-15s}
   @keyframes glod{from{stroke-dashoffset:0}to{stroke-dashoffset:-1}}
-  @media (prefers-reduced-motion:reduce){.kant .glod{display:none}}
+  @media (prefers-reduced-motion:reduce){.kant .glod{stroke-dasharray:none;opacity:.45}}
   .hjem:has(.lenke-l:focus-visible) .halv-l .kant path,.hjem:has(.lenke-r:focus-visible) .halv-r .kant path{stroke:#fff;stroke-width:2.5}
 
   /* tekst og knapper: Jotax oppe til venstre, Studio nede til høyre */
