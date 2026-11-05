@@ -157,8 +157,8 @@
   .hjem .side .f-navn .tillegg{justify-self:start;margin-left:.92em}
   .hjem .side .f-navn .f-rad{justify-self:start}
   /* beskrivelsen står venstrejustert og starter der J-en i JOTAX (Skog) eller S-en i STUDIO starter. --inn måles i skriptet */
-  .hjem .side .f-linje{grid-column:auto;position:absolute;top:100%;left:var(--inn,0px);text-align:left;width:min(17em,var(--maks,17em))}
+  .hjem .side .f-linje{grid-column:auto;position:absolute;top:100%;left:var(--inn,0px);text-align:left;width:min(13em,var(--maks,13em))}
   @media (max-aspect-ratio:4/5),(max-width:700px){
     .hjem .side{--luft:12px}
-    .hjem .side .f-linje{width:min(15em,var(--maks,15em))}
+    .hjem .side .f-linje{width:min(12em,var(--maks,12em))}
   }
