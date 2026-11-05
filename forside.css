@@ -44,52 +44,13 @@
   .kant path{fill:none;stroke:rgba(255,255,255,.8);stroke-width:var(--kant-bredde);stroke-linejoin:round;vector-effect:non-scaling-stroke}
   .halv-l .kant path{stroke:var(--kant-skog)}
   .halv-r .kant path{stroke:var(--kant-studio)}
-  /* streken som hele tiden tegner seg rundt ytterlinjen: 20 tynne lag med felles front, så den er solid der den går og visner jevnt ut i halen.
-     Ett omløp tar 30s; hvert lag forskyves med (0,84 - lengden) × 30s. --kb (fra site.js) gir riktig tykkelse uansett størrelse */
-  .kant .glod{vector-effect:none;stroke-width:calc(var(--kb,.6) * 1.6);stroke-linecap:butt;opacity:.095;animation:glod 30s linear infinite}
-  .kant .g1{stroke-dasharray:0.042 0.958;animation-delay:-23.94s}
-  .kant .g2{stroke-dasharray:0.084 0.916;animation-delay:-22.68s}
-  .kant .g3{stroke-dasharray:0.126 0.874;animation-delay:-21.42s}
-  .kant .g4{stroke-dasharray:0.168 0.832;animation-delay:-20.16s}
-  .kant .g5{stroke-dasharray:0.210 0.790;animation-delay:-18.90s}
-  .kant .g6{stroke-dasharray:0.252 0.748;animation-delay:-17.64s}
-  .kant .g7{stroke-dasharray:0.294 0.706;animation-delay:-16.38s}
-  .kant .g8{stroke-dasharray:0.336 0.664;animation-delay:-15.12s}
-  .kant .g9{stroke-dasharray:0.378 0.622;animation-delay:-13.86s}
-  .kant .g10{stroke-dasharray:0.420 0.580;animation-delay:-12.60s}
-  .kant .g11{stroke-dasharray:0.462 0.538;animation-delay:-11.34s}
-  .kant .g12{stroke-dasharray:0.504 0.496;animation-delay:-10.08s}
-  .kant .g13{stroke-dasharray:0.546 0.454;animation-delay:-8.82s}
-  .kant .g14{stroke-dasharray:0.588 0.412;animation-delay:-7.56s}
-  .kant .g15{stroke-dasharray:0.630 0.370;animation-delay:-6.30s}
-  .kant .g16{stroke-dasharray:0.672 0.328;animation-delay:-5.04s}
-  .kant .g17{stroke-dasharray:0.714 0.286;animation-delay:-3.78s}
-  .kant .g18{stroke-dasharray:0.756 0.244;animation-delay:-2.52s}
-  .kant .g19{stroke-dasharray:0.798 0.202;animation-delay:-1.26s}
-  .kant .g20{stroke-dasharray:0.840 0.160;animation-delay:--0.00s}
-  .halv-r .kant .g1{animation-delay:-38.94s}
-  .halv-r .kant .g2{animation-delay:-37.68s}
-  .halv-r .kant .g3{animation-delay:-36.42s}
-  .halv-r .kant .g4{animation-delay:-35.16s}
-  .halv-r .kant .g5{animation-delay:-33.90s}
-  .halv-r .kant .g6{animation-delay:-32.64s}
-  .halv-r .kant .g7{animation-delay:-31.38s}
-  .halv-r .kant .g8{animation-delay:-30.12s}
-  .halv-r .kant .g9{animation-delay:-28.86s}
-  .halv-r .kant .g10{animation-delay:-27.60s}
-  .halv-r .kant .g11{animation-delay:-26.34s}
-  .halv-r .kant .g12{animation-delay:-25.08s}
-  .halv-r .kant .g13{animation-delay:-23.82s}
-  .halv-r .kant .g14{animation-delay:-22.56s}
-  .halv-r .kant .g15{animation-delay:-21.30s}
-  .halv-r .kant .g16{animation-delay:-20.04s}
-  .halv-r .kant .g17{animation-delay:-18.78s}
-  .halv-r .kant .g18{animation-delay:-17.52s}
-  .halv-r .kant .g19{animation-delay:-16.26s}
-  .halv-r .kant .g20{animation-delay:-15.00s}
+  /* streken som går rundt ytterlinjen som en slange: 20 tynne lag med felles hode, så den er solid foran og visner jevnt ut i halen.
+     Posisjon, lengde og fart styres av skriptet nederst i index.html (holder man over, biter slangen seg i halen).
+     --kb (fra site.js) gir riktig tykkelse uansett størrelse */
+  .kant .glod{vector-effect:none;stroke-width:calc(var(--kb,.6) * 1.6);stroke-linecap:butt;opacity:.095;stroke-dasharray:0 1}
+  .kant .runde{vector-effect:none;stroke-width:calc(var(--kb,.6) * 1.6);opacity:0}
   /* bare streken og glasset: den faste kantlinjen vises bare ved tastaturfokus */
   .kant path:not(.glod):not(.runde){stroke:transparent}
-  @keyframes glod{from{stroke-dashoffset:0}to{stroke-dashoffset:-1}}
   @media (prefers-reduced-motion:reduce){.kant .glod{stroke-dasharray:none;opacity:.03}}
   .hjem:has(.lenke-l:focus-visible) .halv-l .kant path,.hjem:has(.lenke-r:focus-visible) .halv-r .kant path{stroke:#fff;stroke-width:2.5}
 
@@ -144,11 +105,6 @@
   .hjem.gar .bak img{transform:none}
   .hjem.gar.gar-r .bak-l{transform:translateX(-100%)}
   .hjem.gar.gar-l .bak-r{transform:translateX(100%)}
-  /* mens den valgte halvdelen henger, tegner en hel strek seg en runde rundt den, og den vandrende streken toner bort */
-  .kant .runde{vector-effect:none;stroke-width:var(--kb,.6);stroke-dasharray:1;stroke-dashoffset:1;opacity:0}
-  .hjem.gar.gar-l .halv-l .runde,.hjem.gar.gar-r .halv-r .runde{animation:rundt 1.5s var(--rett) 1s forwards}
-  @keyframes rundt{from{stroke-dashoffset:1;opacity:1}to{stroke-dashoffset:0;opacity:1}}
-  .hjem.gar .kant .glod{opacity:0;transition:opacity .6s ease .6s}
   .hjem.gar .side,.hjem.gar .ned{opacity:0;transform:translateY(10px);transition:opacity .45s ease,transform .45s ease}
 
   .ned{position:absolute;z-index:3;left:var(--rom);bottom:22px;font:600 11px/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:rgba(230,220,202,.7);text-decoration:none;padding:8px 0}
