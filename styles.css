@@ -82,7 +82,6 @@
   .brand .m{width:31px;height:32px;fill:currentColor;flex:none}
   .brand-navn{display:grid;gap:5px}
   /* ordmerket JOTAX: Montserrat, der J-en står på grunnlinjen som de andre bokstavene, og som finnes i Canva, Google Docs og Figma */
-  .ordmerke .tillegg{color:var(--rust-lys)}
   .ordmerke{font-family:"Montserrat",var(--body);font-weight:600;font-size:19px;line-height:1;letter-spacing:.2em;text-transform:uppercase}
   /* SKOG sperres ut så ordet står like bredt som BOTN over; negativ marg tar bort sperringen etter siste bokstav */
   .brand-under{font:500 11px/1 var(--body);letter-spacing:1.31em;margin-right:-1.31em;text-transform:uppercase;color:rgba(230,220,202,.82)}
