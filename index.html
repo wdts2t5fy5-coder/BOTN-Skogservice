@@ -144,13 +144,18 @@
     const hjem = document.querySelector('.hjem');
     if (!hjem) return;
     const rolig = matchMedia('(prefers-reduced-motion: reduce)');
-    const nullstill = () => hjem.classList.remove('gar', 'gar-l', 'gar-r');
+    const nullstill = () => { hjem.classList.remove('gar', 'gar-l', 'gar-r'); hjem.querySelectorAll('.halv').forEach((h) => { h.style.animation = ''; }); };
     document.querySelectorAll('.hjem .glass, .bar-links a[href="/skog/"], .bar-links a[href="/studio/"]').forEach((a) => {
       a.addEventListener('click', (e) => {
         if (rolig.matches || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
         e.preventDefault();
         if (hjem.classList.contains('gar')) return;
         window.scrollTo({ top: 0, behavior: 'smooth' });
+        // trykker man før halvdelene har glidd sammen, fryses introen der den er, så begge blir med på opprettingen
+        const halver = hjem.querySelectorAll('.halv');
+        halver.forEach((h) => { const t = getComputedStyle(h).transform; h.style.animation = 'none'; h.style.transform = t; });
+        void hjem.offsetWidth;
+        halver.forEach((h) => { h.style.transform = ''; });
         hjem.classList.add('gar', a.getAttribute('href') === '/skog/' ? 'gar-l' : 'gar-r');
         setTimeout(() => { location.href = a.href; }, 3150);
       });
