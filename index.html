@@ -184,7 +184,10 @@
     const steg = (nå) => {
       const dt = Math.min(0.1, (nå - før) / 1000); før = nå;
       slanger.forEach((s) => {
-        const valgt = s.over || hjem.classList.contains(s.side);
+        const gar = hjem.classList.contains('gar');
+        // når en side er valgt, står slangen på den andre halvdelen stille, så blikket ikke trekkes dit
+        if (gar && !hjem.classList.contains(s.side)) return;
+        const valgt = (s.over && !gar) || hjem.classList.contains(s.side);
         let lengde = s.hode - s.hale;
         if (valgt) {
           s.vh = mykt(s.vh, lengde < 1 ? SPRINT : 0, dt, 3);
