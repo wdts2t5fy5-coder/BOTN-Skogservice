@@ -12,59 +12,64 @@ import os
 
 FARGE = '#8DB5C8'
 
-# fjellsilhuetten mot himmelen, fra fjellkjeden langt til venstre, over de tre toppene og ned bak granene til høyre
-SILHUETT = [(250, 350), (300, 342), (330, 338), (380, 338), (420, 342), (460, 352), (500, 362), (530, 352), (560, 345),
-            (600, 350), (640, 342), (680, 330), (720, 305), (740, 290), (780, 275), (810, 252), (850, 258), (875, 245),
-            (905, 240), (950, 185), (1000, 160), (1040, 150), (1080, 165), (1125, 180), (1160, 165), (1195, 153),
-            (1230, 165), (1260, 170), (1300, 150), (1350, 160), (1400, 165), (1440, 180), (1490, 200), (1540, 225),
-            (1580, 245)]
-TOPPER = [(1040, 150), (1195, 153), (1300, 150)]
+# Alle mål er i piksler i img/forside-skog.jpg (1672×941) og dekker hele bildet, ikke bare den delen som vises på forsiden:
+# når man velger Studio, glir skogbildet bort og hele blåkopien kommer frem.
 
-# rygger og skar i fjellsiden
-RYGGER = [
-    [(1040, 150), (980, 230), (930, 300), (880, 360)],
-    [(1040, 150), (1080, 230), (1120, 300)],
-    [(1195, 153), (1180, 230), (1150, 290)],
-    [(1300, 150), (1280, 220), (1250, 280)],
-    [(1300, 150), (1380, 230), (1420, 290)],
-    [(560, 495), (620, 440), (680, 385), (740, 335), (800, 300)],   # skogkledd flanke til venstre for fjellet
-]
+# fjellsilhuetten mot himmelen: fjellkjeden langt til venstre, ryggen inn mot massivet, de tre toppene og ned bak granene
+SILHUETT = [(255, 350), (275, 347), (306, 347), (340, 340), (375, 338), (400, 341), (437, 353), (475, 359), (506, 369),
+            (525, 366), (550, 350), (560, 344), (598, 343), (635, 341), (648, 338), (669, 325), (694, 313), (716, 300),
+            (748, 294), (773, 281), (798, 266), (810, 253), (829, 251), (848, 256), (866, 247), (885, 241), (901, 228),
+            (929, 200), (950, 200), (973, 188), (998, 169), (1023, 153), (1038, 149), (1054, 156), (1079, 169),
+            (1107, 181), (1126, 184), (1150, 169), (1181, 159), (1197, 153), (1216, 159), (1234, 168), (1259, 164),
+            (1278, 156), (1297, 149), (1325, 150), (1362, 150), (1394, 155), (1425, 164), (1456, 175), (1475, 188),
+            (1500, 197), (1525, 206), (1550, 219), (1569, 228)]
+TOPPER = [(1038, 149), (1197, 153), (1297, 149)]
 
-# graner: (x, topp, bunn)
-GRANER = [(1640, 130, 600), (1605, 200, 600), (1570, 215, 610), (1520, 210, 620), (1458, 275, 620), (1395, 325, 610),
-          (1345, 320, 600), (1290, 355, 600), (1240, 370, 600), (1195, 385, 600), (1150, 420, 600), (1100, 430, 600),
-          (1050, 440, 600), (1000, 450, 600), (950, 470, 600),
-          (345, 295, 640), (425, 345, 640), (460, 410, 620), (510, 450, 610), (540, 465, 610), (575, 495, 610),
-          (610, 500, 610), (635, 520, 610)]
+# kammen på den skogkledde åsen foran fjellet (tegnes med små tretopper langs linja)
+SKOGKAM = [(598, 475), (654, 431), (704, 400), (748, 381), (798, 375), (841, 381), (885, 384), (935, 391), (966, 388),
+           (998, 400), (1023, 416), (1060, 425), (1140, 431), (1220, 438), (1300, 445)]
 
-# granittheller i lia over elva (lukkede former)
+# graner: (x, topp, bunn, halv bredde ved bunnen)
+GRANER = [(45, -20, 760, 150), (203, 197, 650, 75), (345, 281, 640, 60), (425, 347, 630, 45), (459, 406, 625, 35),
+          (509, 450, 615, 28), (540, 465, 612, 24), (575, 495, 610, 20), (613, 502, 612, 22),
+          (1125, 419, 600, 18), (1150, 413, 600, 20), (1194, 384, 600, 24), (1238, 372, 600, 26), (1297, 356, 605, 28),
+          (1347, 319, 610, 32), (1394, 322, 615, 32), (1459, 275, 620, 38), (1516, 216, 625, 45), (1569, 213, 630, 45),
+          (1603, 194, 630, 50), (1653, 128, 640, 70),
+          (110, 450, 941, 190)]   # den unge granen i forgrunnen nede til venstre
+
+# granittheller i lia over elva
 HELLER = [
-    [(1120, 600), (1140, 550), (1190, 535), (1220, 560), (1215, 600)],
-    [(1260, 600), (1270, 545), (1320, 510), (1390, 505), (1420, 530), (1400, 580)],
-    [(1400, 595), (1420, 545), (1470, 510), (1510, 520), (1500, 580)],
-    [(1600, 640), (1620, 580), (1660, 560), (1672, 570), (1672, 640)],
+    [(935, 605), (945, 580), (975, 560), (1000, 555), (1000, 600)],
+    [(1119, 604), (1128, 579), (1150, 557), (1181, 538), (1213, 529), (1225, 548), (1213, 585), (1194, 610)],
+    [(1250, 619), (1256, 579), (1281, 535), (1319, 513), (1363, 504), (1400, 510), (1419, 535), (1400, 566), (1363, 597), (1306, 619)],
+    [(1406, 594), (1413, 560), (1431, 522), (1456, 504), (1475, 516), (1469, 560), (1450, 591)],
+    [(1478, 590), (1490, 545), (1506, 504), (1550, 494), (1569, 510), (1550, 548), (1513, 585)],
+    [(1600, 648), (1606, 604), (1625, 572), (1650, 557), (1672, 554), (1672, 648)],
 ]
 
-# elva: bredden på andre siden, bredden på denne siden, fosseterskelen og fossefoten, og en stiplet strømlinje
-ELV_LANGT = [(700, 620), (760, 612), (900, 615), (1050, 620), (1150, 630), (1260, 640), (1350, 650), (1460, 665),
-             (1580, 690), (1672, 710)]
-ELV_NAER = [(700, 630), (820, 650), (940, 668), (1040, 686)]
-TERSKEL = [(1045, 685), (1120, 675), (1200, 682), (1280, 678), (1350, 690)]
-FOT = [(1060, 722), (1200, 725), (1350, 722)]
-STROM = [(760, 618), (950, 640), (1100, 700), (1250, 745), (1400, 770), (1550, 800), (1672, 820)]
+# elva: vannkanten på andre siden, kanten på denne siden fram til steinene, fosseterskelen og fossefoten
+ELV_LANGT = [(700, 616), (810, 620), (904, 622), (998, 628), (1100, 641), (1194, 644), (1288, 654), (1381, 660),
+             (1475, 668), (1569, 710), (1672, 735)]
+ELV_NAER = [(700, 618), (729, 616), (822, 632), (872, 647), (910, 666), (935, 679)]
+TERSKEL = [(1048, 684), (1100, 679), (1163, 673), (1225, 676), (1306, 673), (1350, 679)]
+FOT = [(1050, 722), (1100, 719), (1225, 723), (1338, 723)]
+STROM = [(760, 620), (950, 642), (1150, 662), (1250, 740), (1350, 780), (1550, 880), (1600, 941)]
 
-# steiner i og ved elva (lukkede former), og de store steinene nederst (åpne linjer mot bildekanten)
+# steiner, alle som lukkede former (de som går ut av bildet lukkes langs bildekanten)
 STEINER = [
-    [(1380, 715), (1400, 682), (1445, 672), (1480, 695), (1485, 720)],
-    [(980, 805), (1000, 765), (1040, 758), (1085, 780), (1090, 805)],
-    [(1100, 840), (1130, 815), (1180, 812), (1210, 830), (1200, 845)],
-    [(1500, 838), (1520, 805), (1580, 795), (1640, 810), (1655, 840)],
-    [(410, 670), (450, 655), (510, 660), (548, 680), (560, 700), (420, 700)],
-]
-STEINER_APNE = [
-    [(1190, 941), (1200, 870), (1240, 825), (1300, 810), (1380, 815), (1440, 840), (1485, 890), (1500, 941)],
-    [(545, 760), (590, 742), (680, 745), (750, 780), (810, 830), (855, 890), (870, 941)],
-    [(700, 780), (760, 790), (810, 830), (840, 880), (850, 941)],
+    [(370, 668), (406, 650), (463, 655), (513, 665), (550, 684), (565, 702), (540, 712), (470, 700), (400, 690)],
+    [(545, 760), (590, 745), (622, 754), (672, 772), (722, 797), (766, 822), (797, 847), (822, 872), (841, 897), (854, 941), (532, 941), (528, 880), (533, 815)],
+    [(830, 628), (845, 620), (870, 625), (865, 635)],
+    [(930, 700), (966, 676), (1010, 682), (1041, 704), (1057, 729), (1010, 742), (950, 735)],
+    [(985, 786), (1010, 760), (1054, 760), (1085, 776), (1092, 801), (1048, 811), (998, 808)],
+    [(860, 801), (897, 791), (929, 801), (951, 819), (922, 829), (872, 822)],
+    [(829, 826), (854, 819), (885, 835), (901, 866), (885, 891), (854, 891)],
+    [(885, 941), (895, 905), (935, 893), (985, 897), (1010, 920), (1012, 941)],
+    [(1100, 835), (1110, 815), (1150, 808), (1195, 815), (1206, 832), (1150, 840)],
+    [(1369, 691), (1394, 669), (1438, 666), (1475, 685), (1481, 716), (1425, 723), (1381, 716)],
+    [(1490, 672), (1505, 650), (1545, 645), (1575, 660), (1570, 675)],
+    [(1194, 941), (1200, 885), (1231, 848), (1275, 823), (1319, 813), (1369, 819), (1425, 841), (1456, 873), (1475, 910), (1481, 941)],
+    [(1438, 810), (1463, 798), (1538, 794), (1588, 801), (1625, 819), (1631, 841), (1538, 848), (1475, 841)],
 ]
 
 
@@ -72,16 +77,16 @@ def linje(pts, lukk=False):
     return 'M' + ' L'.join(f'{x},{y}' for x, y in pts) + (' Z' if lukk else '')
 
 
-def gran(x, topp, bunn):
+def gran(x, topp, bunn, bredde):
     """Gran tegnet som en stilisert, trappet trekant, og en stiplet midtlinje."""
     hoyde = bunn - topp
-    lag = 4
+    lag = 5 if hoyde > 400 else 4
     venstre, hoyre = [], []
     for k in range(1, lag + 1):
         y = topp + hoyde * k / lag
-        b = hoyde * 0.13 * k / lag
+        b = bredde * k / lag
         if k < lag:
-            y_inn, inn = y - hoyde / lag * 0.25, b * 0.45
+            y_inn, inn = y - hoyde / lag * 0.25, b * 0.5
             venstre += [(x - b, y), (x - inn, y_inn)]
             hoyre += [(x + b, y), (x + inn, y_inn)]
         else:
@@ -89,6 +94,21 @@ def gran(x, topp, bunn):
             hoyre.append((x + b, y))
     pts = [(x, topp)] + hoyre + list(reversed(venstre)) + [(x, topp)]
     return linje([(round(a, 1), round(b, 1)) for a, b in pts]), f'M{x},{topp} L{x},{bunn}'
+
+
+def kam(pts, avstand=16, hoyde=11):
+    """Skogkam: små tretopper med jevne mellomrom langs linja."""
+    ut = []
+    for (x1, y1), (x2, y2) in zip(pts, pts[1:]):
+        lengde = ((x2 - x1) ** 2 + (y2 - y1) ** 2) ** 0.5
+        n = max(1, int(lengde // avstand))
+        for i in range(n):
+            t0, t1 = i / n, (i + 1) / n
+            ax, ay = x1 + (x2 - x1) * t0, y1 + (y2 - y1) * t0
+            bx, by = x1 + (x2 - x1) * t1, y1 + (y2 - y1) * t1
+            mx, my = (ax + bx) / 2, (ay + by) / 2 - hoyde
+            ut.append(f'M{ax:.1f},{ay:.1f} L{mx:.1f},{my:.1f} L{bx:.1f},{by:.1f}')
+    return ' '.join(ut)
 
 
 def kryss(x, y, r=7):
@@ -103,18 +123,17 @@ for g in GRANER:
     graner.append(a)
     midtlinjer.append(b)
 
-fall = ' '.join(f'M{x},{688 if x < 1200 else 684} L{x},722' for x in range(1075, 1340, 24))
+fall = ' '.join(f'M{x},{682 if x < 1200 else 678} L{x},720' for x in range(1068, 1340, 22))
 
 svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1672 941" width="1672" height="941">
 <!-- Blåkopi av img/forside-skog.jpg, laget av verktoy/blaakopi.py. Endre der, ikke her. -->
 <style>path{{fill:none;stroke:{FARGE};stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}}
 .silhuett{{stroke-width:1.6;stroke-opacity:.9}} .hard{{stroke-width:1.1;stroke-opacity:.62}} .tre{{stroke-width:1;stroke-opacity:.5}}
-.hjelp{{stroke-width:.8;stroke-opacity:.35;stroke-dasharray:4 5}} .fin{{stroke-width:.8;stroke-opacity:.4}}</style>
-<path class="hjelp" d="M0,620 L1672,620"/>
-<path class="hjelp" d="{linje(STROM)} {' '.join(midtlinjer)}"/>
-<path class="fin" d="{' '.join(linje(r) for r in RYGGER)} {fall}"/>
+.hjelp{{stroke-width:.8;stroke-opacity:.32;stroke-dasharray:4 5}} .fin{{stroke-width:.8;stroke-opacity:.4}}</style>
+<path class="hjelp" d="M0,620 L1672,620 {linje(STROM)} {' '.join(midtlinjer)}"/>
+<path class="fin" d="{kam(SKOGKAM)} {fall}"/>
 <path class="tre" d="{' '.join(graner)}"/>
-<path class="hard" d="{' '.join(linje(h, True) for h in HELLER)} {' '.join(linje(s, True) for s in STEINER)} {' '.join(linje(s) for s in STEINER_APNE)} {linje(ELV_LANGT)} {linje(ELV_NAER)} {linje(TERSKEL)} {linje(FOT)}"/>
+<path class="hard" d="{' '.join(linje(h, True) for h in HELLER)} {' '.join(linje(st, True) for st in STEINER)} {linje(ELV_LANGT)} {linje(ELV_NAER)} {linje(TERSKEL)} {linje(FOT)}"/>
 <path class="silhuett" d="{linje(SILHUETT)}"/>
 <path class="hard" d="{' '.join(kryss(x, y) for x, y in TOPPER)}"/>
 </svg>
