@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=Karla:wght@400;500;600;700&family=Montserrat:wght@600&display=swap" />
   <link rel="stylesheet" href="/styles.css?v=20261107x" />
-  <link rel="stylesheet" href="/forside.css?v=20261107ze" />
+  <link rel="stylesheet" href="/forside.css?v=20261109a" />
 </head>
 <body>
 <!-- merket, og de to halvdelene hver for seg: venstre er skog, høyre er studio -->
@@ -49,13 +49,15 @@
 <header class="hjem" id="top">
   <h1 class="sr-only">Jotax og Jotax Studio</h1>
 
-  <!-- bakgrunnen: hele bildet på hver side, delt på skrå gjennom midten. Bytt img/forside-skog.jpg og img/forside-studio.jpg -->
+  <!-- bakgrunnen, delt på skrå gjennom midten: skogbildet til venstre, og til høyre fortsetter fjellet som høydelinjer (topo.js) -->
   <span class="bak bak-l" aria-hidden="true">
     <img src="/img/forside-skog.jpg" width="1672" height="941" fetchpriority="high" decoding="async" alt="" />
     <span class="slor"></span>
   </span>
   <span class="bak bak-r" aria-hidden="true">
-    <img src="/img/forside-studio.jpg" width="1600" height="1000" decoding="async" alt="" />
+    <canvas class="topo"></canvas>
+    <span class="taake"></span>
+    <span class="korn"></span>
     <span class="slor"></span>
   </span>
 
@@ -137,6 +139,7 @@
   </div>
 </footer>
 
+<script src="/topo.js?v=20261109c" defer></script>
 <script src="/site.js?v=20261107p"></script>
 <script>
   /* ---------- overgangen fra forsiden til Skog eller Studio ---------- */
