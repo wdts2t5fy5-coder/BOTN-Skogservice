@@ -1,241 +1,126 @@
 """Lager blåkopien av skogbildet som brukes på Studio-halvdelen av forsiden.
 
 Kjør fra mappen Jotax:  python3 verktoy/blaakopi.py
-Leser  img/forside-skog.jpg  og skriver  img/forside-studio-blaakopi.svg  (samme mål som fotoet, 1672×941).
+Skriver  img/forside-studio-blaakopi.svg  i samme mål som img/forside-skog.jpg (1672×941), så den kan legges
+med nøyaktig samme beskjæring som fotoet (object-fit: cover, object-position: 30% 50%).
 
-Fremgangsmåte (bare PIL, ingen andre pakker):
-  1. Himmel eller landskap: skyer og tåke er glatte, fjell, trær, steiner og vann er ru.
-     Himmelen er den glatte flaten som henger sammen med toppkanten. Grensen er silhuetten.
-  2. Inne i landskapet: lyse flater (elva, snø, fosser) og mørke masser (skog, steiner) får omriss.
-  3. Små flekker og hull fjernes, omrissene følges som sammenhengende linjer og forenkles til rette strekk
-     (Douglas–Peucker), så det ser ut som en teknisk tegning og ikke en skisse.
-
-Justerbare verdier står rett under.
+Formene er målt for hånd i fotoet (koordinater i piksler i forside-skog.jpg) og tegnes som en teknisk tegning:
+silhuetten av fjellet, granene, granitthellene i lia, elvebreddene, fosseterskelen og steinene i elva.
+Skyer og tåke er utelatt med vilje: bare hardt landskap. For å flytte eller legge til noe, endre listene under.
 """
-import math
-import sys
 import os
-from collections import deque
-from PIL import Image, ImageFilter, ImageChops
 
-sys.setrecursionlimit(100000)
-
-SKALA = 0.5          # arbeidsoppløsning i forhold til fotoet. Lavere = enklere former
-RU = 0.85            # hvor ru noe må være for å regnes som landskap (høyere = mer blir himmel)
-LYS = 0.55           # nivå for lyse flater i landskapet (elva, snø), 0–1 mellom skillet og de lyseste
-MORK = 0.45          # nivå for mørke masser (skog, steiner), 0–1 mellom skillet og de mørkeste
-MINSTE_FLATE = 260   # minste flate som får omriss, i arbeidspiksler
-MINSTE_LINJE = 18    # korteste linje som tegnes, i arbeidspiksler
-FORENKLE = 1.4       # hvor rette strekkene blir (Douglas–Peucker-toleranse i arbeidspiksler). Høyere = mer kantet
 FARGE = '#8DB5C8'
-STYRKE_SILHUETT = 0.85
-STYRKE_DETALJ = 0.5
 
-her = os.path.dirname(os.path.abspath(__file__))
-rot = os.path.dirname(her)
-foto = Image.open(os.path.join(rot, 'img', 'forside-skog.jpg')).convert('L')
-FB, FH = foto.size
-w, h = round(FB * SKALA), round(FH * SKALA)
-g = foto.resize((w, h), Image.LANCZOS)
+# fjellsilhuetten mot himmelen, fra fjellkjeden langt til venstre, over de tre toppene og ned bak granene til høyre
+SILHUETT = [(250, 350), (300, 342), (330, 338), (380, 338), (420, 342), (460, 352), (500, 362), (530, 352), (560, 345),
+            (600, 350), (640, 342), (680, 330), (720, 305), (740, 290), (780, 275), (810, 252), (850, 258), (875, 245),
+            (905, 240), (950, 185), (1000, 160), (1040, 150), (1080, 165), (1125, 180), (1160, 165), (1195, 153),
+            (1230, 165), (1260, 170), (1300, 150), (1350, 160), (1400, 165), (1440, 180), (1490, 200), (1540, 225),
+            (1580, 245)]
+TOPPER = [(1040, 150), (1195, 153), (1300, 150)]
 
-# --- 1. hvor ru er hvert punkt (lokalt standardavvik) -------------------------------------------------
-r = 6
-E = g.filter(ImageFilter.BoxBlur(r))
-E2 = ImageChops.multiply(g, g).filter(ImageFilter.BoxBlur(r))   # g*g/255
-Ed, E2d = list(E.getdata()), list(E2.getdata())
-SD = [math.sqrt(max(0.0, b * 255 - a * a)) for a, b in zip(Ed, E2d)]
+# rygger og skar i fjellsiden
+RYGGER = [
+    [(1040, 150), (980, 230), (930, 300), (880, 360)],
+    [(1040, 150), (1080, 230), (1120, 300)],
+    [(1195, 153), (1180, 230), (1150, 290)],
+    [(1300, 150), (1280, 220), (1250, 280)],
+    [(1300, 150), (1380, 230), (1420, 290)],
+    [(560, 495), (620, 440), (680, 385), (740, 335), (800, 300)],   # skogkledd flanke til venstre for fjellet
+]
 
+# graner: (x, topp, bunn)
+GRANER = [(1640, 130, 600), (1605, 200, 600), (1570, 215, 610), (1520, 210, 620), (1458, 275, 620), (1395, 325, 610),
+          (1345, 320, 600), (1290, 355, 600), (1240, 370, 600), (1195, 385, 600), (1150, 420, 600), (1100, 430, 600),
+          (1050, 440, 600), (1000, 450, 600), (950, 470, 600),
+          (345, 295, 640), (425, 345, 640), (460, 410, 620), (510, 450, 610), (540, 465, 610), (575, 495, 610),
+          (610, 500, 610), (635, 520, 610)]
 
-def otsu(verdier, skala=1.0):
-    hist = [0] * 256
-    for v in verdier:
-        hist[max(0, min(255, int(v * skala)))] += 1
-    n = len(verdier)
-    total = sum(t * hist[t] for t in range(256))
-    sB = wB = 0
-    best, terskel = -1, 128
-    for t in range(256):
-        wB += hist[t]
-        if not wB:
-            continue
-        wF = n - wB
-        if not wF:
-            break
-        sB += t * hist[t]
-        mB, mF = sB / wB, (total - sB) / wF
-        d = wB * wF * (mB - mF) ** 2
-        if d > best:
-            best, terskel = d, t
-    return terskel / skala
+# granittheller i lia over elva (lukkede former)
+HELLER = [
+    [(1120, 600), (1140, 550), (1190, 535), (1220, 560), (1215, 600)],
+    [(1260, 600), (1270, 545), (1320, 510), (1390, 505), (1420, 530), (1400, 580)],
+    [(1400, 595), (1420, 545), (1470, 510), (1510, 520), (1500, 580)],
+    [(1600, 640), (1620, 580), (1660, 560), (1672, 570), (1672, 640)],
+]
 
+# elva: bredden på andre siden, bredden på denne siden, fosseterskelen og fossefoten, og en stiplet strømlinje
+ELV_LANGT = [(700, 620), (760, 612), (900, 615), (1050, 620), (1150, 630), (1260, 640), (1350, 650), (1460, 665),
+             (1580, 690), (1672, 710)]
+ELV_NAER = [(700, 630), (820, 650), (940, 668), (1040, 686)]
+TERSKEL = [(1045, 685), (1120, 675), (1200, 682), (1280, 678), (1350, 690)]
+FOT = [(1060, 722), (1200, 725), (1350, 722)]
+STROM = [(760, 618), (950, 640), (1100, 700), (1250, 745), (1400, 770), (1550, 800), (1672, 820)]
 
-tRu = otsu(SD, 4) * RU
-
-himmel = [0] * (w * h)
-ko = deque(x for x in range(w) if SD[x] < tRu)
-for x in ko:
-    himmel[x] = 1
-while ko:
-    i = ko.popleft()
-    x = i % w
-    for j in (i - 1 if x > 0 else -1, i + 1 if x < w - 1 else -1, i - w, i + w):
-        if 0 <= j < w * h and not himmel[j] and SD[j] < tRu:
-            himmel[j] = 1
-            ko.append(j)
-
-
-def fjern_smaa(m, minste):
-    """Snur flekker og hull mindre enn «minste» til omgivelsenes verdi."""
-    sett = bytearray(w * h)
-    for start in range(w * h):
-        if sett[start]:
-            continue
-        v = m[start]
-        del_ = [start]
-        sett[start] = 1
-        k = [start]
-        while k:
-            i = k.pop()
-            x = i % w
-            for j in (i - 1 if x > 0 else -1, i + 1 if x < w - 1 else -1, i - w, i + w):
-                if 0 <= j < w * h and not sett[j] and m[j] == v:
-                    sett[j] = 1
-                    k.append(j)
-                    del_.append(j)
-        if len(del_) < minste:
-            for i in del_:
-                m[i] = 1 - v
+# steiner i og ved elva (lukkede former), og de store steinene nederst (åpne linjer mot bildekanten)
+STEINER = [
+    [(1380, 715), (1400, 682), (1445, 672), (1480, 695), (1485, 720)],
+    [(980, 805), (1000, 765), (1040, 758), (1085, 780), (1090, 805)],
+    [(1100, 840), (1130, 815), (1180, 812), (1210, 830), (1200, 845)],
+    [(1500, 838), (1520, 805), (1580, 795), (1640, 810), (1655, 840)],
+    [(410, 670), (450, 655), (510, 660), (548, 680), (560, 700), (420, 700)],
+]
+STEINER_APNE = [
+    [(1190, 941), (1200, 870), (1240, 825), (1300, 810), (1380, 815), (1440, 840), (1485, 890), (1500, 941)],
+    [(545, 760), (590, 742), (680, 745), (750, 780), (810, 830), (855, 890), (870, 941)],
+    [(700, 780), (760, 790), (810, 830), (840, 880), (850, 941)],
+]
 
 
-fjern_smaa(himmel, MINSTE_FLATE * 6)
-
-# --- 2. lyse og mørke flater inne i landskapet ----------------------------------------------------------
-L = list(g.filter(ImageFilter.GaussianBlur(1.6)).getdata())
-land = [L[i] for i in range(w * h) if not himmel[i]]
-skille = otsu(land)
-lyse = [v for v in land if v >= skille]
-morke = [v for v in land if v < skille]
-snitt_lys = sum(lyse) / len(lyse) if lyse else skille * 1.4
-snitt_mork = sum(morke) / len(morke) if morke else skille * 0.6
-t_lys = skille + LYS * (snitt_lys - skille) * 2
-t_mork = skille - MORK * (skille - snitt_mork) * 2
-
-lys_maske = [0 if himmel[i] else (1 if L[i] >= t_lys else 0) for i in range(w * h)]
-mork_maske = [0 if himmel[i] else (1 if L[i] < t_mork else 0) for i in range(w * h)]
-fjern_smaa(lys_maske, MINSTE_FLATE)
-fjern_smaa(mork_maske, MINSTE_FLATE)
+def linje(pts, lukk=False):
+    return 'M' + ' L'.join(f'{x},{y}' for x, y in pts) + (' Z' if lukk else '')
 
 
-# --- 3. omriss som sammenhengende, forenklede linjer -----------------------------------------------------
-def myk(m):
-    im = Image.new('L', (w, h))
-    im.putdata([v * 255 for v in m])
-    return [v / 255 for v in im.filter(ImageFilter.GaussianBlur(1.2)).getdata()]
+def gran(x, topp, bunn):
+    """Gran tegnet som en stilisert, trappet trekant, og en stiplet midtlinje."""
+    hoyde = bunn - topp
+    lag = 4
+    venstre, hoyre = [], []
+    for k in range(1, lag + 1):
+        y = topp + hoyde * k / lag
+        b = hoyde * 0.13 * k / lag
+        if k < lag:
+            y_inn, inn = y - hoyde / lag * 0.25, b * 0.45
+            venstre += [(x - b, y), (x - inn, y_inn)]
+            hoyre += [(x + b, y), (x + inn, y_inn)]
+        else:
+            venstre.append((x - b, y))
+            hoyre.append((x + b, y))
+    pts = [(x, topp)] + hoyre + list(reversed(venstre)) + [(x, topp)]
+    return linje([(round(a, 1), round(b, 1)) for a, b in pts]), f'M{x},{topp} L{x},{bunn}'
 
 
-def linjer(m):
-    """Marching squares på nivå 0.5, satt sammen til polylinjer."""
-    v = myk(m)
-    punkt = {}
-
-    def kant(tag, i, j):
-        nokkel = (tag, i, j)
-        if nokkel not in punkt:
-            if tag == 'h':   # mellom (i,j) og (i+1,j)
-                a, b = v[j * w + i], v[j * w + i + 1]
-                t = (0.5 - a) / (b - a) if b != a else 0.5
-                punkt[nokkel] = (i + t, j)
-            else:            # mellom (i,j) og (i,j+1)
-                a, b = v[j * w + i], v[(j + 1) * w + i]
-                t = (0.5 - a) / (b - a) if b != a else 0.5
-                punkt[nokkel] = (i, j + t)
-        return nokkel
-
-    nabo = {}
-
-    def koble(p, q):
-        nabo.setdefault(p, []).append(q)
-        nabo.setdefault(q, []).append(p)
-
-    for j in range(h - 1):
-        for i in range(w - 1):
-            a, b, d, e = v[j * w + i], v[j * w + i + 1], v[(j + 1) * w + i + 1], v[(j + 1) * w + i]
-            k = (8 if a > .5 else 0) | (4 if b > .5 else 0) | (2 if d > .5 else 0) | (1 if e > .5 else 0)
-            if k in (0, 15):
-                continue
-            T, Hh, Bn, V = kant('h', i, j), kant('v', i + 1, j), kant('h', i, j + 1), kant('v', i, j)
-            par = {1: [(V, Bn)], 14: [(V, Bn)], 2: [(Bn, Hh)], 13: [(Bn, Hh)], 3: [(V, Hh)], 12: [(V, Hh)],
-                   4: [(T, Hh)], 11: [(T, Hh)], 5: [(V, T), (Bn, Hh)], 6: [(T, Bn)], 9: [(T, Bn)],
-                   7: [(V, T)], 8: [(V, T)], 10: [(T, Hh), (V, Bn)]}[k]
-            for p, q in par:
-                koble(p, q)
-
-    brukt = set()
-    ut = []
-    for start in nabo:
-        if start in brukt:
-            continue
-        # start helst i en ende
-        kjede = deque([start])
-        brukt.add(start)
-        for retning in (0, 1):
-            cur = start
-            while True:
-                neste = [n for n in nabo[cur] if n not in brukt]
-                if not neste:
-                    break
-                cur = neste[0]
-                brukt.add(cur)
-                (kjede.append if retning == 0 else kjede.appendleft)(cur)
-        ut.append([punkt[p] for p in kjede])
-    return ut
+def kryss(x, y, r=7):
+    """Siktekryss som markerer en topp."""
+    return (f'M{x - 2 * r},{y} L{x + 2 * r},{y} M{x},{y - 2 * r} L{x},{y + 2 * r} '
+            f'M{x + r},{y} A{r},{r} 0 1 1 {x - r},{y} A{r},{r} 0 1 1 {x + r},{y}')
 
 
-def dp(pts, eps):
-    """Douglas–Peucker-forenkling."""
-    if len(pts) < 3:
-        return pts
-    (x1, y1), (x2, y2) = pts[0], pts[-1]
-    dx, dy = x2 - x1, y2 - y1
-    lengde = math.hypot(dx, dy) or 1e-9
-    maks, idx = 0, 0
-    for i in range(1, len(pts) - 1):
-        x, y = pts[i]
-        d = abs(dy * x - dx * y + x2 * y1 - y2 * x1) / lengde
-        if d > maks:
-            maks, idx = d, i
-    if maks > eps:
-        return dp(pts[:idx + 1], eps)[:-1] + dp(pts[idx:], eps)
-    return [pts[0], pts[-1]]
+graner, midtlinjer = [], []
+for g in GRANER:
+    a, b = gran(*g)
+    graner.append(a)
+    midtlinjer.append(b)
 
+fall = ' '.join(f'M{x},{688 if x < 1200 else 684} L{x},722' for x in range(1075, 1340, 24))
 
-def lengde(pts):
-    return sum(math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]) for i in range(len(pts) - 1))
-
-
-def sti(alle):
-    deler = []
-    f = 1 / SKALA
-    for pts in alle:
-        if lengde(pts) < MINSTE_LINJE:
-            continue
-        p = dp(pts, FORENKLE)
-        deler.append('M' + ' '.join(f'{x * f:.1f},{y * f:.1f}' for x, y in p))
-    return ''.join(deler)
-
-
-silhuett = sti(linjer(himmel))
-detaljer = sti(linjer(lys_maske)) + sti(linjer(mork_maske))
-
-svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {FB} {FH}" width="{FB}" height="{FH}">
-<!-- Blåkopi av img/forside-skog.jpg, laget av verktoy/blaakopi.py. Ikke rediger for hånd. -->
-<g fill="none" stroke="{FARGE}" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke">
-<path d="{detaljer}" stroke-opacity="{STYRKE_DETALJ}" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
-<path d="{silhuett}" stroke-opacity="{STYRKE_SILHUETT}" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
-</g>
+svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1672 941" width="1672" height="941">
+<!-- Blåkopi av img/forside-skog.jpg, laget av verktoy/blaakopi.py. Endre der, ikke her. -->
+<style>path{{fill:none;stroke:{FARGE};stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}}
+.silhuett{{stroke-width:1.6;stroke-opacity:.9}} .hard{{stroke-width:1.1;stroke-opacity:.62}} .tre{{stroke-width:1;stroke-opacity:.5}}
+.hjelp{{stroke-width:.8;stroke-opacity:.35;stroke-dasharray:4 5}} .fin{{stroke-width:.8;stroke-opacity:.4}}</style>
+<path class="hjelp" d="M0,620 L1672,620"/>
+<path class="hjelp" d="{linje(STROM)} {' '.join(midtlinjer)}"/>
+<path class="fin" d="{' '.join(linje(r) for r in RYGGER)} {fall}"/>
+<path class="tre" d="{' '.join(graner)}"/>
+<path class="hard" d="{' '.join(linje(h, True) for h in HELLER)} {' '.join(linje(s, True) for s in STEINER)} {' '.join(linje(s) for s in STEINER_APNE)} {linje(ELV_LANGT)} {linje(ELV_NAER)} {linje(TERSKEL)} {linje(FOT)}"/>
+<path class="silhuett" d="{linje(SILHUETT)}"/>
+<path class="hard" d="{' '.join(kryss(x, y) for x, y in TOPPER)}"/>
 </svg>
 '''
-mal = os.path.join(rot, 'img', 'forside-studio-blaakopi.svg')
+her = os.path.dirname(os.path.abspath(__file__))
+mal = os.path.join(os.path.dirname(her), 'img', 'forside-studio-blaakopi.svg')
 with open(mal, 'w') as fil:
     fil.write(svg)
-print(f'skrev {mal}: {len(svg) // 1024} kB, terskel ru {tRu:.1f}, skille {skille:.0f}, lys {t_lys:.0f}, mørk {t_mork:.0f}')
+print(f'skrev {mal}: {len(svg) // 1024} kB')
