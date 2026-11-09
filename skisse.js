@@ -1,18 +1,18 @@
-/* Studio-halvdelen på forsiden: skogbildet fortsetter over skillet, men som en røff digital strektegning.
+/* Studio-halvdelen på forsiden: skogbildet fortsetter over skillet, men som en enkel, skarp strektegning.
    Skriptet legger det samme bildet med samme beskjæring som på Skog-siden (object-fit: cover, object-position 30% 50%),
-   finner kantene i bildet (Sobel) og tegner dem i Studio-blått på et lerret. Det skjer én gang, og på nytt bare ved ny størrelse.
+   glatter det kraftig ut så bare de store formene står igjen (fjellrygger, skylag, tregrense, elvebredd),
+   finner kantene (Sobel), tynner dem til én piksel brede streker og tegner dem i Studio-blått i full oppløsning.
+   Det skjer én gang, og på nytt bare ved ny størrelse.
 
    Verdier som er greie å justere:
-   - PIKSEL:    hvor grov tegningen er. 1 = skarp, 2 = tydelig pikselert og «digital».
-   - TERSKEL:   hvor sterk en kant må være for å bli tegnet (0–1). Høyere = færre, renere streker.
-   - STYRKE:    opasitet på de sterkeste strekene.
-   - TRINN:     antall gråtoner strekene får. Få trinn (3–4) gir et røffere, mer digitalt uttrykk.
-   - TEKSTRO:   hvor mye tegningen tones ned bak JOTAX STUDIO (0 = ingen nedtoning, 1 = helt borte midt bak teksten). */
+   - FORENKLING: hvor mye bildet glattes ut før kantene finnes. Høyere = færre detaljer, mer minimalistisk (3–10).
+   - TERSKEL:    hvor tydelig en kant må være for å starte en strek (0–1). Høyere = færre, lengre streker.
+   - STYRKE:     opasitet på de sterkeste strekene.
+   - TEKSTRO:    hvor mye tegningen tones ned bak JOTAX STUDIO (0 = ingen nedtoning, 1 = helt borte midt bak teksten). */
 (() => {
-  const PIKSEL = 1.6;
-  const TERSKEL = 0.22;
-  const STYRKE = 0.62;
-  const TRINN = 4;
+  const FORENKLING = 5;
+  const TERSKEL = 0.36;
+  const STYRKE = 0.7;
   const TEKSTRO = 0.85;
   const FARGE = [141, 181, 200];               // samme lyseblå som kanten på Studio-merket (#8DB5C8)
   const BILDE = { posX: 0.3, posY: 0.5 };      // object-position for skogbildet i forside.css
@@ -29,59 +29,72 @@
     const B = hjem.clientWidth, H = hjem.clientHeight;
     if (!B || !H || !foto.naturalWidth) return;
 
-    // 1. bildet i lav oppløsning, med samme beskjæring som skogbildet
-    const w = Math.round(B / PIKSEL), h = Math.round(H / PIKSEL);
+    // 1. bildet i skjermens oppløsning, glattet kraftig ut (tre runder boksuttjevning ≈ gaussisk), så bare de store formene står igjen
+    const w = B, h = H;
     arbeid.width = w; arbeid.height = h;
     const s = Math.max(w / foto.naturalWidth, h / foto.naturalHeight);
     const bw = foto.naturalWidth * s, bh = foto.naturalHeight * s;
     actx.drawImage(foto, (w - bw) * BILDE.posX, (h - bh) * BILDE.posY, bw, bh);
     const px = actx.getImageData(0, 0, w, h);
-
-    // 2. lysstyrke, mykt utglattet så småstøy i løv og vann ikke blir streker
-    const L = new Float32Array(w * h);
-    for (let i = 0, p = 0; i < L.length; i++, p += 4) L[i] = 0.299 * px.data[p] + 0.587 * px.data[p + 1] + 0.114 * px.data[p + 2];
-    let M = L;
-    for (let gang = 0; gang < 2; gang++) {           // to runder utglatting
-      const N = new Float32Array(w * h);
-      for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) {
-        const i = y * w + x;
-        N[i] = (M[i] * 4 + M[i - 1] + M[i + 1] + M[i - w] + M[i + w]) / 8;
+    let M = new Float32Array(w * h);
+    for (let i = 0, p = 0; i < M.length; i++, p += 4) M[i] = 0.299 * px.data[p] + 0.587 * px.data[p + 1] + 0.114 * px.data[p + 2];
+    const rad = Math.max(1, Math.round(FORENKLING * Math.min(1, Math.max(0.8, Math.max(w, h) / 1400))));
+    const T = new Float32Array(w * h);
+    for (let gang = 0; gang < 3; gang++) {
+      for (let y = 0; y < h; y++) {            // vannrett
+        let sum = 0; const o = y * w;
+        for (let x = -rad; x <= rad; x++) sum += M[o + Math.min(w - 1, Math.max(0, x))];
+        for (let x = 0; x < w; x++) { T[o + x] = sum / (2 * rad + 1); sum += M[o + Math.min(w - 1, x + rad + 1)] - M[o + Math.max(0, x - rad)]; }
       }
-      M = N;
+      for (let x = 0; x < w; x++) {            // loddrett
+        let sum = 0;
+        for (let y = -rad; y <= rad; y++) sum += T[Math.min(h - 1, Math.max(0, y)) * w + x];
+        for (let y = 0; y < h; y++) { M[y * w + x] = sum / (2 * rad + 1); sum += T[Math.min(h - 1, y + rad + 1) * w + x] - T[Math.max(0, y - rad) * w + x]; }
+      }
     }
 
-    // 3. kantstyrke (Sobel), normalisert mot de sterkeste kantene i bildet
-    const G = new Float32Array(w * h);
-    let maks = 0;
+    // 2. kantstyrke og retning (Sobel)
+    const G = new Float32Array(w * h), R = new Uint8Array(w * h);
     for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) {
       const i = y * w + x;
       const gx = -M[i - w - 1] - 2 * M[i - 1] - M[i + w - 1] + M[i - w + 1] + 2 * M[i + 1] + M[i + w + 1];
       const gy = -M[i - w - 1] - 2 * M[i - w] - M[i - w + 1] + M[i + w - 1] + 2 * M[i + w] + M[i + w + 1];
-      const g = Math.sqrt(gx * gx + gy * gy);
-      G[i] = g; if (g > maks) maks = g;
+      G[i] = Math.sqrt(gx * gx + gy * gy);
+      R[i] = Math.round((Math.atan2(gy, gx) * 4 / Math.PI + 8) % 4) % 4;   // 0 vannrett, 1 skrå, 2 loddrett, 3 andre skrå
     }
-    // bruk 98-persentilen i stedet for maks, så noen få ekstreme kanter ikke gjør resten svak
     const utvalg = [];
-    for (let i = 0; i < G.length; i += 7) utvalg.push(G[i]);
+    for (let i = 0; i < G.length; i += 11) utvalg.push(G[i]);
     utvalg.sort((a, b) => a - b);
-    const norm = utvalg[Math.floor(utvalg.length * 0.98)] || maks || 1;
+    const norm = utvalg[Math.floor(utvalg.length * 0.99)] || 1;
 
-    // 4. streker i Studio-blått, med få gråtoner for et røft, digitalt uttrykk
+    // 3. tynne strekene (behold toppen på tvers av streken), og behold bare streker som henger sammen med en tydelig kant
+    const nabo = [1, w + 1, w, w - 1];
+    const V = new Float32Array(w * h);
+    for (let y = 2; y < h - 2; y++) for (let x = 2; x < w - 2; x++) {
+      const i = y * w + x, g = G[i], d = nabo[R[i]];
+      if (g >= G[i + d] && g >= G[i - d]) V[i] = g / norm;
+    }
+    const lav = TERSKEL * 0.45, med = new Uint8Array(w * h), ko = [];
+    for (let i = 0; i < V.length; i++) if (V[i] >= TERSKEL) { med[i] = 1; ko.push(i); }
+    const rundt = [-w - 1, -w, -w + 1, -1, 1, w - 1, w, w + 1];
+    while (ko.length) {
+      const i = ko.pop();
+      for (const d of rundt) { const j = i + d; if (!med[j] && V[j] >= lav) { med[j] = 1; ko.push(j); } }
+    }
     const ut = actx.createImageData(w, h);
-    for (let i = 0, p = 0; i < G.length; i++, p += 4) {
-      let v = (G[i] / norm - TERSKEL) / (1 - TERSKEL);
-      if (v <= 0) continue;
-      v = Math.ceil(Math.min(1, v) * TRINN) / TRINN;
+    for (let i = 0; i < V.length; i++) {
+      if (!med[i]) continue;
+      const p = i * 4;
       ut.data[p] = FARGE[0]; ut.data[p + 1] = FARGE[1]; ut.data[p + 2] = FARGE[2];
-      ut.data[p + 3] = Math.round(v * STYRKE * 255);
+      ut.data[p + 3] = Math.round(Math.min(1, 0.45 + V[i]) * STYRKE * 255);
     }
     actx.putImageData(ut, 0, 0);
 
-    // 5. skalert opp uten utjevning, så pikslene står igjen
+    // 4. over på lerretet i skjermens oppløsning
     const dpr = Math.min(2, window.devicePixelRatio || 1);
     lerret.width = Math.round(B * dpr); lerret.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.imageSmoothingEnabled = false;
+    ctx.imageSmoothingEnabled = true;
     ctx.clearRect(0, 0, B, H);
     ctx.drawImage(arbeid, 0, 0, B, H);
 
