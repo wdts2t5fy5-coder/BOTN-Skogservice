@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=Karla:wght@400;500;600;700&family=Montserrat:wght@600&display=swap" />
   <link rel="stylesheet" href="/styles.css?v=20261118c" />
-  <link rel="stylesheet" href="/forside.css?v=20261118f" />
+  <link rel="stylesheet" href="/forside.css?v=20261118g" />
 </head>
 <body>
 <!-- merket, og de to halvdelene hver for seg: venstre er skog, høyre er studio -->
@@ -231,7 +231,7 @@
       cx /= 3 * A; cy /= 3 * A;
       hjem.style.setProperty('--l-x', cx + 'px'); hjem.style.setProperty('--l-y', cy + 'px');
       hjem.style.setProperty('--r-x', (B - cx) + 'px'); hjem.style.setProperty('--r-y', (H - cy) + 'px');
-      // PC: tekstene står i det åpne rommet inne i hver halvlogo, aldri over glasset, og skrifta tilpasses rommet.
+      // PC: tekstene starter i det åpne rommet inne i hver halvlogo og stikker ut over glasset, i vanlig størrelse.
       // Rommet er målt i logoen: mellom de to armene (35–64 % av høyden) og mellom ytterkanten og den loddrette
       // stammen (34,5–65,6 % av halvdelens bredde for Skog, speilvendt for Studio)
       const smal = matchMedia('(max-aspect-ratio:4/5),(max-width:700px)').matches;
@@ -242,13 +242,10 @@
       [['.side-l', sc.left + hb * 0.345, sc.left + hb * 0.656], ['.side-r', sc.left + sc.width * 0.5723 + hb * 0.344, sc.left + sc.width * 0.5723 + hb * 0.655]].forEach(([side, x0, x1]) => {
         const el = hjem.querySelector(side);
         if (!el) return;
-        if (!inni) { ['--bx', '--by', '--bw', '--nfs', '--tfs'].forEach((p) => el.style.removeProperty(p)); return; }
-        const bw = x1 - x0 - 2 * luft;
+        ['--nfs', '--tfs', '--bw'].forEach((p) => el.style.removeProperty(p));
+        if (!inni) { ['--bx', '--by'].forEach((p) => el.style.removeProperty(p)); return; }
         el.style.setProperty('--bx', (x0 - hr.left + luft) + 'px');
         el.style.setProperty('--by', (sc.top - hr.top + sc.height * 0.355 + luft) + 'px');
-        el.style.setProperty('--bw', bw + 'px');
-        el.style.setProperty('--nfs', Math.min(44, bw / 5.9) + 'px');
-        el.style.setProperty('--tfs', Math.max(11.5, Math.min(15, bw / 12.5)) + 'px');
       });
       // beskrivelsen starter under J-en i JOTAX (Skog) og S-en i STUDIO
       [['.side-l', '.f-rad .ord'], ['.side-r', '.tillegg']].forEach(([side, ord]) => {
@@ -258,8 +255,7 @@
         el.style.setProperty('--inn', (venstre - el.getBoundingClientRect().left) + 'px');
         // beskrivelsen holder seg innenfor sin egen halvdel når skillet er loddrett, ellers innenfor skjermen
         const grense = Math.abs(v) < 0.02 && side === '.side-l' ? B / 2 - 14 : B - 16;
-        const bredde = inni ? parseFloat(el.style.getPropertyValue('--bw')) - (venstre - el.getBoundingClientRect().left) : grense - venstre;
-        el.style.setProperty('--maks', Math.max(inni ? 60 : 110, bredde) + 'px');
+        el.style.setProperty('--maks', Math.max(110, grense - venstre) + 'px');
       });
       // PC: midtstill begge blokkene i høyden i rommet, med samme topp så JOTAX og JOTAX står på linje
       if (inni) {
