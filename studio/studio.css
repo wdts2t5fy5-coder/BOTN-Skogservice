@@ -94,6 +94,16 @@
   .arbeid-kort .domene{font:500 12px/1.4 var(--mono);color:var(--accent);margin-top:6px}
   .arbeid-kort .domene::after{content:" ↗"}
 
+  /* ---------- om AI ---------- */
+  .s-ai{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(36px,6vw,96px);align-items:start}
+  .s-ai-tekst{display:grid;gap:20px}
+  .s-ai-tekst p{max-width:56ch}
+  .s-ai-poeng{margin-top:6px;padding:4px 0 4px 20px;border-left:2px solid var(--accent);font-family:var(--display);font-size:clamp(20px,1.9vw,25px);line-height:1.4}
+  .s-ai-lister{display:grid;gap:14px}
+  .s-ai-lister h3{font-size:clamp(20px,1.8vw,24px);line-height:1.2;margin-top:10px}
+  .s-ai-lister h3:first-child{margin-top:0}
+  .s-ai-liste{grid-template-columns:1fr}
+
   /* ---------- slik jobber jeg ---------- */
   .studio .steps{grid-template-columns:repeat(3,minmax(0,1fr))}
 
@@ -102,7 +112,7 @@
   .s-kontakt .sec-head{margin-bottom:0}
 
   @media (max-width:980px){
-    .s-om,.rad,.s-kontakt{grid-template-columns:1fr}
+    .s-om,.s-ai,.rad,.s-kontakt{grid-template-columns:1fr}
     .rad{gap:18px}
     .rad-ikon{display:none}
     .arbeid-liste{grid-template-columns:1fr}
