@@ -180,3 +180,8 @@
   }
   /* slagordet står alltid samlet på sin egen linje */
   .f-linje .slagord{display:block;white-space:nowrap}
+  /* PC: hver tekstblokk står i det åpne rommet inne i sin halvlogo (mål og skriftstørrelse settes av skriptet i index.html) */
+  .hjem.inni .side{left:var(--bx);top:var(--by);width:var(--bw);max-width:none;translate:none;justify-items:start;text-align:left}
+  .hjem.inni .side .f-navn{justify-items:start}
+  /* mobil og smale skjermer: begge blokkene starter på samme høyde, så JOTAX og JOTAX står på linje */
+  .hjem:not(.inni) .side,.hjem:not(.inni) .side-r{top:calc(var(--l-y,50%) - var(--nfs) * 2);translate:-50% 0}
