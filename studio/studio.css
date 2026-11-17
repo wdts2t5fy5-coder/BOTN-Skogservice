@@ -84,6 +84,10 @@
   .arbeid-tittel{font:700 11.5px/1.3 var(--body);letter-spacing:.15em;text-transform:uppercase;color:var(--accent)}
   .arbeid-liste{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
   .arbeid-kort{position:relative;display:grid;gap:6px;align-content:start;height:100%;padding:18px 18px 20px;border:1px solid var(--line);border-radius:var(--rund-stor);background:var(--flate);text-decoration:none;color:var(--fg);transition:border-color .25s ease,background-color .25s ease,transform .25s ease}
+  /* skjermbilde av nettsiden øverst i kortet, kant i kant */
+  .arbeid-kort{overflow:hidden}
+  .arbeid-kort img{display:block;width:calc(100% + 36px);max-width:none;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;margin:-18px -18px 10px;border-bottom:1px solid var(--line);transition:transform .4s ease}
+  .arbeid-kort:hover img{transform:scale(1.02)}
   .arbeid-kort:hover{border-color:var(--accent);background:rgba(141,181,200,.07);transform:translateY(-2px)}
   .arbeid-kort b{font-family:var(--display);font-variation-settings:'SOFT' 40;font-weight:500;font-size:21px;line-height:1.2}
   .arbeid-kort span{font-size:14px;color:var(--muted)}
