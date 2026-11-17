@@ -48,7 +48,7 @@
   @keyframes inn-r{from{transform:translateX(16px)}}
 
   /* glasset: sløret, lysere utgave av bildet bak, med en lys kant og et skjær over */
-  .skygge path{fill:var(--glass-skygge);filter:blur(14px);transform:translate(0,6px)}
+  .skygge path{fill:var(--glass-skygge);filter:var(--glass-skygge-blur);transform:var(--glass-skygge-flytt)}
   /* klart glass: bakgrunnen synes tydelig gjennom, med et svakt skjær og en skarp, lys kant */
   .glass{position:absolute;top:0;left:0;height:100%;width:100%;-webkit-backdrop-filter:var(--glass-filter);backdrop-filter:var(--glass-filter);background:var(--glass-skjaer);background-color:transparent;transition:background-color .6s ease}
   /* bakgrunnen holdes mørk; i stedet farges glasset svakt av kantfargen når man holder over eller har valgt halvdelen */
@@ -185,3 +185,6 @@
   .hjem.inni .side .f-navn{justify-items:start}
   /* mobil og smale skjermer: begge blokkene starter på samme høyde, så JOTAX og JOTAX står på linje */
   .hjem:not(.inni) .side,.hjem:not(.inni) .side-r{top:calc(var(--l-y,50%) - var(--nfs) * 2);translate:-50% 0}
+  /* lysskjæret strekkes over hele logoen, så det går jevnt over begge halvdelene i stedet for å starte på nytt i hver (100/42,77 = 233,8 %) */
+  .halv-l .glass{background-size:233.8% 100%;background-position:0 0;background-repeat:no-repeat}
+  .halv-r .glass{background-size:233.8% 100%;background-position:100% 0;background-repeat:no-repeat}
