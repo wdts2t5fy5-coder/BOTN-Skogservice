@@ -5,7 +5,7 @@
   @property --rot{syntax:'<angle>';inherits:true;initial-value:0deg}
   @property --skyv-l{syntax:'<length-percentage>';inherits:true;initial-value:0%}
   @property --skyv-r{syntax:'<length-percentage>';inherits:true;initial-value:0%}
-  .hjem{--rot:0deg;--skyv-l:0%;--skyv-r:0%;--str:min(80vh,64vw);--rom:clamp(24px,5.5vw,96px);position:relative;height:100vh;height:100svh;min-height:620px;max-height:1150px;overflow:hidden;background:#0A0806;color:var(--bein)}
+  .hjem{--rot:0deg;--skyv-l:0%;--skyv-r:0%;--str:min(128vh,104vw);--rom:clamp(24px,5.5vw,96px);position:relative;height:100vh;height:100svh;min-height:620px;max-height:1150px;overflow:hidden;background:#0A0806;color:var(--bein)}
 
   /* bakgrunnsbildene fyller hver sin halvdel av skjermen, delt langs kløften gjennom midten.
      Skillelinja går gjennom midten med samme vinkel som merket (--rot), så den følger med når merket rettes opp.
@@ -79,8 +79,10 @@
   .side-l{left:var(--rom);top:clamp(120px,17vh,180px)}
   .side-r{right:var(--rom);bottom:clamp(72px,12vh,140px);justify-items:end;text-align:right}
   .side-r .f-navn{justify-items:end}
-  .side-l .s-merke{color:var(--rust-lys)}
-  .side-r .s-merke{color:#8DB5C8}
+  /* hele merket ved navnet: halvdelen som hører til siden i sin farge, den andre hvit som i originallogoen */
+  .s-merke path{fill:var(--bein)}
+  .side-l .s-merke .m-l{fill:var(--rust-lys)}
+  .side-r .s-merke .m-r{fill:#8DB5C8}
   .side-r .f-linje{margin-top:calc(var(--luft) - var(--opp) - var(--nfs) * .1415)}
   .f-navn{grid-row:1;margin:0;font-family:"Montserrat",var(--body);font-weight:600;font-size:var(--nfs);line-height:1;letter-spacing:.16em;text-transform:uppercase;text-shadow:0 2px 24px rgba(6,8,7,.5)}
   /* logohalvdelen står foran ordet på samme linje. Hos Studio kommer STUDIO på linjen under */
@@ -88,7 +90,7 @@
   .f-rad{display:flex;align-items:center;gap:.42em}
   .f-navn .ord{margin-right:-.16em}
   .f-navn .tillegg{color:#A9CADB;justify-self:center}
-  .s-merke{width:.5em;height:1.2em;fill:currentColor}
+  .s-merke{width:1.16em;height:1.2em}
   /* PC: beskrivelsen står under merket. Mobil: merket til venstre og beskrivelsen til høyre, trappet ned.
      På mobil flukter toppen av versalene i teksten med bunnen av merket, på PC er det litt luft imellom.
      Versalene i Karla starter (lh/2 − 0,2925) av tekstens størrelse ned i linja, så teksten trekkes opp så mye.
@@ -168,12 +170,12 @@
   .hjem .side-r{left:var(--r-x,75%);top:var(--r-y,70%)}
   .hjem .side .f-navn{grid-column:auto;justify-items:center}
   /* STUDIO starter der JOTAX starter, så merket stikker frem til venstre slik som hos Jotax (merket .5em + mellomrom .42em) */
-  .hjem .side .f-navn .tillegg{justify-self:start;margin-left:.92em}
+  .hjem .side .f-navn .tillegg{justify-self:start;margin-left:1.58em}
   .hjem .side .f-navn .f-rad{justify-self:start}
   /* beskrivelsen står venstrejustert og starter der J-en i JOTAX (Skog) eller S-en i STUDIO starter. --inn måles i skriptet */
   .hjem .side .f-linje{grid-column:auto;position:absolute;top:100%;left:var(--inn,0px);text-align:left;width:min(13em,var(--maks,13em))}
   @media (max-aspect-ratio:4/5),(max-width:700px){
-    .hjem .side{--luft:12px}
+    .hjem .side{--luft:12px;--nfs:clamp(21px,6.2vw,40px);--tfs:13px}
     .hjem .side .f-linje{width:min(12em,var(--maks,12em))}
   }
   /* slagordet står alltid samlet på sin egen linje */
