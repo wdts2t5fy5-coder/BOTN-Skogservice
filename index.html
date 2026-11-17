@@ -14,8 +14,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=Karla:wght@400;500;600;700&family=Montserrat:wght@600&display=swap" />
-  <link rel="stylesheet" href="/styles.css?v=20261107x" />
-  <link rel="stylesheet" href="/forside.css?v=20261109d" />
+  <link rel="stylesheet" href="/styles.css?v=20261118b" />
+  <link rel="stylesheet" href="/forside.css?v=20261118b" />
 </head>
 <body>
 <!-- merket, og de to halvdelene hver for seg: venstre er skog, høyre er studio -->
@@ -215,12 +215,14 @@
     if (!rolig.matches) requestAnimationFrame(steg);
 
     /* ---------- plassering av navnene: tyngdepunktet til hver halvdel av bildet ----------
-       Skillet går gjennom midten i 45 grader. Venstre/øvre del er alt der x + y < (B + H) / 2 */
+       Skillet går gjennom midten med samme vinkel som merket (--rot). Skog-delen er alt på venstre/øvre side av det */
     const plasser = () => {
-      const B = hjem.clientWidth, H = hjem.clientHeight, k = (B + H) / 2;
+      const B = hjem.clientWidth, H = hjem.clientHeight;
+      const v = (parseFloat(getComputedStyle(hjem).getPropertyValue('--rot')) || 0) * Math.PI / 180;
+      const nx = Math.cos(v), ny = Math.sin(v), k = nx * B / 2 + ny * H / 2;
       const hjorner = [[0, 0], [B, 0], [B, H], [0, H]], del = [];
       for (let i = 0; i < 4; i++) {
-        const a = hjorner[i], b = hjorner[(i + 1) % 4], fa = a[0] + a[1] - k, fb = b[0] + b[1] - k;
+        const a = hjorner[i], b = hjorner[(i + 1) % 4], fa = nx * a[0] + ny * a[1] - k, fb = nx * b[0] + ny * b[1] - k;
         if (fa <= 0) del.push(a);
         if ((fa < 0) !== (fb < 0)) { const t = fa / (fa - fb); del.push([a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])]); }
       }

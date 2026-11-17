@@ -116,7 +116,7 @@
   /* venstre halvdel av merket, tegnet opp som en skisse */
   /* merkehalvdelen på undersidene ligger nøyaktig der den stoppet på forsiden etter opprettingen: samme størrelse (--str),
      midt i en skjermhøyde som forsidens topp, og med venstre eller høyre halvdel der den var i hele merket */
-  .hero,.s-hero{--str:min(128vh,104vw);--sw:calc(var(--str) * 376.4 / 389.2);--glipe:clamp(28px,3.5vw,64px);--marg:clamp(20px,4.5vw,72px)}
+  .hero,.s-hero{--str:min(80vh,64vw);--sw:calc(var(--str) * 376.4 / 389.2);--glipe:clamp(28px,3.5vw,64px);--marg:clamp(20px,4.5vw,72px)}
   .tegning{position:absolute;top:calc(clamp(620px,100svh,1150px) / 2);height:var(--str);aspect-ratio:161/389.2;transform:translateY(-50%);pointer-events:none}
   @media (max-aspect-ratio:4/5),(max-width:700px){.hero,.s-hero{--str:min(150vw,96vh)}}
   /* teksten og knappene står ved siden av glasset, aldri over det. Skog: til høyre for halvdelen. Overskriften krymper med plassen (cqi) */
