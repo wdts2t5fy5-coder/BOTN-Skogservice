@@ -140,6 +140,9 @@
   .hvor dd{margin:0}
   .felles-side{display:grid;gap:clamp(28px,4vw,44px);scroll-margin-top:90px}
   .felles-side .portrett{max-width:300px;justify-self:start}
+  /* den håndskrevne bildeteksten står over portrettet, med pila ned mot bildet */
+  .felles-side .portrett{margin-top:92px}
+  .felles-side .lapp{top:auto;bottom:100%;left:-4%;margin-bottom:-22px;z-index:1}
   .felles-side .contact-val{font-size:clamp(21px,2.2vw,28px)}
 
   /* ---------- høy og smal skjerm: samme vinkel, merket fyller bredden. Jotax øverst, Studio nederst ---------- */
@@ -159,7 +162,7 @@
   }
   @media (max-width:760px){
     .felles,.hvor{grid-template-columns:1fr}
-    .felles-side .portrett{max-width:260px;margin-top:0}
+    .felles-side .portrett{max-width:260px;margin-top:104px}
   }
 
   /* ---------- navnene midt i hver sin halvdel av bildet ----------
