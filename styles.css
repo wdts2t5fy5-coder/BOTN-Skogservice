@@ -167,6 +167,7 @@
   /* ---------- om meg ---------- */
   .om{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,7vw,110px);align-items:center}
   .portrett{position:relative;margin:0;max-width:430px;justify-self:center;width:100%}
+  .portrett figcaption{margin-top:12px;font-size:14px;line-height:1.45;color:var(--muted);font-style:italic}
   .portrett img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 16%;border-radius:var(--stein);filter:saturate(.78) sepia(.12) contrast(1.02)}
   .lapp{position:absolute;left:-4%;top:-7%;max-width:11em;color:var(--accent);transform:rotate(-5deg);text-align:left}
   .lapp svg{display:block;width:54px;height:40px;margin:2px 0 0 54%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -395,7 +396,7 @@
   .foot-meta a:hover{color:var(--bein);border-color:currentColor}
   a.foot-txt{text-decoration:none;transition:color .2s ease}
   a.foot-txt:hover{color:var(--bein)}
-  /* plassholdertekst som Kris skal skrive om */
+  /* plassholdertekst som Krister skal skrive om */
   .plass{background:rgba(197,138,88,.16);outline:1px dashed var(--accent);outline-offset:2px;border-radius:3px;padding:0 .2em}
 
   /* ---------- kommer rolig inn når man ruller ---------- */
