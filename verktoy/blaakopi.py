@@ -25,12 +25,10 @@ SILHUETT = [(255, 350), (275, 347), (306, 347), (340, 340), (375, 338), (400, 34
             (1500, 197), (1525, 206), (1550, 219), (1569, 228)]
 TOPPER = [(1038, 149), (1197, 153), (1297, 149)]
 
-# kammen på den skogkledde åsen foran fjellet (tegnes med små tretopper langs linja)
-SKOGKAM = [(598, 475), (654, 431), (704, 400), (748, 381), (798, 375), (841, 381), (885, 384), (935, 391), (966, 388),
-           (998, 400), (1023, 416), (1060, 425), (1140, 431), (1220, 438), (1300, 445)]
-
-# tretoppene i skogen bak elva (en tydelig kant omtrent 90 px under åskammen, går over skillet mellom bildene)
-SKOGKANT = [(680, 500), (730, 485), (780, 475), (830, 465), (880, 450), (920, 445), (960, 440), (1010, 440), (1060, 445), (1110, 450)]
+# ryggen på åsen foran fjellet: stiger fra venstre, når toppen rundt x 900 (inne på Studio-siden) og faller ned mot skogen
+# til høyre. Tegnes som en jevn ryggkontur, ikke som tretopper, slik den ser ut i fotoet
+AASRYGG = [(598, 470), (640, 435), (693, 414), (745, 398), (798, 387), (850, 382), (893, 379), (924, 379), (956, 387),
+           (987, 403), (1019, 422), (1040, 427)]
 
 # graner: (x, topp, bunn, halv bredde ved bunnen)
 GRANER = [(45, -20, 760, 150), (203, 197, 650, 75), (345, 281, 640, 60), (425, 347, 630, 45), (459, 406, 625, 35),
@@ -127,10 +125,11 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1672 941" width="
 .silhuett{{stroke-width:1.6;stroke-opacity:.9}} .hard{{stroke-width:1.1;stroke-opacity:.62}} .tre{{stroke-width:1;stroke-opacity:.5}}
 .hjelp{{stroke-width:.8;stroke-opacity:.32;stroke-dasharray:4 5}} .fin{{stroke-width:.8;stroke-opacity:.4}}</style>
 <path class="hjelp" d="M0,620 L1672,620 {linje(STROM)} {' '.join(midtlinjer)}"/>
-<path class="fin" d="{kam(SKOGKAM)} {kam(SKOGKANT, 12, 9)} {fall}"/>
+<path class="fin" d="{fall}"/>
 <path class="tre" d="{' '.join(graner)}"/>
 <path class="hard" d="{' '.join(linje(h, True) for h in HELLER)} {' '.join(linje(st, True) for st in STEINER)} {linje(ELV_LANGT)} {linje(ELV_NAER)} {linje(TERSKEL)} {linje(FOT)}"/>
 <path class="silhuett" d="{linje(SILHUETT)}"/>
+<path class="hard" d="{linje(AASRYGG)}"/>
 <path class="hard" d="{' '.join(kryss(x, y) for x, y in TOPPER)}"/>
 </svg>
 '''
