@@ -60,14 +60,10 @@
   .kant path{fill:none;stroke:rgba(255,255,255,.8);stroke-width:var(--kant-bredde);stroke-linejoin:round;vector-effect:non-scaling-stroke}
   .halv-l .kant path{stroke:var(--kant-skog)}
   .halv-r .kant path{stroke:var(--kant-studio)}
-  /* streken som går rundt ytterlinjen som en slange: 20 tynne lag med felles hode, så den er solid foran og visner jevnt ut i halen.
-     Posisjon, lengde og fart styres av skriptet nederst i index.html (holder man over, biter slangen seg i halen).
-     --kb (fra site.js) gir riktig tykkelse uansett størrelse */
-  .kant .glod{vector-effect:none;stroke-width:calc(var(--kb,.6) * 1.6);stroke-linecap:butt;opacity:.095;stroke-dasharray:0 1}
-  .kant .runde{vector-effect:none;stroke-width:calc(var(--kb,.6) * 1.6);opacity:0}
-  /* bare streken og glasset: den faste kantlinjen vises bare ved tastaturfokus */
-  .kant path:not(.glod):not(.runde){stroke:transparent}
-  @media (prefers-reduced-motion:reduce){.kant .glod{stroke-dasharray:none;opacity:.03}}
+  /* en tynn, rolig kantlinje som viser formen; litt sterkere når man holder over eller har valgt halvdelen */
+  .kant path{stroke-opacity:.55;transition:stroke-opacity .4s ease}
+  .hjem:has(.lenke-l:hover) .halv-l .kant path,.hjem.gar-l .halv-l .kant path,
+  .hjem:has(.lenke-r:hover) .halv-r .kant path,.hjem.gar-r .halv-r .kant path{stroke-opacity:1}
   .hjem:not(.gar):has(.lenke-l:focus-visible) .halv-l .kant path,.hjem:not(.gar):has(.lenke-r:focus-visible) .halv-r .kant path{stroke:#fff;stroke-width:2.5}
 
   /* tekst og knapper: Jotax oppe til venstre, Studio nede til høyre */
