@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=Karla:wght@400;500;600;700&family=Montserrat:wght@600&display=swap" />
   <link rel="stylesheet" href="/styles.css?v=20261118o" />
-  <link rel="stylesheet" href="/forside.css?v=20261118q" />
+  <link rel="stylesheet" href="/forside.css?v=20261118p" />
 </head>
 <body>
 <!-- merket, og de to halvdelene hver for seg: venstre er skog, høyre er studio -->
@@ -63,9 +63,6 @@
 
   <!-- merket, stort og dreid 56 grader, så de ytre skrå kantene står loddrett. Kløften mellom halvdelene er skillet, halvdelene er glass. Bildene møtes midt i kløften.
        Glasshalvdelene er lenkene til hver side -->
-  <!-- hele halvdelen av skjermen er klikkbar og gir hover, ikke bare selve glasset -->
-  <a class="flate flate-l" href="/skog/" tabindex="-1" aria-hidden="true"></a>
-  <a class="flate flate-r" href="/studio/" tabindex="-1" aria-hidden="true"></a>
   <div class="scene">
     <span class="halv halv-l">
       <a class="glass lenke-l" href="/skog/" aria-label="Jotax: trefelling, vegetasjonsrydding og eiendomsservice"></a>
@@ -151,7 +148,7 @@
     if (!hjem) return;
     const rolig = matchMedia('(prefers-reduced-motion: reduce)');
     const nullstill = () => { hjem.classList.remove('gar', 'gar-l', 'gar-r'); hjem.querySelectorAll('.halv').forEach((h) => { h.style.animation = ''; }); };
-    document.querySelectorAll('.hjem .glass, .hjem .flate, .bar-links a[href="/skog/"], .bar-links a[href="/studio/"]').forEach((a) => {
+    document.querySelectorAll('.hjem .glass, .bar-links a[href="/skog/"], .bar-links a[href="/studio/"]').forEach((a) => {
       a.addEventListener('click', (e) => {
         if (rolig.matches || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
         e.preventDefault();
