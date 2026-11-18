@@ -16,8 +16,8 @@
 
     /* glassmerket: samme klare glass for begge halvdelene, bare kantfargen skiller dem */
     --glass-filter:blur(2.5px) saturate(1.2) brightness(1.08);
-    /* lyset kommer ovenfra og litt fra venstre, og går jevnt over hele logoen (se background-size på hver halvdel) */
-    --glass-skjaer:linear-gradient(170deg,rgba(240,240,236,.17) 0%,rgba(240,240,236,.06) 30%,rgba(240,240,236,.03) 60%,rgba(240,240,236,.07) 100%);
+    /* én lyskilde: ovenfra og litt fra venstre. Glansen avtar jevnt nedover og går over hele logoen (se background-size på hver halvdel) */
+    --glass-skjaer:linear-gradient(175deg,rgba(240,240,236,.16) 0%,rgba(240,240,236,.085) 25%,rgba(240,240,236,.04) 55%,rgba(240,240,236,.015) 100%);
     --glass-skygge:rgba(0,0,0,.2);
     --glass-skygge-flytt:translate(0,16px);
     --glass-skygge-blur:blur(18px);
