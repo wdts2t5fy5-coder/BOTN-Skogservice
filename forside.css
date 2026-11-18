@@ -48,7 +48,6 @@
   @keyframes inn-r{from{transform:translateX(16px)}}
 
   /* glasset: sløret, lysere utgave av bildet bak, med en lys kant og et skjær over */
-  .skygge path{fill:var(--glass-skygge);filter:var(--glass-skygge-blur);transform:var(--glass-skygge-flytt)}
   /* klart glass: bakgrunnen synes tydelig gjennom, med et svakt skjær og en skarp, lys kant */
   .glass{position:absolute;top:0;left:0;height:100%;width:100%;-webkit-backdrop-filter:var(--glass-filter);backdrop-filter:var(--glass-filter);background:var(--glass-skjaer);background-color:transparent;transition:background-color .6s ease}
   /* bakgrunnen holdes mørk; i stedet farges glasset svakt av kantfargen når man holder over eller har valgt halvdelen */

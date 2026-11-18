@@ -37,7 +37,6 @@
   .s-tegn{z-index:0;left:calc(50% - var(--sw) / 2 + var(--sw) * .5723)}
   /* samme klare glass som på forsiden, med blå kant: kanten tegnes først, så kommer glasset */
   .s-tegn > *{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-  .s-tegn .skygge path{fill:var(--glass-skygge);filter:var(--glass-skygge-blur);transform:var(--glass-skygge-flytt)}
   .s-glass{-webkit-backdrop-filter:var(--glass-filter);backdrop-filter:var(--glass-filter);background:var(--glass-skjaer) 100% 0/233.8% 100% no-repeat;
     clip-path:polygon(0.62% 0.04%,0.00% 0.28%,0.01% 99.13%,0.21% 99.69%,1.74% 99.94%,47.80% 87.29%,100.00% 72.30%,100.00% 54.39%,99.23% 54.13%,95.96% 54.59%,65.56% 61.35%,64.96% 65.56%,39.87% 72.43%,33.88% 73.94%,33.42% 73.78%,33.50% 25.76%,33.85% 25.61%,40.81% 27.37%,65.12% 33.84%,65.12% 36.44%,65.51% 36.75%,90.06% 42.43%,99.07% 44.26%,100.00% 43.86%,100.00% 27.61%,54.86% 14.70%,2.05% 0.06%)}
   .s-tegn .kant{color:var(--kant-studio)}
