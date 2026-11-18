@@ -15,20 +15,16 @@ FARGE = '#8DB5C8'
 # Alle mål er i piksler i img/forside-skog.jpg (1672×941) og dekker hele bildet, ikke bare den delen som vises på forsiden:
 # når man velger Studio, glir skogbildet bort og hele blåkopien kommer frem.
 
-# fjellsilhuetten mot himmelen: fjellkjeden langt til venstre, ryggen inn mot massivet, de tre toppene og ned bak granene
+# fjellsilhuetten mot himmelen: fjellkjeden langt til venstre, ryggen inn mot massivet, de tre toppene og ned bak granene.
+# Fra skillet mellom bildene (rundt x 810) stiger kammen jevnt helt opp til hovedtoppen, slik den gjør på Skog-siden
 SILHUETT = [(255, 350), (275, 347), (306, 347), (340, 340), (375, 338), (400, 341), (437, 353), (475, 359), (506, 369),
             (525, 366), (550, 350), (560, 344), (598, 343), (635, 341), (648, 338), (669, 325), (694, 313), (716, 300),
-            (748, 294), (773, 281), (798, 266), (810, 253), (829, 251), (848, 256), (866, 247), (885, 241), (901, 228),
+            (748, 294), (773, 281), (798, 266), (810, 253), (835, 248), (860, 243), (885, 236), (903, 226),
             (929, 200), (950, 200), (973, 188), (998, 169), (1023, 153), (1038, 149), (1054, 156), (1079, 169),
             (1107, 181), (1126, 184), (1150, 169), (1181, 159), (1197, 153), (1216, 159), (1234, 168), (1259, 164),
             (1278, 156), (1297, 149), (1325, 150), (1362, 150), (1394, 155), (1425, 164), (1456, 175), (1475, 188),
             (1500, 197), (1525, 206), (1550, 219), (1569, 228)]
 TOPPER = [(1038, 149), (1197, 153), (1297, 149)]
-
-# ryggen på åsen foran fjellet: stiger fra venstre, når toppen rundt x 900 (inne på Studio-siden) og faller ned mot skogen
-# til høyre. Tegnes som en jevn ryggkontur, ikke som tretopper, slik den ser ut i fotoet
-AASRYGG = [(598, 470), (640, 435), (693, 414), (745, 398), (798, 387), (850, 382), (893, 379), (924, 379), (956, 387),
-           (987, 403), (1019, 422), (1040, 427)]
 
 # graner: (x, topp, bunn, halv bredde ved bunnen)
 GRANER = [(45, -20, 760, 150), (203, 197, 650, 75), (345, 281, 640, 60), (425, 347, 630, 45), (459, 406, 625, 35),
@@ -129,7 +125,6 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1672 941" width="
 <path class="tre" d="{' '.join(graner)}"/>
 <path class="hard" d="{' '.join(linje(h, True) for h in HELLER)} {' '.join(linje(st, True) for st in STEINER)} {linje(ELV_LANGT)} {linje(ELV_NAER)} {linje(TERSKEL)} {linje(FOT)}"/>
 <path class="silhuett" d="{linje(SILHUETT)}"/>
-<path class="hard" d="{linje(AASRYGG)}"/>
 <path class="hard" d="{' '.join(kryss(x, y) for x, y in TOPPER)}"/>
 </svg>
 '''
