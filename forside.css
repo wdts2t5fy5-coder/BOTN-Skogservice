@@ -64,7 +64,7 @@
   .side-r .f-navn{justify-items:end}
   /* hele merket ved navnet: halvdelen som hører til siden i sin farge, den andre hvit som i originallogoen */
   .s-merke path{fill:var(--bein)}
-  .side-l .s-merke .m-l{fill:var(--rust-lys)}
+  .side-l .s-merke .m-l{fill:var(--tre-gronn)}
   .side-r .s-merke .m-r{fill:#EF77A9}
   .f-navn{grid-row:1;margin:0;font-family:"Montserrat",var(--body);font-weight:600;font-size:var(--nfs);line-height:1;letter-spacing:.16em;text-transform:uppercase;text-shadow:0 2px 24px rgba(6,8,7,.5)}
   /* logohalvdelen står foran ordet på samme linje. Hos Studio kommer STUDIO på linjen under */
@@ -72,7 +72,7 @@
   .f-rad{display:flex;align-items:center;gap:.42em}
   .f-navn .ord{margin-right:-.16em}
   /* sperret ut så TREFELLING er nøyaktig like bredt som DYRKOLBOTN */
-  .f-navn .tillegg{color:var(--rust-lys);justify-self:start;letter-spacing:.248em;margin-left:.09em;margin-right:-.248em}
+  .f-navn .tillegg{color:var(--tre-gronn);justify-self:start;letter-spacing:.248em;margin-left:.09em;margin-right:-.248em}
   .s-merke{width:1.16em;height:1.2em}
   /* PC: beskrivelsen står under merket. Mobil: merket til venstre og beskrivelsen til høyre, trappet ned.
      På mobil flukter toppen av versalene i teksten med bunnen av merket, på PC er det litt luft imellom.

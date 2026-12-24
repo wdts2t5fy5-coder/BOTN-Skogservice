@@ -7,6 +7,7 @@
     --rust:#7E4E2C;
     --rust-hover:#925C34;
     --rust-lys:#C58A58;
+    --tre-gronn:#5E9146;      /* fra logoen til Dyrkolbotn Trefelling */
     --taake:#9A9183;
 
     --display:"Fraunces",Georgia,"Times New Roman",serif;
@@ -19,9 +20,9 @@
     /* én lyskilde: ovenfra og litt fra venstre. Glansen avtar jevnt nedover og går over hele logoen (se background-size på hver halvdel) */
     --glass-skjaer:linear-gradient(175deg,rgba(240,240,236,.16) 0%,rgba(240,240,236,.085) 25%,rgba(240,240,236,.04) 55%,rgba(240,240,236,.015) 100%);
     --kant-bredde:1px;
-    --kant-skog:#C58A58;
+    --kant-skog:var(--tre-gronn);
     --kant-studio:#8DB5C8;
-    --tone-skog:rgba(197,138,88,.08);
+    --tone-skog:rgba(94,145,70,.1);
     --tone-studio:rgba(141,181,200,.08);
     --rund:8px;               /* felter og knapper */
     --rund-stor:14px;         /* bilder */
@@ -83,7 +84,8 @@
   .bar-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:16px;transition:padding .3s ease}
   .bar.solid .bar-inner{padding-block:10px}
   .brand{display:inline-flex;align-items:center;gap:13px;text-decoration:none;color:var(--bein)}
-  .brand .m{width:31px;height:32px;fill:currentColor;flex:none}
+  .logo-navn{display:block;width:190px;height:auto}
+  @media (max-width:480px){.logo-navn{width:clamp(108px,37vw,150px)}}
   .brand-navn{display:grid;gap:5px}
   /* ordmerket JOTAX: Montserrat, der J-en står på grunnlinjen som de andre bokstavene, og som finnes i Canva, Google Docs og Figma */
   .ordmerke{font-family:"Montserrat",var(--body);font-weight:600;font-size:19px;line-height:1;letter-spacing:.2em;text-transform:uppercase}
