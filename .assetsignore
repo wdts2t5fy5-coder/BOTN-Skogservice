@@ -5,3 +5,5 @@
 .claude
 .DS_Store
 wrangler.jsonc
+worker.js
+verktoy

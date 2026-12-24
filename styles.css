@@ -88,6 +88,10 @@
   /* ordmerket JOTAX: Montserrat, der J-en står på grunnlinjen som de andre bokstavene, og som finnes i Canva, Google Docs og Figma */
   .ordmerke{font-family:"Montserrat",var(--body);font-weight:600;font-size:19px;line-height:1;letter-spacing:.2em;text-transform:uppercase}
   /* SKOG sperres ut så ordet står like bredt som BOTN over; negativ marg tar bort sperringen etter siste bokstav */
+  /* DYRKOLBOTN med TREFELLING på linjen under, sperret ut til samme bredde */
+  .ordmerke.lang{font-size:16px;letter-spacing:.16em}
+  .ordmerke.lang .tillegg{display:block;margin-top:6px;font-size:11.5px;letter-spacing:.545em;margin-right:-.545em;color:var(--rust-lys)}
+  @media (max-width:480px){.ordmerke.lang{font-size:11px;letter-spacing:.1em}.ordmerke.lang .tillegg{margin-top:5px;font-size:8.5px;letter-spacing:.42em;margin-right:-.42em}}
   .brand-under{font:500 11px/1 var(--body);letter-spacing:1.31em;margin-right:-1.31em;text-transform:uppercase;color:rgba(230,220,202,.82)}
   .bar-links{display:flex;align-items:center;gap:clamp(18px,2.2vw,32px);margin:0;padding:0;list-style:none}
   .bar-links a{font:600 12px/1 var(--body);letter-spacing:.13em;text-transform:uppercase;text-decoration:none;color:rgba(230,220,202,.8);padding-block:8px;transition:color .2s ease}
