@@ -15,24 +15,12 @@
   .bak-l{--skyv:var(--skyv-l);clip-path:polygon(calc(50% + 3000px * sin(var(--rot)) + var(--skyv)) calc(50% - 3000px * cos(var(--rot))),calc(50% - 3000px * sin(var(--rot)) + var(--skyv)) calc(50% + 3000px * cos(var(--rot))),calc(50% - 3000px * sin(var(--rot)) - 4000px * cos(var(--rot))) calc(50% + 3000px * cos(var(--rot)) - 4000px * sin(var(--rot))),calc(50% + 3000px * sin(var(--rot)) - 4000px * cos(var(--rot))) calc(50% - 3000px * cos(var(--rot)) - 4000px * sin(var(--rot))))}
   .bak-r{--skyv:var(--skyv-r);clip-path:polygon(calc(50% + 3000px * sin(var(--rot)) + var(--skyv)) calc(50% - 3000px * cos(var(--rot))),calc(50% - 3000px * sin(var(--rot)) + var(--skyv)) calc(50% + 3000px * cos(var(--rot))),calc(50% - 3000px * sin(var(--rot)) + 4000px * cos(var(--rot))) calc(50% + 3000px * cos(var(--rot)) + 4000px * sin(var(--rot))),calc(50% + 3000px * sin(var(--rot)) + 4000px * cos(var(--rot))) calc(50% - 3000px * cos(var(--rot)) + 4000px * sin(var(--rot))))}
   .bak-l img{object-position:30% 50%;filter:sepia(.25) saturate(.8) brightness(.78)}
-  /* Studio: mørk fjordblå bunn med en blåkopi av skogbildet, i nøyaktig samme utsnitt som fotoet på Skog-siden.
-     Blåkopien lages av verktoy/blaakopi.py. Den tones ned bak JOTAX STUDIO (--r-x/--r-y settes av skriptet i index.html) */
-  .bak-r{background:radial-gradient(90% 80% at 30% 20%,#1A222B 0%,#131920 55%,#0E1217 100%)}
-  .bak-r .blaakopi{object-position:30% 50%;filter:none;
-    -webkit-mask-image:radial-gradient(circle at var(--r-x,75%) calc(var(--r-y,70%) + 40px),rgba(0,0,0,.15) 0,rgba(0,0,0,.4) 160px,#000 340px);
-    mask-image:radial-gradient(circle at var(--r-x,75%) calc(var(--r-y,70%) + 40px),rgba(0,0,0,.15) 0,rgba(0,0,0,.4) 160px,#000 340px)}
-  /* rutenett over tegningen, som på et konstruksjonskart: fine ruter hver 24 px og tydeligere hovedlinjer hver 120 px */
-  .bak-r .rutenett{position:absolute;inset:0;pointer-events:none;background:
-      linear-gradient(rgba(141,181,200,.075) 1px,transparent 1px) -1px -1px/120px 120px,
-      linear-gradient(90deg,rgba(141,181,200,.075) 1px,transparent 1px) -1px -1px/120px 120px,
-      linear-gradient(rgba(141,181,200,.035) 1px,transparent 1px) -1px -1px/24px 24px,
-      linear-gradient(90deg,rgba(141,181,200,.035) 1px,transparent 1px) -1px -1px/24px 24px}
-  /* korn, så flaten får samme fotofølelse som skogbildet */
-  .bak-r .korn{position:absolute;inset:0;pointer-events:none;opacity:.09;mix-blend-mode:overlay;
-    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='k'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.2 -.1'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23k)'/%3E%3C/svg%3E")}
+  /* Støff: samme mørke bunn og samme haug som på Støff-siden. Haugen fyller høyre halvdel og lener seg mot skillet */
+  .bak-r{background:#16171C}
+  .haugflate{position:absolute;top:0;bottom:0;left:50%;right:0;display:block}
+  .haugflate canvas{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-user-select:none;user-select:none}
   .slor{position:absolute;inset:0;pointer-events:none}
   .bak-l .slor{background:radial-gradient(70% 70% at 10% 25%,rgba(20,16,13,.62),rgba(20,16,13,0) 70%)}
-  .bak-r .slor{background:radial-gradient(70% 70% at 90% 78%,rgba(11,14,18,.62),rgba(11,14,18,0) 70%)}
 
   /* scenen: merket i full størrelse, dreid. Bredden følger merkets proporsjoner */
   .scene{position:absolute;left:50%;top:50%;height:var(--str);aspect-ratio:376.4/389.2;transform:translate(-50%,-50%) rotate(var(--rot));pointer-events:none}
@@ -191,3 +179,5 @@
   .side-r .f-navn .ord{color:#A9CADB}
   .hjem:not(.inni) .side .f-rad{flex-direction:column;align-items:flex-start;gap:.5em}
   .hjem:not(.inni) .side .f-navn .tillegg{margin-left:0}
+  /* Støff skrives som på Støff-siden: tungt og tett, ikke sperrede versaler */
+  .hjem .side-r .f-navn .ord{color:var(--bein);font-weight:900;font-size:1.45em;letter-spacing:-.045em;text-transform:none;margin-right:0}
