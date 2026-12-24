@@ -3,7 +3,7 @@
 const LOGO_L='M 495.21,0.07 369.41,85.31 337.49,107.70 337.49,170.66 339.07,172.01 391.91,142.92 392.54,142.12 392.97,131.36 436.66,103.34 442.52,99.85 443.41,100.74 443.02,286.92 439.48,285.34 392.91,254.83 392.54,238.76 347.66,214.53 340.91,211.14 338.14,210.92 337.43,211.78 337.50,281.84 415.91,335.95 472.29,373.96 496.28,389.18 497.66,388.81 498.37,386.84 498.41,0.98 497.41,0.00Z', LOGO_R='M 553.80,0.14 552.81,1.09 552.83,385.80 553.15,387.98 555.61,388.97 629.72,339.72 713.72,281.39 713.72,211.67 712.48,210.67 707.22,212.47 658.31,238.79 657.34,255.16 616.97,281.91 607.32,287.76 606.59,287.16 606.72,100.24 607.28,99.68 618.47,106.54 657.59,131.71 657.60,141.84 658.22,143.04 697.72,165.14 712.22,172.25 713.72,170.69 713.72,107.47 641.08,57.22 556.11,0.24Z';
 const lerret = document.getElementById('haug'), topp = lerret.parentElement, forside = 'forside' in lerret.dataset, mer = document.getElementById('mer'), skilt = document.getElementById('skilt') || {};
 const g0 = lerret.getContext('2d'), rolig = matchMedia('(prefers-reduced-motion: reduce)');
-const GUL='#FFC629', ORANSJE='#FF6A2B', ROSA='#FF6FA8', GRONN='#35CE7C', BLA='#3E9BF2', LILLA='#9A7BFF', BEIN='#E4DDCD', ISBLA='#96B5C7', SVART='#16171C';
+const GUL='#FFC629', ORANSJE='#FF6A2B', ROSA='#FF6FA8', GRONN='#35CE7C', BLA='#3E9BF2', LILLA='#9A7BFF', BEIN='#E4DDCD', LOGOROSA='#EF77A9', SVART='#16171C';
 
 /* ---------- tegning: alt er flat plast med tynne laglinjer, som noe som er printet ---------- */
 const boks=(x,y,b,h,r=0)=>{const p=new Path2D();p.roundRect(x,y,b,h,r);return p};
@@ -31,7 +31,7 @@ const TING = {
     tegn(g,f){g.strokeStyle=f;g.lineWidth=11;g.stroke(new Path2D('M26,-19 C54,-24 54,20 24,17'));g.strokeStyle='rgba(0,0,0,.16)';g.lineWidth=3;g.stroke(new Path2D('M30,-13 C46,-14 46,12 28,12'));
       plast(g,new Path2D('M-38,-30 L30,-30 L25,30 Q24,37 17,37 L-25,37 Q-32,37 -33,30Z'),f);plast(g,rund(-4,-31,34,7),f);g.fillStyle='rgba(0,0,0,.55)';g.fill(rund(-4,-31,28,4.4))}},
   logo:{farger:[BEIN],tekst:["Ey. Ikke rør logoen vår.", "Hva sa vi akkurat?", "Den der kommer på regningen.", "Advokaten vår er varslet. Så snart vi får en."],deler:[[[-55,-29],[-9,-57],[9,-57],[55,-29],[55,25],[9,57],[-9,57],[-55,25]]],
-    tegn(g){const m=new DOMMatrix().scale(.292).translate(-525.6,-194.6);for(const[d,f]of[[LOGO_L,BEIN],[LOGO_R,ISBLA]]){const p=new Path2D();p.addPath(new Path2D(d),m);plast(g,p,f)}}},
+    tegn(g){const m=new DOMMatrix().scale(.292).translate(-525.6,-194.6);for(const[d,f]of[[LOGO_L,BEIN],[LOGO_R,LOGOROSA]]){const p=new Path2D();p.addPath(new Path2D(d),m);plast(g,p,f)}}},
   sapeholder:{farger:[GRONN,LILLA,GUL],tekst:["Såpen sluttet på dagen. Vi snakker ikke om det.", "Vasket hendene, eller?", "Nå må såpeholderen vaskes. Ironisk."],deler:[[[-62,-12],[62,-12],[50,26],[-50,26]]],
     tegn(g,f){plast(g,new Path2D('M-62,-14 L-50,-14 L-44,6 L44,6 L50,-14 L62,-14 L52,20 Q50,26 43,26 L-43,26 Q-50,26 -52,20Z'),f);g.fillStyle='rgba(0,0,0,.42)';for(let x=-34;x<=28;x+=12.4)g.fill(boks(x,12,6,8,3))}},
   rull:{farger:[ROSA,GRONN,ORANSJE,BLA],tekst:["Ett drag feil, og der røk helga.", "Der floket du den. Bra jobba.", "Du nøster."],deler:[hull(12,51)],

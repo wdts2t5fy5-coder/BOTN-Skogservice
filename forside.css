@@ -65,7 +65,7 @@
   /* hele merket ved navnet: halvdelen som hører til siden i sin farge, den andre hvit som i originallogoen */
   .s-merke path{fill:var(--bein)}
   .side-l .s-merke .m-l{fill:var(--rust-lys)}
-  .side-r .s-merke .m-r{fill:#8DB5C8}
+  .side-r .s-merke .m-r{fill:#EF77A9}
   .f-navn{grid-row:1;margin:0;font-family:"Montserrat",var(--body);font-weight:600;font-size:var(--nfs);line-height:1;letter-spacing:.16em;text-transform:uppercase;text-shadow:0 2px 24px rgba(6,8,7,.5)}
   /* logohalvdelen står foran ordet på samme linje. Hos Studio kommer STUDIO på linjen under */
   .f-navn{display:grid;row-gap:.2em;justify-items:start}

@@ -8,7 +8,9 @@
 <!-- TEST: holdes ute av søkemotorer. Fjern linja under når siden skal finnes på Google -->
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#16171C">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='300 -31 451 451'%3E%3Cpath fill='%23E4DDCD' d='M 495.21,0.07 369.41,85.31 337.49,107.70 337.49,170.66 339.07,172.01 391.91,142.92 392.54,142.12 392.97,131.36 436.66,103.34 442.52,99.85 443.41,100.74 443.02,286.92 439.48,285.34 392.91,254.83 392.54,238.76 347.66,214.53 340.91,211.14 338.14,210.92 337.43,211.78 337.50,281.84 415.91,335.95 472.29,373.96 496.28,389.18 497.66,388.81 498.37,386.84 498.41,0.98 497.41,0.00Z'/%3E%3Cpath fill='%2396B5C7' d='M 553.80,0.14 552.81,1.09 552.83,385.80 553.15,387.98 555.61,388.97 629.72,339.72 713.72,281.39 713.72,211.67 712.48,210.67 707.22,212.47 658.31,238.79 657.34,255.16 616.97,281.91 607.32,287.76 606.59,287.16 606.72,100.24 607.28,99.68 618.47,106.54 657.59,131.71 657.60,141.84 658.22,143.04 697.72,165.14 712.22,172.25 713.72,170.69 713.72,107.47 641.08,57.22 556.11,0.24Z'/%3E%3C/svg%3E">
+<link rel="icon" href="/stoff-favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/stoff-favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/stoff-apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;700&family=Montserrat:wght@800;900&display=swap">
@@ -29,7 +31,7 @@ h3{font-size:22px;font-weight:800;letter-spacing:-.01em;line-height:1.2}
 
 .meny-rad{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:28px;padding:13px var(--kant);background:var(--svart)}
 .merke{display:flex;align-items:center;gap:11px;text-decoration:none;font:900 24px/1 var(--navn);letter-spacing:-.02em}
-.logo{display:block;width:31px;height:32px}.logo .v{fill:#E4DDCD}.logo .h{fill:#96B5C7}
+.logo{display:block;width:31px;height:32px}.logo .v{fill:#F0EADC}.logo .h{fill:#EF77A9}
 .lenker{display:flex;gap:28px;margin-left:auto;list-style:none}
 .lenker a{display:block;padding:8px 0;text-decoration:none}
 .lenker a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px;text-decoration-color:var(--rosa)}
@@ -187,7 +189,7 @@ footer a{color:var(--kobber);text-underline-offset:5px}
   lenker.addEventListener('click', (e) => { if (e.target.closest('a')) sett(false); });
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && lenker.classList.contains('apen')) { sett(false); knapp.focus(); } });
 </script>
-<script src="/stoff-haug.js?v=12"></script>
+<script src="/stoff-haug.js?v=13"></script>
 <script src="/stoff-ting.js?v=4"></script>
 </body>
 </html>
