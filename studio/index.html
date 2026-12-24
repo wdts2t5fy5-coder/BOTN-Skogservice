@@ -51,6 +51,7 @@ h3{font-size:22px;font-weight:800;letter-spacing:-.01em;line-height:1.2}
 .valg>*{pointer-events:auto}
 #skilt{align-self:center;padding:5px 12px;border-radius:9px;background:var(--svart);color:var(--bein);pointer-events:none}
 
+section:focus{outline:none}
 section{padding:clamp(74px,10vw,150px) var(--kant);scroll-margin-top:60px}
 .sider{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:start}
 .sider .punkter{list-style:none;display:grid;gap:18px}
@@ -189,7 +190,7 @@ footer a{color:var(--kobber);text-underline-offset:5px}
   lenker.addEventListener('click', (e) => { if (e.target.closest('a')) sett(false); });
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && lenker.classList.contains('apen')) { sett(false); knapp.focus(); } });
 </script>
-<script src="/stoff-haug.js?v=7"></script>
+<script src="/stoff-haug.js?v=8"></script>
 <script src="/stoff-ting.js?v=2"></script>
 </body>
 </html>

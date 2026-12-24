@@ -140,10 +140,13 @@ const SISTE=[
     setTimeout(()=>{ting=[];apen=false;mal_();slipp(B*.55,rolig.matches?H-60:-90,'and');skilt.textContent='Anda får bli. Den gjorde ingenting.'},3600)}],
 ];
 const STENGT=['Støpp betyr støpp.','Knappen er død. Du drepte den.','Ring og klag, da. Nummeret står øverst.'];
-let fase=0,runde=0,las=0,stengt=0;
+let fase=0,runde=0,las=0,stengt=0,bryter=0;
 if(mer)mer.addEventListener('click',()=>{const na=performance.now();if(na<las)return;
   if(stengt){if(!apen)skilt.textContent=STENGT[(stengt++-1)%STENGT.length];return}
-  if(apen){apen=false;fase=0;runde++;ting=[];mal_();fyll();mer.textContent='Mer støff';skilt.textContent='Godtatt. Denne gangen.';las=na+800;return}
+  // bryteren: unnskyldningen godtas, men før det blir mer lek, sendes man ned til det siden faktisk handler om. Haugen er tilbake når man kommer opp igjen
+  if(apen&&!bryter){bryter=1;mer.textContent='Ned med deg';skilt.textContent='Godtatt. Men nå er det nok lek. Vi har en bedrift å drive.';las=na+500;return}
+  if(apen){const mal=document.getElementById('nettsider');las=na+1600;mal.tabIndex=-1;mal.focus({preventScroll:true});mal.scrollIntoView();
+    setTimeout(()=>{apen=false;bryter=0;fase=0;runde++;ting=[];mal_();fyll();mer.textContent='Mer støff';skilt.textContent='Er du her igjen?'},1300);return}
   if(!fase&&ting.length<(runde?antall+2:MEST)){const k=slipp(tilf(B*.25,B*.85),-80);si(k.type);return}
   const[t,knapp,gjor]=(runde?SISTE:FASER)[fase++];skilt.textContent=t;mer.textContent=knapp;gjor();las=na+(apen?1500:tyngde<0?2000:450)});
 
