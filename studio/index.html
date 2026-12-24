@@ -91,6 +91,18 @@ section{padding:clamp(74px,10vw,150px) var(--kant);scroll-margin-top:60px}
 .kontakt p{margin-top:16px;font-size:clamp(21px,2vw,27px)}
 .tlf{display:inline-block;margin-top:clamp(14px,2vw,30px);font:900 clamp(46px,12.6vw,210px)/1 var(--navn);letter-spacing:-.05em;text-decoration:none;white-space:nowrap}
 .tlf:hover{text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.12em}
+.skriv{margin-top:clamp(56px,7vw,100px);max-width:860px}
+.skriv h3{font-size:clamp(30px,3.6vw,50px);font-weight:900;letter-spacing:-.025em;line-height:1.05}
+.felter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:30px}
+.felter .hel{grid-column:1/-1}
+.felter label{display:block;margin-bottom:8px;font-weight:700}
+.felter input,.felter textarea{display:block;width:100%;padding:15px 17px;border:3px solid var(--svart);border-radius:12px;background:var(--bein);color:var(--svart);font:500 19px/1.4 var(--tekst)}
+.felter textarea{min-height:150px;resize:vertical}
+.felter ::placeholder{color:#66645F;opacity:1}
+.send{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-top:26px}
+.kontakt .knapp{background:var(--svart);color:var(--bein);box-shadow:0 5px 0 #0F6B3B}.kontakt .knapp:hover{background:#2B2D35}.kontakt .knapp:active{box-shadow:0 1px 0 #0F6B3B}
+.kontakt .send p,.kontakt .svar{margin:0;font-size:19px}.kontakt .svar{margin-top:22px;font-weight:700}
+.felle{position:absolute;left:-9999px}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 32px;padding:30px var(--kant) 36px;color:var(--dus);font-size:17px}
 footer a{color:var(--kobber);text-underline-offset:5px}
 
@@ -102,7 +114,7 @@ footer a{color:var(--kobber);text-underline-offset:5px}
   html:not(.js) .meny-rad{flex-wrap:wrap}html:not(.js) .lenker{order:5;margin:0;flex-wrap:wrap;gap:0 20px}
   .sider{grid-template-columns:minmax(0,1fr)}
 }
-@media (max-width:700px){.bryr .to-sp,.ideer,.eks{grid-template-columns:minmax(0,1fr)}.apning{min-height:560px}#skilt{margin-left:-12px}}
+@media (max-width:700px){.felter{grid-template-columns:minmax(0,1fr)}.bryr .to-sp,.ideer,.eks{grid-template-columns:minmax(0,1fr)}.apning{min-height:560px}#skilt{margin-left:-12px}}
 @media (max-width:380px){.meny-rad .knapp{font-size:16px;padding:0 12px}.valg .knapp{padding:0 18px}}
 @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}html{scroll-behavior:auto}*{transition:none!important}}
 </style>
@@ -177,6 +189,18 @@ footer a{color:var(--kobber);text-underline-offset:5px}
     <h2>Ring, da.</h2>
     <a class="tlf" href="tel:+4792966000" aria-label="Ring 929 66 000">929 66 000</a>
     <p>Større får vi det ikke. Resten er opp til deg.</p>
+
+    <form class="skriv" id="skriv">
+      <h3>Tør du ikke ringe? Skriv.</h3>
+      <p class="felle" aria-hidden="true"><label>Ikke fyll ut dette feltet: <input name="felle" tabindex="-1" autocomplete="off"></label></p>
+      <div class="felter">
+        <div><label for="s-navn">Navn</label><input id="s-navn" name="navn" autocomplete="name" required></div>
+        <div><label for="s-svar">Telefon eller e-post</label><input id="s-svar" name="svar" required></div>
+        <div class="hel"><label for="s-tekst">Hva trenger du?</label><textarea id="s-tekst" name="tekst" placeholder="Nettside til bedriften. Den vi har, er pinlig." required></textarea></div>
+      </div>
+      <div class="send"><button class="knapp" type="submit">Åpne e-post</button><p>E-posten skriver seg selv. Send må du trykke på selv.</p></div>
+      <p class="svar" id="svar" role="status" hidden>E-posten ligger klar. Trykk send. Skjedde det ingenting? Skriv til <a href="mailto:kris@jotax.no">kris@jotax.no</a>.</p>
+    </form>
   </section>
 </main>
 
@@ -188,6 +212,16 @@ footer a{color:var(--kobber);text-underline-offset:5px}
   knapp.addEventListener('click', () => sett(!lenker.classList.contains('apen')));
   lenker.addEventListener('click', (e) => { if (e.target.closest('a')) sett(false); });
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && lenker.classList.contains('apen')) { sett(false); knapp.focus(); } });
+
+  /* skjemaet åpner en ferdig utfylt e-post */
+  document.getElementById('skriv').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = new FormData(e.target), felt = (k) => (d.get(k) || '').trim();
+    if (felt('felle')) return;
+    const tekst = ['Navn: ' + felt('navn'), 'Telefon eller e-post: ' + felt('svar'), '', felt('tekst')].join('\r\n').replace(/\r?\n/g, '\r\n');
+    location.href = 'mailto:kris@jotax.no?subject=' + encodeURIComponent('Støff: ' + felt('navn')) + '&body=' + encodeURIComponent(tekst);
+    document.getElementById('svar').hidden = false;
+  });
 </script>
 <script src="/stoff-haug.js?v=13"></script>
 <script src="/stoff-ting.js?v=4"></script>
