@@ -116,7 +116,5 @@ const los=()=>{grep=null;lerret.style.cursor='';vekk()};lerret.addEventListener(
 const MEST=Math.round(antall*1.35);
 if(mer)mer.addEventListener('click',()=>{if(ting.length>=MEST){skilt.textContent='Nå er det nok støff.';for(const k of ting){k.vy-=tilf(350,800);k.w+=tilf(-5,5)}vekk();return}const k=slipp(tilf(B*.25,B*.85),-80);skilt.textContent=TING[k.type].tekst});
 
-/* tegningene i 3D-print-delen er de samme tingene */
-document.querySelectorAll('canvas[data-ting]').forEach(c=>{c.width=c.height=520;const g=c.getContext('2d');g.setTransform(3.4,0,0,3.4,260,260);TING[c.dataset.ting].tegn(g,c.dataset.farge)});
 })();
 
