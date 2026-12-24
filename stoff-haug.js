@@ -16,38 +16,38 @@ const hull=(n,r,r2=r,x=0,y=0)=>Array.from({length:n},(_,i)=>{const v=(i+.5)/n*Ma
 const rek=(x,y,b,h)=>[[x,y],[x+b,y],[x+b,y+h],[x,y+h]];
 
 const TING = {
-  dorstopper:{farger:[ORANSJE,GRONN,ROSA],tekst:["Stopper dører. Og samtaler, hvis du kaster hardt nok.", "Har stoppet flere dører enn du har åpnet.", "Legg den fra deg før noen snubler."],deler:[[[-72,30],[-72,-30],[72,18],[72,30]]],
+  dorstopper:{farger:[ORANSJE,GRONN,ROSA],tekst:["Stopper dører. Og samtaler, om du kaster hardt nok.", "Har stoppet flere dører enn du har åpnet.", "Ligger i veien. Det er hele jobben."],deler:[[[-72,30],[-72,-30],[72,18],[72,30]]],
     tegn(g,f){plast(g,form([-72,30],[-72,-30],[72,18],[72,30]),f);g.strokeStyle='rgba(0,0,0,.35)';g.lineWidth=5;g.lineCap='round';g.beginPath();for(let x=-52;x<50;x+=15){const y=-30+(x+72)/3;g.moveTo(x,y+7);g.lineTo(x+7,y+9.3)}g.stroke()}},
-  and:{farger:[GUL,GUL,ROSA],tekst:["Slutt å klem. Den er på jobb.", "Den dømmer deg. Stille.", "Kvakk. Fornøyd nå?"],deler:[[[-52,2],[-34,-8],[30,-8],[46,6],[40,28],[22,38],[-26,38],[-44,26]],hull(8,25,25,24,-28)],
+  and:{farger:[GUL,GUL,ROSA],tekst:["Slutt å klem. Den er på jobb.", "Den dømmer deg. Stille.", "Kvakk. Fornøyd?"],deler:[[[-52,2],[-34,-8],[30,-8],[46,6],[40,28],[22,38],[-26,38],[-44,26]],hull(8,25,25,24,-28)],
     tegn(g,f){const p=new Path2D('M-56,-8 C-44,4 -26,-6 -6,-8 L34,-8 C54,2 48,38 14,38 L-22,38 C-50,38 -58,16 -56,-8Z');plast(g,p,f);plast(g,rund(24,-28,24),f);
       plast(g,new Path2D('M44,-32 C58,-34 64,-26 60,-22 C54,-17 46,-19 43,-20Z'),ORANSJE);g.fillStyle=SVART;g.fill(rund(32,-34,4.2));g.fillStyle='#fff';g.fill(rund(33.4,-35.4,1.4));
       g.strokeStyle='rgba(0,0,0,.28)';g.lineWidth=4;g.lineCap='round';g.stroke(new Path2D('M-30,10 C-24,26 -2,26 8,10'))}},
-  skrue:{farger:[BLA,LILLA,BEIN],tekst:["Det ble én til overs. Ikke spør hvor den skulle sittet.", "Der løsnet det noe et annet sted.", "Det er ikke skruen som er løs her."],deler:[[[-62,-24],[-42,-15],[-42,15],[-62,24]],[[-42,-13],[46,-13],[70,0],[46,13],[-42,13]]],
+  skrue:{farger:[BLA,LILLA,BEIN],tekst:["Én til overs. Ikke spør.", "Der løsnet det noe et annet sted.", "Er det skruen som er løs, eller?"],deler:[[[-62,-24],[-42,-15],[-42,15],[-62,24]],[[-42,-13],[46,-13],[70,0],[46,13],[-42,13]]],
     tegn(g,f){plast(g,form([-42,-12],[46,-12],[70,0],[46,12],[-42,12]),f);plast(g,form([-62,-25],[-54,-25],[-40,-13],[-40,13],[-54,25],[-62,25]),f);g.strokeStyle='rgba(0,0,0,.4)';g.lineWidth=4.5;g.lineCap='round';g.beginPath();for(let x=-28;x<50;x+=11){g.moveTo(x,-13);g.lineTo(x+7,13)}g.stroke()}},
-  tastatur:{farger:[BEIN,LILLA],tekst:["Fem taster. Resten er for folk som ikke kan bestemme seg.", "Forsiktig. Nå slettet du noe.", "Skriv en klage, da. Lykke til med de tastene."],deler:[rek(-86,-31,172,62)],
+  tastatur:{farger:[BEIN,LILLA],tekst:["Fem taster. Holder lenge.", "Oi. Der slettet du noe.", "Skriv en klage, da. Lykke til."],deler:[rek(-86,-31,172,62)],
     tegn(g,f){plast(g,boks(-86,-31,172,62,9),f);const t=(x,y,b,s,c)=>{g.fillStyle='rgba(0,0,0,.35)';g.fill(boks(x,y+3,b,20,4));g.fillStyle=c;g.fill(boks(x,y,b,20,4));if(s){g.fillStyle=SVART;g.font='800 14px Montserrat,Arial,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(s,x+b/2,y+11)}};
       'STØFF'.split('').forEach((b,i)=>t(-75+i*31,-22,26,b,[GUL,ROSA,GRONN,BLA,ORANSJE][i]));t(-75,4,41,'',SVART);t(-29,4,70,'',SVART);t(46,4,29,'',ROSA)}},
-  kopp:{farger:[ROSA,BEIN,BLA],tekst:["Tom. Vi vet hvem det var.", "Nei, du får ikke. Kok din egen.", "Rist så mye du vil. Den er fortsatt tom."],deler:[[[-38,-37],[30,-37],[26,37],[-34,37]],rek(28,-20,22,38)],
+  kopp:{farger:[ROSA,BEIN,BLA],tekst:["Tom. Vi vet hvem det var.", "Kok din egen.", "Fortsatt tom, tjommi."],deler:[[[-38,-37],[30,-37],[26,37],[-34,37]],rek(28,-20,22,38)],
     tegn(g,f){g.strokeStyle=f;g.lineWidth=11;g.stroke(new Path2D('M26,-19 C54,-24 54,20 24,17'));g.strokeStyle='rgba(0,0,0,.16)';g.lineWidth=3;g.stroke(new Path2D('M30,-13 C46,-14 46,12 28,12'));
       plast(g,new Path2D('M-38,-30 L30,-30 L25,30 Q24,37 17,37 L-25,37 Q-32,37 -33,30Z'),f);plast(g,rund(-4,-31,34,7),f);g.fillStyle='rgba(0,0,0,.55)';g.fill(rund(-4,-31,28,4.4))}},
   logo:{farger:[BEIN],tekst:["Ey. Ikke rør logoen vår.", "Hva sa vi akkurat?", "Den der kommer på regningen.", "Advokaten vår er varslet. Så snart vi får en."],deler:[[[-55,-29],[-9,-57],[9,-57],[55,-29],[55,25],[9,57],[-9,57],[-55,25]]],
     tegn(g){const m=new DOMMatrix().scale(.292).translate(-525.6,-194.6);for(const[d,f]of[[LOGO_L,BEIN],[LOGO_R,ISBLA]]){const p=new Path2D();p.addPath(new Path2D(d),m);plast(g,p,f)}}},
-  sapeholder:{farger:[GRONN,LILLA,GUL],tekst:["Såpen sluttet på dagen. Vi snakker ikke om det.", "Har du vasket hendene, eller?", "Nå må vi vaske såpeholderen. Takk for den."],deler:[[[-62,-12],[62,-12],[50,26],[-50,26]]],
+  sapeholder:{farger:[GRONN,LILLA,GUL],tekst:["Såpen sluttet på dagen. Vi snakker ikke om det.", "Vasket hendene, eller?", "Nå må såpeholderen vaskes. Ironisk."],deler:[[[-62,-12],[62,-12],[50,26],[-50,26]]],
     tegn(g,f){plast(g,new Path2D('M-62,-14 L-50,-14 L-44,6 L44,6 L50,-14 L62,-14 L52,20 Q50,26 43,26 L-43,26 Q-50,26 -52,20Z'),f);g.fillStyle='rgba(0,0,0,.42)';for(let x=-34;x<=28;x+=12.4)g.fill(boks(x,12,6,8,3))}},
-  rull:{farger:[ROSA,GRONN,ORANSJE,BLA],tekst:["Ett drag i feil ende, og helga er ødelagt.", "Der floket du den. Bra jobba.", "Du nøster. Ikke vi."],deler:[hull(12,51)],
+  rull:{farger:[ROSA,GRONN,ORANSJE,BLA],tekst:["Ett drag feil, og der røk helga.", "Der floket du den. Bra jobba.", "Du nøster."],deler:[hull(12,51)],
     tegn(g,f){const ring=(r1,r2)=>{const p=new Path2D();p.arc(0,0,r1,0,7);p.closePath();p.moveTo(r2,0);p.arc(0,0,r2,0,7);return p};plast(g,ring(49,12),'#33363F');g.lineWidth=2;for(let r=25;r<43;r+=2.7){g.strokeStyle=f;g.stroke(rund(0,0,r))}
       g.strokeStyle='rgba(255,255,255,.35)';g.lineWidth=2;g.beginPath();g.arc(0,0,35,3.5,4.5);g.stroke();for(let i=0;i<3;i++){const v=i*2.094+.4;g.fillStyle='#33363F';g.save();g.rotate(v);g.fill(boks(10,-6,36,12,2));g.restore()}
       g.fillStyle=SVART;g.fill(rund(0,0,11))}},
-  tannhjul:{farger:[LILLA,GUL,BLA],tekst:["Driver ingenting. Litt som mellomlederen din.", "Går i ring og kaller det framgang.", "Den er viktigere enn deg. Det sier den selv."],deler:[hull(12,43)],
+  tannhjul:{farger:[LILLA,GUL,BLA],tekst:["Gjør ingenting. Litt som mellomlederen din.", "Går i ring og kaller det framgang.", "Viktigere enn deg. Sier den selv."],deler:[hull(12,43)],
     tegn(g,f){const p=new Path2D(),n=10;for(let i=0;i<n;i++){const v=i/n*Math.PI*2;[[35,-.3],[45,-.17],[45,.17],[35,.3]].forEach(([r,d],j)=>p[i||j?'lineTo':'moveTo'](Math.cos(v+d)*r,Math.sin(v+d)*r))}p.closePath();p.moveTo(13,0);p.arc(0,0,13,0,7);plast(g,p,f);g.strokeStyle='rgba(0,0,0,.2)';g.lineWidth=3;g.stroke(rund(0,0,24))}},
-  mus:{farger:[BEIN,GUL],tekst:["Slutt å klikke på musa.", "Klikk en gang til, så ringer vi mora di.", "Den har også følelser. Nei, det har den ikke."],deler:[hull(10,29,44)],
+  mus:{farger:[BEIN,GUL],tekst:["Slutt å klikke på musa.", "Ett klikk til, så ringer vi mora di.", "Den har og følelser. Neida."],deler:[hull(10,29,44)],
     tegn(g,f){plast(g,rund(0,0,28,43),f);g.strokeStyle='rgba(0,0,0,.38)';g.lineWidth=2.5;g.stroke(new Path2D('M0,-42 L0,-6 M-27,-7 Q0,0 27,-7'));g.fillStyle=ORANSJE;g.fill(boks(-4.5,-31,9,17,4.5))}},
-  spagetti:{farger:[GUL,ROSA,GRONN],tekst:["Det der var meningen. Neste spørsmål.", "Kunst. Du skjønner det bare ikke.", "Le, du. Hva har du laget i dag?"],deler:[hull(9,45,32)],
+  spagetti:{farger:[GUL,ROSA,GRONN],tekst:["Det der var meningen.", "Kunst, tjommi.", "Le, du. Hva har du laget i dag?"],deler:[hull(9,45,32)],
     tegn(g,f){let q=7;const r=()=>(q=(q*16807)%2147483647)/2147483647;g.lineCap='round';for(let l=0;l<3;l++){const p=new Path2D();for(let i=0;i<13;i++){const s=()=>{const v=r()*6.28,d=Math.sqrt(r());return[Math.cos(v)*d*40,Math.sin(v)*d*27]};const[a,b]=s(),[c,d]=s(),[e,h]=s();if(!i)p.moveTo(a,b);p.bezierCurveTo(a*1.15,b*1.15,c*1.15,d*1.15,e,h)}
       g.strokeStyle='rgba(0,0,0,.4)';g.lineWidth=6.6;g.stroke(p);g.strokeStyle=f;g.lineWidth=4.4;g.stroke(p)}}},
-  brunost:{farger:['#B9763F'],tekst:["Rører du brunosten, blir det bråk.", "Legg den tilbake. Nå.", "Du er sikkert en sånn som lager skibakke i osten."],deler:[rek(-48,-28,96,56)],
+  brunost:{farger:['#B9763F'],tekst:["Rører du brunosten, blir det bråk.", "Legg den tilbake.", "Du er sånn som lager skibakke i osten, du."],deler:[rek(-48,-28,96,56)],
     tegn(g){plast(g,boks(-48,-28,96,56,4),'#B9763F');g.fillStyle='#E5B27C';g.fill(form([-48,-28],[48,-28],[48,-20],[-6,-14],[-48,-19]));g.fillStyle='#D8232F';g.fill(boks(-49,2,98,22,2));g.fillStyle='#fff';g.font='800 13px Montserrat,Arial,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('BRUNOST',0,13.5)}},
-  stativ:{farger:[BLA,GRONN],tekst:["En trapp for folk uten ambisjoner.", "Tre trinn. Ta en pause ved behov.", "Står bedre enn du gjør på en lørdag."],deler:[rek(-58,18,116,24),rek(-58,-14,82,32),rek(-58,-44,44,30)],
+  stativ:{farger:[BLA,GRONN],tekst:["Trapp for folk uten ambisjoner.", "Tre trinn. Ta det med ro.", "Står bedre enn du gjør på en lørdag."],deler:[rek(-58,18,116,24),rek(-58,-14,82,32),rek(-58,-44,44,30)],
     tegn(g,f){plast(g,form([-58,-44],[-14,-44],[-14,-14],[24,-14],[24,16],[58,16],[58,42],[-58,42]),f);g.fillStyle='rgba(0,0,0,.28)';[[-20,-44,30],[18,-14,30],[52,16,26]].forEach(([x,y,h])=>g.fill(boks(x,y,6,h,1)))}},
 };
 
@@ -129,26 +129,22 @@ const FASER=[
   ['Hallo? Det er fullt.','Mer støff',hopp(500,900)],
   ['Du hører dårlig, du.','Nei',dytt_(1500)],
   ['Det står «Nei» på knappen. Les den høyt.','NEI',dytt_(-1900)],
-  ['Greit. Da snur vi på hele greia.','Slutt',()=>{if(rolig.matches)return;tyngde=-1500;alle(k=>{k.w+=tilf(-4,4)});setTimeout(()=>{tyngde=2100;vekk()},1000)}],
+  ['Greit. Da snur vi hele greia.','Slutt',()=>{if(rolig.matches)return;tyngde=-1500;alle(k=>{k.w+=tilf(-4,4)});setTimeout(()=>{tyngde=2100;vekk()},1000)}],
   ['På Osterøy har folk blitt kastet ut for mindre.','Ikke gjør det',hopp(900,1500)],
   ['Sånn. Nå får ingen støff.','Si unnskyld',tomt],
 ];
-// etter unnskyldningen er lunta kort: én advarsel, og så er det STØPP for godt (til siden lastes på nytt). Bare anda får bli
-const SISTE=[
-  ['Tjommi. Vi har vært gjennom dette.','Våg deg',hopp(500,900)],
-  ['Nå er det støpp. Skjønte du den?','STØPP',()=>{stengt=1;mer.classList.add('stopp');mer.setAttribute('aria-disabled','true');tomt();
-    setTimeout(()=>{ting=[];apen=false;mal_();slipp(B*.55,rolig.matches?H-60:-90,'and');skilt.textContent='Anda får bli. Den er fra Osterøy.'},3600)}],
-];
-const STENGT=['Støpp betyr støpp.','Knappen er død. Du drepte den.','Ring og klag, da. Nummeret står øverst.'];
-let fase=0,runde=0,las=0,stengt=0,bryter=0;
+// Slutten: unnskyldningen kommer for sent, knappen blir STØPP, anda får bli, og så blir knappen «Downtown» for godt (til siden lastes på nytt).
+// Downtown sender folk ned til Nettsider, så leken aldri går i ring. Haugen ligger der igjen når de kommer opp
+const stopp=()=>{skilt.textContent='For sent, tjommi. Nå er det støpp. Skjønte du den?';mer.textContent='STØPP';mer.classList.add('stopp');mer.setAttribute('aria-disabled','true');
+  setTimeout(()=>{ting=[];apen=false;mal_();slipp(B*.55,rolig.matches?H-60:-90,'and');skilt.textContent='Anda får bli. Den er fra Osterøy.'},2800);
+  setTimeout(()=>{mer.classList.remove('stopp');mer.removeAttribute('aria-disabled');mer.textContent='Downtown';skilt.textContent='Null stress, tjommi. Kom, så viser vi deg Osterøy.';downtown=1},5800)};
+let fase=0,las=0,downtown=0;
 if(mer)mer.addEventListener('click',()=>{const na=performance.now();if(na<las)return;
-  if(stengt){if(!apen)skilt.textContent=STENGT[(stengt++-1)%STENGT.length];return}
-  // bryteren: unnskyldningen godtas, men før det blir mer lek, sendes man ned til det siden faktisk handler om. Haugen er tilbake når man kommer opp igjen
-  if(apen&&!bryter){bryter=1;mer.textContent='Downtown';skilt.textContent='Null stress, tjommi. Kom, så viser vi deg Osterøy.';las=na+500;return}
-  if(apen){const mal=document.getElementById('nettsider');las=na+1600;mal.tabIndex=-1;mal.focus({preventScroll:true});mal.scrollIntoView();
-    setTimeout(()=>{apen=false;bryter=0;fase=0;runde++;ting=[];mal_();fyll();mer.textContent='Mer støff';skilt.textContent='Hallaien! Savnet du oss?'},1300);return}
-  if(!fase&&ting.length<(runde?antall+2:MEST)){const k=slipp(tilf(B*.25,B*.85),-80);si(k.type);return}
-  const[t,knapp,gjor]=(runde?SISTE:FASER)[fase++];skilt.textContent=t;mer.textContent=knapp;gjor();las=na+(apen?1500:tyngde<0?2000:450)});
+  if(downtown){const mal=document.getElementById('nettsider');las=na+900;mal.tabIndex=-1;mal.focus({preventScroll:true});mal.scrollIntoView();
+    if(downtown++===1)setTimeout(()=>{ting=[];fyll();skilt.textContent='Hallaien! Savnet du oss?'},1300);return}
+  if(apen){las=Infinity;stopp();setTimeout(()=>las=0,5900);return}
+  if(!fase&&ting.length<MEST){const k=slipp(tilf(B*.25,B*.85),-80);si(k.type);return}
+  const[t,knapp,gjor]=FASER[fase++];skilt.textContent=t;mer.textContent=knapp;gjor();las=na+(apen?1500:tyngde<0?2000:450)});
 
 })();
 
