@@ -118,6 +118,8 @@
   .hjem.gar .bak img{transform:none}
   .hjem.gar.gar-r .bak-l{transform:translateX(-100%)}
   .hjem.gar.gar-l .bak-r{transform:translateX(100%)}
+  .hjem.gar-r::after{content:'';position:absolute;inset:0;z-index:30;background:#16171C;animation:tilstoff .6s ease .15s both}
+  @keyframes tilstoff{from{opacity:0}}
   .hjem.gar .side,.hjem.gar .ned{opacity:0;transform:translateY(10px);transition:opacity .45s ease,transform .45s ease}
 
   .ned{position:absolute;z-index:3;left:var(--rom);bottom:22px;font:600 11px/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:rgba(230,220,202,.7);text-decoration:none;padding:8px 0}

@@ -1,239 +1,308 @@
 <!doctype html>
-<html lang="nb" class="studio">
+<html lang="nb">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <meta name="theme-color" content="#0F1317" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <title>Støff | Nettsider og IT for småbedrifter</title>
-  <meta name="description" content="Støff lager enkle og ryddige nettsider for småbedrifter, og hjelper med e-post, domener og digitale verktøy. Fra Alversund, for Bergen og Nordhordland." />
-  <!-- TEST PÅ JOTAX.NO: holdes ute av søkemotorer. Fjern linja under og sett inn canonical når siden skal finnes på Google -->
-  <meta name="robots" content="noindex, nofollow" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=Karla:wght@400;500;600;700&family=Montserrat:wght@600&family=Martian+Mono:wght@400;500&display=swap" />
-  <link rel="stylesheet" href="/styles.css?v=20261224a" />
-  <link rel="stylesheet" href="/studio/studio.css?v=20261224a" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Støff | Nettsider for småbedrifter</title>
+<meta name="description" content="Støff lager nettsider for småbedrifter. De virker. 3D-print kommer. Krister i Alversund, nord for Bergen.">
+<!-- TEST: holdes ute av søkemotorer. Fjern linja under når siden skal finnes på Google -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#16171C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='300 -31 451 451'%3E%3Cpath fill='%23E4DDCD' d='M 495.21,0.07 369.41,85.31 337.49,107.70 337.49,170.66 339.07,172.01 391.91,142.92 392.54,142.12 392.97,131.36 436.66,103.34 442.52,99.85 443.41,100.74 443.02,286.92 439.48,285.34 392.91,254.83 392.54,238.76 347.66,214.53 340.91,211.14 338.14,210.92 337.43,211.78 337.50,281.84 415.91,335.95 472.29,373.96 496.28,389.18 497.66,388.81 498.37,386.84 498.41,0.98 497.41,0.00Z'/%3E%3Cpath fill='%2396B5C7' d='M 553.80,0.14 552.81,1.09 552.83,385.80 553.15,387.98 555.61,388.97 629.72,339.72 713.72,281.39 713.72,211.67 712.48,210.67 707.22,212.47 658.31,238.79 657.34,255.16 616.97,281.91 607.32,287.76 606.59,287.16 606.72,100.24 607.28,99.68 618.47,106.54 657.59,131.71 657.60,141.84 658.22,143.04 697.72,165.14 712.22,172.25 713.72,170.69 713.72,107.47 641.08,57.22 556.11,0.24Z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;700&family=Montserrat:wght@800;900&display=swap">
+<style>
+:root{--svart:#16171C;--bein:#F1EADB;--dus:#B9B7B1;--gul:#FFC629;--gronn:#35CE7C;--rosa:#FF6FA8;--isbla:#B0CADA;--kobber:#C99A6E;
+  --navn:"Montserrat","Avenir Next","Arial Black",sans-serif;--tekst:"Karla","Helvetica Neue",Arial,sans-serif;--kant:clamp(20px,6vw,96px)}
+@view-transition{navigation:auto}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--svart);color:var(--bein);font:400 19px/1.55 var(--tekst)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gul);outline-offset:4px;border-radius:4px}
+h1,h2,h3,p,ul{margin:0;padding:0}
+h1,h2,h3{font-family:var(--navn);font-weight:900;letter-spacing:-.025em;line-height:1.02;text-wrap:balance}
+h2{font-size:clamp(38px,6vw,84px)}
+h3{font-size:22px;font-weight:800;letter-spacing:-.01em;line-height:1.2}
+.hopp{position:absolute;left:-999px}.hopp:focus{left:16px;top:12px;z-index:20;background:var(--svart);padding:8px 14px}
+
+.meny-rad{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:28px;padding:13px var(--kant);background:var(--svart)}
+.merke{display:flex;align-items:center;gap:11px;text-decoration:none;font:900 24px/1 var(--navn);letter-spacing:-.02em}
+.logo{display:block;width:31px;height:32px}.logo .v{fill:#E4DDCD}.logo .h{fill:#96B5C7}
+.lenker{display:flex;gap:28px;margin-left:auto;list-style:none}
+.lenker a{display:block;padding:8px 0;text-decoration:none}
+.lenker a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px;text-decoration-color:var(--rosa)}
+.knapp{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border:0;border-radius:12px;background:var(--gul);color:var(--svart);font:700 18px/1 var(--tekst);text-decoration:none;white-space:nowrap;cursor:pointer;box-shadow:0 5px 0 #B98A0A;transition:transform .08s,box-shadow .08s}
+.knapp:hover{background:#FFD55A}
+.knapp:active{transform:translateY(4px);box-shadow:0 1px 0 #B98A0A}
+.knapp.to{background:#33363F;color:var(--bein);box-shadow:0 5px 0 #08090B}.knapp.to:hover{background:#42464F}.knapp.to:active{box-shadow:0 1px 0 #08090B}
+.meny-rad .knapp{min-height:44px;padding:0 18px;font-size:17px;margin-bottom:4px}
+.meny{display:none;width:46px;height:46px;border:0;border-radius:12px;background:#33363F;color:var(--bein);cursor:pointer}
+.meny svg{display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+
+.apning{position:relative;height:calc(100svh - 74px);min-height:600px;max-height:1050px;overflow:hidden;-webkit-user-select:none;user-select:none}
+#haug{position:absolute;inset:0;width:100%;height:100%;display:block}
+.apning .ord{position:absolute;left:var(--kant);right:var(--kant);top:clamp(14px,4svh,48px);pointer-events:none}
+.apning h1{font-size:clamp(92px,min(24vw,34svh),340px);line-height:.86;letter-spacing:-.055em;margin-left:-.04em}
+.apning .stor{margin-top:clamp(16px,2.8svh,28px);font-size:clamp(22px,2.2vw,32px);line-height:1.3;font-weight:500}
+.valg{display:flex;flex-wrap:wrap;gap:14px;margin-top:clamp(16px,2.6svh,26px)}
+.valg>*{pointer-events:auto}
+#skilt{align-self:center;padding:5px 12px;border-radius:9px;background:var(--svart);color:var(--bein);pointer-events:none}
+
+section{padding:clamp(74px,10vw,150px) var(--kant);scroll-margin-top:60px}
+.sider{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:start}
+.sider .punkter{list-style:none;display:grid;gap:18px}
+.punkter b{display:block;font:800 21px/1.3 var(--navn);letter-spacing:-.01em}
+.punkter span{color:var(--dus)}
+.laget{margin-top:clamp(56px,7vw,100px)}
+.eks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,44px);margin-top:28px;list-style:none}
+.eks a{display:block;text-decoration:none}
+.eks img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:14px;margin-bottom:18px;transition:transform .2s}
+.eks li:nth-child(odd) img{transform:rotate(-1.4deg)}.eks li:nth-child(even) img{transform:rotate(1.2deg)}
+.eks a:hover img{transform:none}
+.eks b{display:block;font:800 20px/1.3 var(--navn);letter-spacing:-.01em}
+.eks span{color:var(--dus)}
+.eks a:hover b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px;text-decoration-color:var(--rosa)}
+
+.bryr{background:var(--gul);color:var(--svart)}
+.bryr .to-sp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(44px,6vw,96px)}
+.bryr h2{font-size:clamp(32px,4.4vw,62px)}
+.bryr ul{margin-top:26px;list-style:none;font-size:clamp(21px,2vw,27px);line-height:1.35;font-weight:500}
+.bryr li{padding:11px 0}
+.bryr .nei li{text-decoration:line-through;text-decoration-thickness:3px}
+
+.print p.stor{margin-top:22px;font-size:clamp(21px,2vw,27px);max-width:27em}
+.kommer{display:inline-block;vertical-align:middle;margin-left:.35em;padding:.28em .6em .32em;border-radius:.4em;background:var(--rosa);color:var(--svart);font:800 clamp(17px,1.7vw,23px)/1 var(--navn);letter-spacing:0;transform:rotate(-4deg)}
+.ideer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,60px);margin-top:clamp(20px,3vw,40px);list-style:none}
+.ideer canvas{display:block;width:100%;max-width:300px;aspect-ratio:1;margin:0 auto}
+.ideer .kommer{font-size:15px;background:#33363F;color:var(--bein);margin-left:10px;transform:none}
+.ideer p{margin-top:6px;color:var(--dus)}
+
+.meg p{margin-top:26px;font-size:clamp(21px,2.1vw,29px);line-height:1.45;max-width:27em}
+.kontakt{background:var(--gronn);color:var(--svart)}
+.kontakt :focus-visible{outline-color:var(--svart)}
+.kontakt p{margin-top:16px;font-size:clamp(21px,2vw,27px)}
+.tlf{display:inline-block;margin-top:clamp(14px,2vw,30px);font:900 clamp(46px,12.6vw,210px)/1 var(--navn);letter-spacing:-.05em;text-decoration:none;white-space:nowrap}
+.tlf:hover{text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.12em}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 32px;padding:30px var(--kant) 36px;color:var(--dus);font-size:17px}
+footer a{color:var(--kobber);text-underline-offset:5px}
+
+@media (max-width:900px){
+  .meny-rad{gap:12px;padding-block:12px}.meny-rad .knapp{margin-left:auto}
+  .js .meny{display:block}
+  .js .lenker{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;padding:4px var(--kant) 18px;background:var(--svart)}
+  .js .lenker.apen{display:flex}.lenker a{padding:13px 0;font-size:21px}
+  html:not(.js) .meny-rad{flex-wrap:wrap}html:not(.js) .lenker{order:5;margin:0;flex-wrap:wrap;gap:0 20px}
+  .sider{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:700px){.bryr .to-sp,.ideer,.eks{grid-template-columns:minmax(0,1fr)}.ideer canvas{max-width:230px}.ideer li{text-align:center}.apning{min-height:560px}#skilt{margin-left:-12px}}
+@media (max-width:380px){.meny-rad .knapp{font-size:16px;padding:0 12px}.valg .knapp{padding:0 18px}}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <defs>
-    <symbol id="jx-mark" viewBox="337.4 0 376.4 389.2"><path fill="currentColor" fill-rule="evenodd" d="M 495.21,0.07 369.41,85.31 337.49,107.70 337.49,170.66 339.07,172.01 391.91,142.92 392.54,142.12 392.97,131.36 436.66,103.34 442.52,99.85 443.41,100.74 443.02,286.92 439.48,285.34 392.91,254.83 392.54,238.76 347.66,214.53 340.91,211.14 338.14,210.92 337.43,211.78 337.50,281.84 415.91,335.95 472.29,373.96 496.28,389.18 497.66,388.81 498.37,386.84 498.41,0.98 497.41,0.00Z M 553.80,0.14 552.81,1.09 552.83,385.80 553.15,387.98 555.61,388.97 629.72,339.72 713.72,281.39 713.72,211.67 712.48,210.67 707.22,212.47 658.31,238.79 657.34,255.16 616.97,281.91 607.32,287.76 606.59,287.16 606.72,100.24 607.28,99.68 618.47,106.54 657.59,131.71 657.60,141.84 658.22,143.04 697.72,165.14 712.22,172.25 713.72,170.69 713.72,107.47 641.08,57.22 556.11,0.24Z" /></symbol>
-    <symbol id="jx-r" viewBox="552.8 0 161 389.2"><path pathLength="1" d="M 553.80,0.14 552.81,1.09 552.83,385.80 553.15,387.98 555.61,388.97 629.72,339.72 713.72,281.39 713.72,211.67 712.48,210.67 707.22,212.47 658.31,238.79 657.34,255.16 616.97,281.91 607.32,287.76 606.59,287.16 606.72,100.24 607.28,99.68 618.47,106.54 657.59,131.71 657.60,141.84 658.22,143.04 697.72,165.14 712.22,172.25 713.72,170.69 713.72,107.47 641.08,57.22 556.11,0.24Z" /></symbol>
-  </defs>
-</svg>
-
-<a class="sr-only" href="#om">Hopp til innholdet</a>
-
-<div class="bar">
-  <nav class="wrap bar-inner" aria-label="Hovedmeny">
-    <a class="brand" href="/" aria-label="Støff, forsiden">
-      <svg class="m" aria-hidden="true"><use href="#jx-mark" /></svg>
-      <span class="brand-navn"><span class="ordmerke">Støff</span></span>
-    </a>
-    <ul class="bar-links" id="meny">
-      <li><a href="#nettsider">Nettsider</a></li>
-      <li><a href="#it">IT</a></li>
-      <li><a href="#kontakt">Kontakt</a></li>
-    </ul>
-    <a class="btn bar-call" href="tel:+4792966000">Ring 929 66 000</a>
-    <button class="bar-meny" type="button" aria-label="Meny" aria-expanded="false" aria-controls="meny"><span></span><span></span><span></span></button>
-  </nav>
-</div>
-
-<header class="s-hero" id="top">
-  <span class="s-tegn tegning" aria-hidden="true">
-    <span class="s-glass"></span>
-    <svg class="kant" viewBox="552.8 0 161 389.2" preserveAspectRatio="none" focusable="false">
-      <defs><linearGradient id="lys-studio" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="currentColor" stop-opacity=".45" /><stop offset=".3" stop-color="currentColor" stop-opacity=".55" /><stop offset=".62" stop-color="currentColor" stop-opacity=".8" /><stop offset="1" stop-color="currentColor" stop-opacity="1" /></linearGradient></defs>
-      <path class="hel" d="M 553.80,0.14 552.81,1.09 552.83,385.80 553.15,387.98 555.61,388.97 629.72,339.72 713.72,281.39 713.72,211.67 712.48,210.67 707.22,212.47 658.31,238.79 657.34,255.16 616.97,281.91 607.32,287.76 606.59,287.16 606.72,100.24 607.28,99.68 618.47,106.54 657.59,131.71 657.60,141.84 658.22,143.04 697.72,165.14 712.22,172.25 713.72,170.69 713.72,107.47 641.08,57.22 556.11,0.24Z" />
-      <path class="lys" stroke="url(#lys-studio)" d="M 553.80,0.14 552.81,1.09 552.83,385.80 553.15,387.98 555.61,388.97 629.72,339.72 713.72,281.39 713.72,211.67 712.48,210.67 707.22,212.47 658.31,238.79 657.34,255.16 616.97,281.91 607.32,287.76 606.59,287.16 606.72,100.24 607.28,99.68 618.47,106.54 657.59,131.71 657.60,141.84 658.22,143.04 697.72,165.14 712.22,172.25 713.72,170.69 713.72,107.47 641.08,57.22 556.11,0.24Z" />
-    </svg>
-  </span>
-  <div class="wrap s-hero-inner">
-    <p class="hero-eyebrow rise">Støff · Alversund</p>
-    <h1 class="rise rise-2">Ryddig på nett.<br /><span>Orden i resten.</span></h1>
-    <p class="s-ingress rise rise-3">Nettsider og IT for småbedrifter. Jeg lager det enkelt, forklarer hva jeg gjør, og du sitter igjen med noe du forstår selv.</p>
-    <div class="s-cta rise rise-4">
-      <a class="btn btn-rust" href="#kontakt">Ta kontakt</a>
-      <a class="btn" href="#tjenester">Hva jeg gjør</a>
-    </div>
-  </div>
+<a class="hopp" href="#nettsider">Hopp til innholdet</a>
+<header class="meny-rad">
+  <a class="merke" href="#topp"><svg class="logo" viewBox="337.4 0 376.4 389.2" aria-hidden="true"><path class="v" d="M 495.21,0.07 369.41,85.31 337.49,107.70 337.49,170.66 339.07,172.01 391.91,142.92 392.54,142.12 392.97,131.36 436.66,103.34 442.52,99.85 443.41,100.74 443.02,286.92 439.48,285.34 392.91,254.83 392.54,238.76 347.66,214.53 340.91,211.14 338.14,210.92 337.43,211.78 337.50,281.84 415.91,335.95 472.29,373.96 496.28,389.18 497.66,388.81 498.37,386.84 498.41,0.98 497.41,0.00Z"/><path class="h" d="M 553.80,0.14 552.81,1.09 552.83,385.80 553.15,387.98 555.61,388.97 629.72,339.72 713.72,281.39 713.72,211.67 712.48,210.67 707.22,212.47 658.31,238.79 657.34,255.16 616.97,281.91 607.32,287.76 606.59,287.16 606.72,100.24 607.28,99.68 618.47,106.54 657.59,131.71 657.60,141.84 658.22,143.04 697.72,165.14 712.22,172.25 713.72,170.69 713.72,107.47 641.08,57.22 556.11,0.24Z"/></svg>Støff</a>
+  <ul class="lenker" id="lenker">
+    <li><a href="#nettsider">Nettsider</a></li><li><a href="#print">3D-print</a></li><li><a href="#meg">Om meg</a></li><li><a href="#kontakt">Kontakt</a></li>
+  </ul>
+  <a class="knapp" href="tel:+4792966000">Ring 929 66 000</a>
+  <button class="meny" type="button" aria-label="Meny" aria-expanded="false" aria-controls="lenker"><svg width="22" height="16" aria-hidden="true"><path d="M2 2h18M2 8h18M2 14h18"/></svg></button>
 </header>
-<div class="remse">
-  <div class="wrap remse-inner">
-    <span>Nettsider · IT</span>
-    <span>Alversund · Bergen · Nordhordland</span>
-  </div>
-</div>
 
 <main>
-  <!-- OM STUDIO -->
-  <section class="sec g-bein" id="om">
-    <div class="ringer h-topp" aria-hidden="true"></div>
-    <div class="wrap s-om">
-      <div class="s-om-tekst rv">
-        <p class="eyebrow">Om Støff</p>
-        <h2>Små bedrifter trenger ikke store byråer.</h2>
-        <p class="lead">Støff er meg, Krister, med tastatur i stedet for motorsag. Jeg hjelper småbedrifter med nettsider og IT, så du kan bruke tiden på det du faktisk driver med.</p>
-        <p>Bakgrunnen min ligger midt i det småbedrifter ofte står fast i. Som produksjonselektroniker med fagbrev har jeg lært teknikken helt ned på komponentnivå. Bachelorgraden i Shipping Management fra NTNU og tiden i Nordea ga meg innsikt i økonomi, avtaler og drift. Det er den kombinasjonen jeg bruker når jeg lager nettsider og hjelper deg med IT.</p>
-      </div>
-      <dl class="fakta rv">
-        <div><dt>Én</dt><dd>person å forholde seg til, fra første prat til ferdig jobb.</dd></div>
-        <div><dt>Ditt</dt><dd>Domene, e-post og nettside står i ditt navn. Du eier det du betaler for.</dd></div>
-        <div><dt>Klart</dt><dd>Jeg forklarer på vanlig norsk. Ingen faguttrykk du må slå opp etterpå.</dd></div>
-      </dl>
+  <div class="apning" id="topp">
+    <canvas id="haug" aria-hidden="true"></canvas>
+    <div class="ord">
+      <h1>Støff</h1>
+      <p class="stor">Støff er støff. Men det er bra støff.<br>Vi lager nettsider for småbedrifter.</p>
+      <div class="valg"><a class="knapp" href="#kontakt">Ta kontakt</a><button class="knapp to" id="mer" type="button">Mer støff</button><p id="skilt" aria-live="polite">Du kan kaste på tingene.</p></div>
     </div>
-  </section>
+  </div>
 
-  <!-- TJENESTER: hver rad kan bli en egen underside senere, for eksempel /studio/nettsider/ -->
-  <section class="sec g-fjell" id="tjenester" aria-labelledby="tj-tittel">
-    <div class="wrap">
-      <div class="sec-head rv">
-        <p class="eyebrow">Hva jeg gjør</p>
-        <h2 id="tj-tittel">To ting, gjort ordentlig.</h2>
+  <section id="nettsider">
+    <div class="sider">
+      <div>
+        <h2>Nettsider. De virker.</h2>
       </div>
-
-      <ol class="rader">
-        <li class="rad rv" id="nettsider">
-          <div class="rad-hode">
-            <span class="rad-nr">01</span>
-            <h3>Nettsider</h3>
-            <svg class="rad-ikon" viewBox="0 0 56 56" aria-hidden="true"><rect x="5" y="9" width="46" height="36" rx="4" /><path d="M5 18 H51" /><path d="M12 27 H32 M12 33 H26 M38 27 H44 V37 H38 Z" /></svg>
-          </div>
-          <div class="rad-tekst">
-            <p>Enkle, ryddige nettsider for småbedrifter. De laster raskt, fungerer godt på mobil og er laget for at kundene dine skal finne det de leter etter. Jeg tar meg av design, oppsett, domene og publisering, og skriver teksten sammen med deg.</p>
-            <ul class="punkter">
-              <li>Design og oppsett</li>
-              <li>Tilpasset mobil</li>
-              <li>Tekst og bilder sammen med deg</li>
-              <li>Domene og publisering</li>
-              <li>Synlig på Google</li>
-              <li>Endringer når du trenger dem</li>
-            </ul>
-            <div class="arbeid">
-              <p class="arbeid-tittel">Noen jeg har laget</p>
-              <ul class="arbeid-liste">
-                <li><a class="arbeid-kort" href="/skog/"><img src="/img/arbeid-dyrkolbotn-trefelling.jpg" width="960" height="600" loading="lazy" decoding="async" alt="Forsiden til Dyrkolbotn Trefelling: «Du peker. Jeg feller.» over et bilde av skog og fjell" /><b>Dyrkolbotn Trefelling</b><span>Trefelling og skogservice</span><span class="domene">dyrkolbotntrefelling.no</span></a></li>
-                <li><a class="arbeid-kort" href="https://dyrkolbotnvvs.no" target="_blank" rel="noopener"><img src="/img/arbeid-dyrkolbotn-vvs.jpg" width="960" height="600" loading="lazy" decoding="async" alt="Forsiden til Dyrkolbotn VVS: «Rørarbeid du kan stole på.» ved siden av et bilde av et gammelt rørsystem" /><b>Dyrkolbotn VVS</b><span>Rørlegger i Bergen og omegn</span><span class="domene">dyrkolbotnvvs.no</span></a></li>
-                <li><a class="arbeid-kort" href="https://osteroykroa.no" target="_blank" rel="noopener"><img src="/img/arbeid-osteroykroa.jpg" width="960" height="600" loading="lazy" decoding="async" alt="Forsiden til Osterøykroa: «Der godtfolk treffest!» over et bilde av kroa med blomster på verandaen" /><b>Osterøykroa</b><span>Kro og spisested</span><span class="domene">osteroykroa.no</span></a></li>
-              </ul>
-            </div>
-          </div>
-        </li>
-
-        <li class="rad rv" id="it">
-          <div class="rad-hode">
-            <span class="rad-nr">02</span>
-            <h3>IT</h3>
-            <svg class="rad-ikon" viewBox="0 0 56 56" aria-hidden="true"><rect x="8" y="10" width="40" height="26" rx="3" /><path d="M20 46 H36 M28 36 V46" /><path d="M8 30 H48" /></svg>
-          </div>
-          <div class="rad-tekst">
-            <p>Hjelp med det som bare skal virke. E-post på eget domene, domener som peker riktig, og digitale verktøy som passer bedriften i stedet for å komplisere den. Jeg setter det opp, rydder i det som har vokst seg rotete, og viser deg hvordan det henger sammen.</p>
-            <ul class="punkter">
-              <li>E-post på eget domene</li>
-              <li>Domener og DNS</li>
-              <li>Oppsett av PC og telefon</li>
-              <li>Valg av digitale verktøy</li>
-              <li>Deling av filer og kalender</li>
-              <li>Opprydding i kontoer og passord</li>
-            </ul>
-          </div>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- OM AI: åpent om at sidene lages med hjelp av AI, og hvorfor det likevel lønner seg å sette jobben bort -->
-  <section class="sec g-bein" id="ai" aria-labelledby="ai-tittel">
-    <div class="wrap s-ai">
-      <div class="s-ai-tekst rv">
-        <p class="eyebrow">Om AI</p>
-        <h2 id="ai-tittel">Ja, jeg bruker AI. Men noen må holde i tøylene.</h2>
-        <p class="lead">Da jeg startet med trefelling, trengte jeg en nettside. Jeg tenkte det skulle være lekende lett. I dag kan jo AI lage en nettside for deg. Det viste seg å være litt mer komplisert enn som så.</p>
-        <p>Jeg vil være åpen om det: sidene under «Noen jeg har laget» er laget med hjelp av AI, også denne. AI skriver kode raskt og er et godt verktøy. Men den vet ingenting om bedriften din, kundene dine eller hva som faktisk stemmer. Den gjetter, og den gjetter selvsikkert. Uten noen som styrer, får du en side som ser ut som alle andre, med tekst som høres riktig ut, men ikke er det.</p>
-        <p>Resultatet blir aldri bedre enn den som stiller spørsmålene, ser over svarene og sier nei når noe er feil.</p>
-        <p class="s-ai-poeng">Det viktigste er likevel tiden. Timene du bruker på å prøve deg frem med AI, kunne du brukt på jobben som gir deg inntekt. Hos meg kjøper du et ferdig produkt som du vet fungerer.</p>
-      </div>
-      <div class="s-ai-lister rv">
-        <h3>Dette må fortsatt et menneske gjøre</h3>
-        <ul class="punkter s-ai-liste">
-          <li>Finne ut hva siden skal oppnå, og hvem den er for</li>
-          <li>Skrive teksten, så den er sann og høres ut som deg</li>
-          <li>Sjekke fakta: org.nr., adresse, telefon, priser og påstander</li>
-          <li>Velge og tilpasse bilder, og passe på at du har lov til å bruke dem</li>
-          <li>Teste på mobil, nettbrett og PC, og rette det som ikke virker</li>
-          <li>Universell utforming, så alle kan bruke siden</li>
-          <li>Domene, e-post, oppsett og publisering</li>
-          <li>Personvern og informasjonskapsler</li>
-          <li>Gjøre siden synlig på Google</li>
-          <li>Holde siden oppdatert når noe endrer seg</li>
-        </ul>
-        <h3>Avgjørelser AI ikke kan ta for deg</h3>
-        <ul class="punkter s-ai-liste">
-          <li>Hvordan bedriften skal oppleves</li>
-          <li>Farger, skrift og uttrykk som passer deg</li>
-          <li>Hva som skal stå først, og hva som kan kuttes</li>
-          <li>Hva som er godt nok, og hva som må gjøres om</li>
+      <div>
+        <ul class="punkter">
+          <li><b>Laget for bedriften din</b><span>Ikke for naboen sin.</span></li>
+          <li><b>Fungerer på mobil</b><span>Det er jo der folk er.</span></li>
+          <li><b>Lett å finne fram i</b><span>Telefonnummeret ditt skal ikke være en skattejakt.</span></li>
         </ul>
       </div>
     </div>
+    <h3 class="laget">Disse har vi laget</h3>
+    <ul class="eks">
+      <li><a href="/skog/"><img src="/img/arbeid-dyrkolbotn-trefelling.jpg" width="960" height="600" loading="lazy" decoding="async" alt=""><b>Dyrkolbotn Trefelling</b><span>Trefelling og skogservice</span></a></li>
+      <li><a href="https://dyrkolbotnvvs.no" target="_blank" rel="noopener"><img src="/img/arbeid-dyrkolbotn-vvs.jpg" width="960" height="600" loading="lazy" decoding="async" alt=""><b>Dyrkolbotn VVS</b><span>Rørlegger i Bergen og omegn</span></a></li>
+      <li><a href="https://osteroykroa.no" target="_blank" rel="noopener"><img src="/img/arbeid-osteroykroa.jpg" width="960" height="600" loading="lazy" decoding="async" alt=""><b>Osterøykroa</b><span>Kro og spisested</span></a></li>
+    </ul>
   </section>
 
-  <!-- SLIK JOBBER JEG -->
-  <section class="sec g-skog" id="slik">
-    <div class="ringer v-bunn" aria-hidden="true"></div>
-    <div class="wrap">
-      <div class="sec-head rv">
-        <p class="eyebrow">Slik jobber jeg</p>
-        <h2>Ingen overraskelser underveis.</h2>
-      </div>
-      <ol class="steps rv">
-        <li class="step"><span class="step-n">Først</span><h3>Vi prater</h3><p>Du forteller hva du trenger, og jeg spør til jeg forstår. Det er uforpliktende.</p></li>
-        <li class="step"><span class="step-n">Så</span><h3>Et forslag</h3><p>Du får et konkret forslag med hva jeg gjør og hva det koster, før noe settes i gang.</p></li>
-        <li class="step"><span class="step-n">Til slutt</span><h3>Ferdig og forklart</h3><p>Jeg gjør jobben, viser deg hvordan det virker, og er tilgjengelig om noe dukker opp senere.</p></li>
-      </ol>
+  <section class="bryr">
+    <div class="to-sp">
+      <div class="nei"><h2>Dette bryr vi oss ikke om</h2><ul><li>Slips</li><li>Synergier</li><li>Ordet «løsninger»</li><li>Møter om møter</li></ul></div>
+      <div><h2>Dette bryr vi oss om</h2><ul><li>At knappene virker</li><li>At teksten er rett skrevet</li><li>At det ser bra ut på mobilen din</li><li>At det blir skikkelig gjort</li></ul></div>
     </div>
   </section>
 
-  <!-- KONTAKT -->
-  <section class="sec g-fjell" id="kontakt">
-    <div class="wrap s-kontakt">
-      <div class="sec-head rv">
-        <p class="eyebrow">Kontakt</p>
-        <h2>Har du noe som burde vært enklere?</h2>
-        <p class="lead">Ring eller send en e-post. Fortell kort hva det gjelder, så tar jeg det derfra.</p>
-      </div>
-      <div class="contact-lines rv">
-        <a class="contact-big" href="tel:+4792966000">
-          <span class="contact-label">Ring</span><span class="contact-val">929 66 000</span><span class="contact-arrow" aria-hidden="true">→</span>
-        </a>
-        <a class="contact-big" href="mailto:kris@jotax.no?subject=St%C3%B8ff">
-          <span class="contact-label">E-post</span><span class="contact-val">kris@jotax.no</span><span class="contact-arrow" aria-hidden="true">→</span>
-        </a>
-      </div>
-    </div>
+  <section class="print" id="print">
+    <h2>3D-print <span class="kommer">Kommer</span></h2>
+    <p class="stor">Skriveren er i hus. Vi leser bruksanvisningen. Så kommer produktene.</p>
+    <ul class="ideer">
+      <li><canvas data-ting="stativ" data-farge="#3E9BF2" role="img" aria-label="Tegning av et displaystativ med trinn"></canvas><h3>Displaystativ til kiosk <span class="kommer">Idé</span></h3><p>Det står der. Med ting i.</p></li>
+      <li><canvas data-ting="sapeholder" data-farge="#35CE7C" role="img" aria-label="Tegning av en såpeholder"></canvas><h3>Såpeholder til vegg <span class="kommer">Idé</span></h3><p>Såpe følger ikke med.</p></li>
+      <li><canvas data-ting="dorstopper" data-farge="#FF6A2B" role="img" aria-label="Tegning av en dørstopper"></canvas><h3>Dørstopper <span class="kommer">Idé</span></h3><p>Den stopper dører.</p></li>
+    </ul>
+  </section>
+
+  <section class="meg" id="meg">
+    <h2>Vi er bare meg.</h2>
+    <p>Jeg heter Krister og holder til i Alversund. Jeg driver Dyrkolbotn Trefelling og Støff. Tar du kontakt, er det meg du snakker med.</p>
+  </section>
+
+  <section class="kontakt" id="kontakt">
+    <h2>Ring, da.</h2>
+    <a class="tlf" href="tel:+4792966000" aria-label="Ring 929 66 000">929 66 000</a>
   </section>
 </main>
 
-<footer class="foot">
-  <div class="wrap">
-    <div class="foot-rule">
-      <span class="foot-line"></span>
-      <a class="foot-txt" href="/skog/">Dyrkolbotn Trefelling</a>
-      <svg class="foot-mark" aria-hidden="true"><use href="#jx-mark" /></svg>
-      <a class="foot-txt" href="/studio/">Støff</a>
-      <span class="foot-line"></span>
-    </div>
-    <div class="foot-meta">
-      <span>© <span id="aar">2026</span> Dyrkolbotn Trefelling og Støff</span>
-      <span>Dyrkolbotn AS · Org.nr. 937 273 851 · Erstadvegen 36, 5911 Alversund · <a href="mailto:kris@jotax.no">kris@jotax.no</a> · <a href="tel:+4792966000">929 66 000</a></span>
-    </div>
-  </div>
-</footer>
+<footer><span>Støff er en del av Dyrkolbotn AS</span><span>Org.nr. 937 273 851</span><a href="/skog/">Dyrkolbotn Trefelling</a></footer>
 
-<script src="/site.js?v=20261107q"></script>
+<script>
+  const knapp = document.querySelector('.meny'), lenker = document.getElementById('lenker');
+  const sett = (apen) => { lenker.classList.toggle('apen', apen); knapp.setAttribute('aria-expanded', apen); };
+  knapp.addEventListener('click', () => sett(!lenker.classList.contains('apen')));
+  lenker.addEventListener('click', (e) => { if (e.target.closest('a')) sett(false); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && lenker.classList.contains('apen')) { sett(false); knapp.focus(); } });
+</script>
+<script>
+const LOGO_L='M 495.21,0.07 369.41,85.31 337.49,107.70 337.49,170.66 339.07,172.01 391.91,142.92 392.54,142.12 392.97,131.36 436.66,103.34 442.52,99.85 443.41,100.74 443.02,286.92 439.48,285.34 392.91,254.83 392.54,238.76 347.66,214.53 340.91,211.14 338.14,210.92 337.43,211.78 337.50,281.84 415.91,335.95 472.29,373.96 496.28,389.18 497.66,388.81 498.37,386.84 498.41,0.98 497.41,0.00Z', LOGO_R='M 553.80,0.14 552.81,1.09 552.83,385.80 553.15,387.98 555.61,388.97 629.72,339.72 713.72,281.39 713.72,211.67 712.48,210.67 707.22,212.47 658.31,238.79 657.34,255.16 616.97,281.91 607.32,287.76 606.59,287.16 606.72,100.24 607.28,99.68 618.47,106.54 657.59,131.71 657.60,141.84 658.22,143.04 697.72,165.14 712.22,172.25 713.72,170.69 713.72,107.47 641.08,57.22 556.11,0.24Z';
+(() => {
+const lerret = document.getElementById('haug'), topp = document.getElementById('topp'), skilt = document.getElementById('skilt');
+const g0 = lerret.getContext('2d'), rolig = matchMedia('(prefers-reduced-motion: reduce)');
+const GUL='#FFC629', ORANSJE='#FF6A2B', ROSA='#FF6FA8', GRONN='#35CE7C', BLA='#3E9BF2', LILLA='#9A7BFF', BEIN='#E4DDCD', ISBLA='#96B5C7', SVART='#16171C';
+
+/* ---------- tegning: alt er flat plast med tynne laglinjer, som noe som er printet ---------- */
+const boks=(x,y,b,h,r=0)=>{const p=new Path2D();p.roundRect(x,y,b,h,r);return p};
+const rund=(x,y,r,r2=r)=>{const p=new Path2D();p.ellipse(x,y,r,r2,0,0,7);return p};
+const form=(...q)=>{const p=new Path2D();q.forEach(([x,y],i)=>i?p.lineTo(x,y):p.moveTo(x,y));p.closePath();return p};
+const plast=(g,p,farge)=>{ g.fillStyle=farge;g.strokeStyle=farge;g.lineWidth=3;g.lineJoin='round';g.fill(p,'evenodd');g.stroke(p);
+  g.save();g.clip(p,'evenodd');const s=g.createLinearGradient(-50,-60,40,70);s.addColorStop(0,'rgba(255,255,255,.26)');s.addColorStop(.45,'rgba(255,255,255,0)');s.addColorStop(1,'rgba(0,0,0,.24)');
+  g.fillStyle=s;g.fillRect(-140,-140,280,280);g.beginPath();for(let y=-120;y<120;y+=3.4){g.moveTo(-140,y);g.lineTo(140,y)}g.strokeStyle='rgba(0,0,0,.13)';g.lineWidth=.9;g.stroke();g.restore() };
+const hull=(n,r,r2=r,x=0,y=0)=>Array.from({length:n},(_,i)=>{const v=(i+.5)/n*Math.PI*2;return[x+Math.cos(v)*r,y+Math.sin(v)*r2]});
+const rek=(x,y,b,h)=>[[x,y],[x+b,y],[x+b,y+h],[x,y+h]];
+
+const TING = {
+  dorstopper:{farger:[ORANSJE,GRONN,ROSA],tekst:'Dørstopper. Den stopper dører.',deler:[[[-72,30],[-72,-30],[72,18],[72,30]]],
+    tegn(g,f){plast(g,form([-72,30],[-72,-30],[72,18],[72,30]),f);g.strokeStyle='rgba(0,0,0,.35)';g.lineWidth=5;g.lineCap='round';g.beginPath();for(let x=-52;x<50;x+=15){const y=-30+(x+72)/3;g.moveTo(x,y+7);g.lineTo(x+7,y+9.3)}g.stroke()}},
+  and:{farger:[GUL,GUL,ROSA],tekst:'Badeand. Flyter. Vet ikke hvorfor.',deler:[[[-52,2],[-34,-8],[30,-8],[46,6],[40,28],[22,38],[-26,38],[-44,26]],hull(8,25,25,24,-28)],
+    tegn(g,f){const p=new Path2D('M-56,-8 C-44,4 -26,-6 -6,-8 L34,-8 C54,2 48,38 14,38 L-22,38 C-50,38 -58,16 -56,-8Z');plast(g,p,f);plast(g,rund(24,-28,24),f);
+      plast(g,new Path2D('M44,-32 C58,-34 64,-26 60,-22 C54,-17 46,-19 43,-20Z'),ORANSJE);g.fillStyle=SVART;g.fill(rund(32,-34,4.2));g.fillStyle='#fff';g.fill(rund(33.4,-35.4,1.4));
+      g.strokeStyle='rgba(0,0,0,.28)';g.lineWidth=4;g.lineCap='round';g.stroke(new Path2D('M-30,10 C-24,26 -2,26 8,10'))}},
+  skrue:{farger:[BLA,LILLA,BEIN],tekst:'Skrue. Det er alltid én til overs.',deler:[[[-62,-24],[-42,-15],[-42,15],[-62,24]],[[-42,-13],[46,-13],[70,0],[46,13],[-42,13]]],
+    tegn(g,f){plast(g,form([-42,-12],[46,-12],[70,0],[46,12],[-42,12]),f);plast(g,form([-62,-25],[-54,-25],[-40,-13],[-40,13],[-54,25],[-62,25]),f);g.strokeStyle='rgba(0,0,0,.4)';g.lineWidth=4.5;g.lineCap='round';g.beginPath();for(let x=-28;x<50;x+=11){g.moveTo(x,-13);g.lineTo(x+7,13)}g.stroke()}},
+  tastatur:{farger:[BEIN,LILLA],tekst:'Tastatur. Det har bare det vi trenger.',deler:[rek(-86,-31,172,62)],
+    tegn(g,f){plast(g,boks(-86,-31,172,62,9),f);const t=(x,y,b,s,c)=>{g.fillStyle='rgba(0,0,0,.35)';g.fill(boks(x,y+3,b,20,4));g.fillStyle=c;g.fill(boks(x,y,b,20,4));if(s){g.fillStyle=SVART;g.font='800 14px Montserrat,Arial,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(s,x+b/2,y+11)}};
+      'STØFF'.split('').forEach((b,i)=>t(-75+i*31,-22,26,b,[GUL,ROSA,GRONN,BLA,ORANSJE][i]));t(-75,4,41,'',SVART);t(-29,4,70,'',SVART);t(46,4,29,'',ROSA)}},
+  kopp:{farger:[ROSA,BEIN,BLA],tekst:'Kaffekopp. Tom, som vanlig.',deler:[[[-38,-37],[30,-37],[26,37],[-34,37]],rek(28,-20,22,38)],
+    tegn(g,f){g.strokeStyle=f;g.lineWidth=11;g.stroke(new Path2D('M26,-19 C54,-24 54,20 24,17'));g.strokeStyle='rgba(0,0,0,.16)';g.lineWidth=3;g.stroke(new Path2D('M30,-13 C46,-14 46,12 28,12'));
+      plast(g,new Path2D('M-38,-30 L30,-30 L25,30 Q24,37 17,37 L-25,37 Q-32,37 -33,30Z'),f);plast(g,rund(-4,-31,34,7),f);g.fillStyle='rgba(0,0,0,.55)';g.fill(rund(-4,-31,28,4.4))}},
+  logo:{farger:[BEIN],tekst:'Logoen vår. Det er to halve.',deler:[[[-55,-29],[-9,-57],[9,-57],[55,-29],[55,25],[9,57],[-9,57],[-55,25]]],
+    tegn(g){const m=new DOMMatrix().scale(.292).translate(-525.6,-194.6);for(const[d,f]of[[LOGO_L,BEIN],[LOGO_R,ISBLA]]){const p=new Path2D();p.addPath(new Path2D(d),m);plast(g,p,f)}}},
+  sapeholder:{farger:[GRONN,LILLA,GUL],tekst:'Såpeholder. Såpen er på ferie.',deler:[[[-62,-12],[62,-12],[50,26],[-50,26]]],
+    tegn(g,f){plast(g,new Path2D('M-62,-14 L-50,-14 L-44,6 L44,6 L50,-14 L62,-14 L52,20 Q50,26 43,26 L-43,26 Q-50,26 -52,20Z'),f);g.fillStyle='rgba(0,0,0,.42)';for(let x=-34;x<=28;x+=12.4)g.fill(boks(x,12,6,8,3))}},
+  rull:{farger:[ROSA,GRONN,ORANSJE,BLA],tekst:'Filament. Spagetti som ikke har bestemt seg.',deler:[hull(12,51)],
+    tegn(g,f){const ring=(r1,r2)=>{const p=new Path2D();p.arc(0,0,r1,0,7);p.closePath();p.moveTo(r2,0);p.arc(0,0,r2,0,7);return p};plast(g,ring(49,12),'#33363F');g.lineWidth=2;for(let r=25;r<43;r+=2.7){g.strokeStyle=f;g.stroke(rund(0,0,r))}
+      g.strokeStyle='rgba(255,255,255,.35)';g.lineWidth=2;g.beginPath();g.arc(0,0,35,3.5,4.5);g.stroke();for(let i=0;i<3;i++){const v=i*2.094+.4;g.fillStyle='#33363F';g.save();g.rotate(v);g.fill(boks(10,-6,36,12,2));g.restore()}
+      g.fillStyle=SVART;g.fill(rund(0,0,11))}},
+  tannhjul:{farger:[LILLA,GUL,BLA],tekst:'Tannhjul. Ser viktig ut.',deler:[hull(12,43)],
+    tegn(g,f){const p=new Path2D(),n=10;for(let i=0;i<n;i++){const v=i/n*Math.PI*2;[[35,-.3],[45,-.17],[45,.17],[35,.3]].forEach(([r,d],j)=>p[i||j?'lineTo':'moveTo'](Math.cos(v+d)*r,Math.sin(v+d)*r))}p.closePath();p.moveTo(13,0);p.arc(0,0,13,0,7);plast(g,p,f);g.strokeStyle='rgba(0,0,0,.2)';g.lineWidth=3;g.stroke(rund(0,0,24))}},
+  mus:{farger:[BEIN,GUL],tekst:'Mus. Den biter ikke.',deler:[hull(10,29,44)],
+    tegn(g,f){plast(g,rund(0,0,28,43),f);g.strokeStyle='rgba(0,0,0,.38)';g.lineWidth=2.5;g.stroke(new Path2D('M0,-42 L0,-6 M-27,-7 Q0,0 27,-7'));g.fillStyle=ORANSJE;g.fill(boks(-4.5,-31,9,17,4.5))}},
+  spagetti:{farger:[GUL,ROSA,GRONN],tekst:'Mislykket print. Den kommer også.',deler:[hull(9,45,32)],
+    tegn(g,f){let q=7;const r=()=>(q=(q*16807)%2147483647)/2147483647;g.lineCap='round';for(let l=0;l<3;l++){const p=new Path2D();for(let i=0;i<13;i++){const s=()=>{const v=r()*6.28,d=Math.sqrt(r());return[Math.cos(v)*d*40,Math.sin(v)*d*27]};const[a,b]=s(),[c,d]=s(),[e,h]=s();if(!i)p.moveTo(a,b);p.bezierCurveTo(a*1.15,b*1.15,c*1.15,d*1.15,e,h)}
+      g.strokeStyle='rgba(0,0,0,.4)';g.lineWidth=6.6;g.stroke(p);g.strokeStyle=f;g.lineWidth=4.4;g.stroke(p)}}},
+  brunost:{farger:['#B9763F'],tekst:'Brunost. Ikke støff. Bare god.',deler:[rek(-48,-28,96,56)],
+    tegn(g){plast(g,boks(-48,-28,96,56,4),'#B9763F');g.fillStyle='#E5B27C';g.fill(form([-48,-28],[48,-28],[48,-20],[-6,-14],[-48,-19]));g.fillStyle='#D8232F';g.fill(boks(-49,2,98,22,2));g.fillStyle='#fff';g.font='800 13px Montserrat,Arial,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('BRUNOST',0,13.5)}},
+  stativ:{farger:[BLA,GRONN],tekst:'Displaystativ. Det står der.',deler:[rek(-58,18,116,24),rek(-58,-14,82,32),rek(-58,-44,44,30)],
+    tegn(g,f){plast(g,form([-58,-44],[-14,-44],[-14,-14],[24,-14],[24,16],[58,16],[58,42],[-58,42]),f);g.fillStyle='rgba(0,0,0,.28)';[[-20,-44,30],[18,-14,30],[52,16,26]].forEach(([x,y,h])=>g.fill(boks(x,y,6,h,1)))}},
+};
+
+/* ferdigtegnede bilder av hver ting, så lerretet bare skal flytte dem */
+const lager={};let malt=1;
+const bildeAv=(type,farge,skala)=>{const n=type+farge+skala.toFixed(3);if(lager[n])return lager[n];const c=document.createElement('canvas'),s=skala;c.width=c.height=Math.ceil(200*s);const g=c.getContext('2d');g.setTransform(s,0,0,s,100*s,100*s);TING[type].tegn(g,farge);return lager[n]=c};
+
+/* ---------- fysikk: stive figurer satt sammen av konvekse deler (skilleakser, klipping, gjentatte impulser) ---------- */
+const kr=(ax,ay,bx,by)=>ax*by-ay*bx;
+let B=0,H=0,S=1,ting=[],faste=[],minne=new Map(),grep=null,ro=0;
+const areal=d=>{let a=0,x=0,y=0;d.forEach((p,i)=>{const q=d[(i+1)%d.length],c=kr(p[0],p[1],q[0],q[1]);a+=c;x+=(p[0]+q[0])*c;y+=(p[1]+q[1])*c});return[a/2,x/(3*a),y/(3*a)]};
+const nyKropp=(deler,x,y,v,masse)=>{const k={x,y,v,vx:0,vy:0,w:0,id:nyKropp.n=(nyKropp.n||0)+1,ox:0,oy:0};let A=0,mx=0,my=0;for(const d of deler){const[a,p,q]=areal(d);A+=a;mx+=a*p;my+=a*q}
+  k.ox=mx/A;k.oy=my/A;k.deler=deler.map(d=>d.map(p=>[p[0]-k.ox,p[1]-k.oy]));if(masse){let I=0;for(const d of k.deler){const[a,p,q]=areal(d);let r=0;d.forEach(t=>r=Math.max(r,Math.hypot(t[0]-p,t[1]-q)));I+=a*(r*r*.42+p*p+q*q)}k.im=1/A;k.ii=1/I}else k.im=k.ii=0;verden(k);return k};
+function verden(k){const c=Math.cos(k.v),s=Math.sin(k.v);let a=1e9,b=1e9,d=-1e9,e=-1e9;k.p=k.deler.map(q=>q.map(([x,y])=>{const X=k.x+x*c-y*s,Y=k.y+x*s+y*c;if(X<a)a=X;if(X>d)d=X;if(Y<b)b=Y;if(Y>e)e=Y;return[X,Y]}));k.r=[a,b,d,e]}
+const skille=(P,Q)=>{let best=-1e9,bi=0;for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length],l=Math.hypot(b[0]-a[0],b[1]-a[1]),nx=(b[1]-a[1])/l,ny=(a[0]-b[0])/l;let m=1e9;for(const q of Q){const t=(q[0]-a[0])*nx+(q[1]-a[1])*ny;if(t<m)m=t}if(m>best){best=m;bi=i;if(m>0)return[m,i]}}return[best,bi]};
+const klipp=(s,nx,ny,o)=>{const u=[],a=s[0][0]*nx+s[0][1]*ny-o,b=s[1][0]*nx+s[1][1]*ny-o;if(a<=0)u.push(s[0]);if(b<=0)u.push(s[1]);if(a*b<0){const t=a/(a-b);u.push([s[0][0]+(s[1][0]-s[0][0])*t,s[0][1]+(s[1][1]-s[0][1])*t])}return u};
+function motes(P,Q){const[a,i]=skille(P,Q);if(a>0)return;const[b,j]=skille(Q,P);if(b>0)return;const snu=b>a+.4,F=snu?Q:P,G=snu?P:Q,f=snu?j:i,u=F[f],w=F[(f+1)%F.length],l=Math.hypot(w[0]-u[0],w[1]-u[1]),tx=(w[0]-u[0])/l,ty=(w[1]-u[1])/l,nx=ty,ny=-tx;
+  let m=1e9,mi=0;for(let k=0;k<G.length;k++){const p=G[k],q=G[(k+1)%G.length],h=Math.hypot(q[0]-p[0],q[1]-p[1]),d=((q[1]-p[1])*nx+(p[0]-q[0])*ny)/h;if(d<m){m=d;mi=k}}
+  let s=[G[mi],G[(mi+1)%G.length]];s=klipp(s,-tx,-ty,-(u[0]*tx+u[1]*ty));if(s.length<2)return;s=klipp(s,tx,ty,w[0]*tx+w[1]*ty);if(s.length<2)return;
+  return{nx:snu?-nx:nx,ny:snu?-ny:ny,k:s.map(p=>[p[0],p[1],(p[0]-u[0])*nx+(p[1]-u[1])*ny]).filter(p=>p[2]<=0)}}
+function steg(dt){
+  for(const k of ting){k.vy+=2100*dt;k.vx*=.9992;k.vy*=.9992;k.w*=.997}
+  const K=[],nytt=new Map(),alle=ting.concat(faste);
+  for(let i=0;i<ting.length;i++)for(let j=i+1;j<alle.length;j++){const a=ting[i],b=alle[j];if(a.r[0]>b.r[2]||b.r[0]>a.r[2]||a.r[1]>b.r[3]||b.r[1]>a.r[3])continue;
+    for(let p=0;p<a.p.length;p++)for(let q=0;q<b.p.length;q++){const m=motes(a.p[p],b.p[q]);if(!m||!m.k.length)continue;const n=a.id+','+b.id+','+p+','+q,g=minne.get(n),L=[];
+      for(const[x,y,d]of m.k){const c={a,b,nx:m.nx,ny:m.ny,ax:x-a.x,ay:y-a.y,bx:x-b.x,by:y-b.y,x,y,N:0,T:0};if(g)for(const o of g)if((o.x-x)**2+(o.y-y)**2<30){c.N=o.N;c.T=o.T;break}
+        const{nx,ny}=c,im=a.im+b.im;c.mn=1/(im+a.ii*kr(c.ax,c.ay,nx,ny)**2+b.ii*kr(c.bx,c.by,nx,ny)**2);c.mt=1/(im+a.ii*kr(c.ax,c.ay,-ny,nx)**2+b.ii*kr(c.bx,c.by,-ny,nx)**2);
+        const v=(b.vx-b.w*c.by-a.vx+a.w*c.ay)*nx+(b.vy+b.w*c.bx-a.vy-a.w*c.ax)*ny;c.mal=Math.min(260,Math.max(0,-d-.6)*.18/dt)+(v<-190?-v*.22:0);L.push(c);K.push(c)}nytt.set(n,L)}}
+  minne=nytt;const dytt=(c,x,y)=>{const{a,b}=c;a.vx-=x*a.im;a.vy-=y*a.im;a.w-=kr(c.ax,c.ay,x,y)*a.ii;b.vx+=x*b.im;b.vy+=y*b.im;b.w+=kr(c.bx,c.by,x,y)*b.ii};
+  for(const c of K)dytt(c,c.nx*c.N-c.ny*c.T,c.ny*c.N+c.nx*c.T);
+  for(let r=0;r<10;r++){
+    if(grep){const k=grep.k,c=Math.cos(k.v),s=Math.sin(k.v),x=grep.lx*c-grep.ly*s,y=grep.lx*s+grep.ly*c,m=k.im,i=k.ii;const mal=v=>Math.max(-2600,Math.min(2600,v*16));
+      const dx=mal(grep.x-k.x-x)-(k.vx-k.w*y),dy=mal(grep.y-k.y-y)-(k.vy+k.w*x),a=m+i*y*y,b=-i*x*y,d=m+i*x*x,D=a*d-b*b,X=(d*dx-b*dy)/D*.5,Y=(a*dy-b*dx)/D*.5;k.vx+=X*m;k.vy+=Y*m;k.w+=kr(x,y,X,Y)*i}
+    for(const c of K){const{a,b,nx,ny}=c;let vx=b.vx-b.w*c.by-a.vx+a.w*c.ay,vy=b.vy+b.w*c.bx-a.vy-a.w*c.ax;let T=c.T-(vy*nx-vx*ny)*c.mt;const g=.5*c.N;T=Math.max(-g,Math.min(g,T));let d=T-c.T;c.T=T;dytt(c,-ny*d,nx*d);
+      vx=b.vx-b.w*c.by-a.vx+a.w*c.ay;vy=b.vy+b.w*c.bx-a.vy-a.w*c.ax;const N=Math.max(0,c.N+(c.mal-(vx*nx+vy*ny))*c.mn);d=N-c.N;c.N=N;dytt(c,nx*d,ny*d)}}
+  let fart=0;for(const k of ting){k.x+=k.vx*dt;k.y+=k.vy*dt;k.v+=k.w*dt;if(!(Math.abs(k.x)<1e5&&k.y<H+400)){k.x=B/2;k.y=-150;k.vx=k.vy=k.w=0}verden(k);fart=Math.max(fart,Math.hypot(k.vx,k.vy)+Math.abs(k.w)*40)}
+  ro=fart<16&&!grep?ro+dt:0}
+
+/* ---------- haugen ---------- */
+const typer=Object.keys(TING);let sekk=[];const tilf=(a,b)=>a+Math.random()*(b-a);
+const trekk=()=>{if(!sekk.length)sekk=typer.map(t=>[Math.random(),t]).sort().map(t=>t[1]);return sekk.pop()};
+function slipp(x,y,type=trekk()){const T=TING[type],s=S*tilf(.94,1.1),k=nyKropp(T.deler.map(d=>d.map(p=>[p[0]*s,p[1]*s])),x,y,tilf(-1.2,1.2),1);k.type=type;k.s=s;k.farge=T.farger[Math.random()*T.farger.length|0];k.w=tilf(-3,3);k.vx=tilf(-60,60);ting.push(k);vekk();return k}
+function mal_(){B=topp.clientWidth;H=topp.clientHeight;S=Math.max(.7,Math.min(1.25,.42+B/1750));malt=Math.min(2,devicePixelRatio||1);lerret.width=B*malt;lerret.height=H*malt;
+  faste=[nyKropp([rek(-500,0,B+1000,400)],B/2,0,0,0),nyKropp([rek(-400,0,400,H+4000)],0,0,0,0),nyKropp([rek(0,0,400,H+4000)],0,0,0,0)];
+  const sett=(k,x,y)=>{k.x=x;k.y=y;verden(k)};sett(faste[0],B/2,H+200);sett(faste[1],-200,H/2-1000);sett(faste[2],B+200,H/2-1000);for(const k of ting)k.x=Math.min(B-20,Math.max(20,k.x))}
+function tegn(){g0.setTransform(malt,0,0,malt,0,0);g0.clearRect(0,0,B,H);for(const k of ting){const b=bildeAv(k.type,k.farge,Math.ceil(k.s*malt*10)/10),d=200*k.s;g0.save();g0.translate(k.x,k.y);g0.rotate(k.v);g0.translate(-k.ox,-k.oy);g0.drawImage(b,-d/2,-d/2,d,d);g0.restore()}}
+let gar=false,for_=0,synlig=true,rest=0;
+function vekk(){ro=0;if(!gar&&synlig){gar=true;for_=performance.now();requestAnimationFrame(ramme)}}
+function ramme(t){rest+=Math.min(.04,(t-for_)/1000);for_=t;while(rest>1/120){steg(1/120);rest-=1/120}tegn();if(ro<.8&&synlig)requestAnimationFrame(ramme);else gar=false}
+
+mal_();
+const antall=Math.round(Math.max(B<700?20:16,Math.min(31,B/46)));
+if(rolig.matches){for(let i=0;i<antall;i++)slipp(tilf(60,B-60),H-120-i*95*S);gar=true;for(let i=0;i<900&&ro<.5;i++)steg(1/120);gar=false;for(const k of ting)k.vx=k.vy=k.w=0;tegn()}
+else for(let i=0;i<antall;i++)slipp(tilf(60,B-60),-90-i*62);
+document.fonts&&document.fonts.ready.then(()=>{for(const n in lager)delete lager[n];tegn()});
+let br=B,bh=H;addEventListener('resize',()=>{if(topp.clientWidth===br&&topp.clientHeight===bh)return;br=topp.clientWidth;bh=topp.clientHeight;mal_();vekk()});
+new IntersectionObserver(e=>{synlig=e[0].isIntersecting;if(synlig)vekk()}).observe(lerret);
+
+/* ---------- dra, kast, og et lite skilt til hver ting ---------- */
+const sted=e=>{const r=lerret.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+const treff=(x,y)=>{for(let i=ting.length-1;i>=0;i--)for(const d of ting[i].p)if(d.every((a,j)=>{const b=d[(j+1)%d.length];return kr(b[0]-a[0],b[1]-a[1],x-a[0],y-a[1])>=-3*Math.hypot(b[0]-a[0],b[1]-a[1])}))return ting[i]};
+topp.addEventListener('touchstart',e=>{if(e.target===lerret&&treff(...sted(e.touches[0])))e.preventDefault()},{passive:false});
+lerret.addEventListener('pointerdown',e=>{const[x,y]=sted(e),k=treff(x,y);if(!k)return;const c=Math.cos(-k.v),s=Math.sin(-k.v),dx=x-k.x,dy=y-k.y;grep={k,x,y,lx:dx*c-dy*s,ly:dx*s+dy*c};lerret.setPointerCapture(e.pointerId);lerret.style.cursor='grabbing';skilt.textContent=TING[k.type].tekst;vekk()});
+lerret.addEventListener('pointermove',e=>{const[x,y]=sted(e);if(grep){grep.x=Math.max(0,Math.min(B,x));grep.y=Math.min(H,y);vekk()}else if(e.pointerType==='mouse')lerret.style.cursor=treff(x,y)?'grab':''});
+const los=()=>{grep=null;lerret.style.cursor='';vekk()};lerret.addEventListener('pointerup',los);lerret.addEventListener('pointercancel',los);lerret.addEventListener('lostpointercapture',los);
+const MEST=Math.round(antall*1.35);
+document.getElementById('mer').addEventListener('click',()=>{if(ting.length>=MEST){skilt.textContent='Nå er det nok støff.';for(const k of ting){k.vy-=tilf(350,800);k.w+=tilf(-5,5)}vekk();return}const k=slipp(tilf(B*.25,B*.85),-80);skilt.textContent=TING[k.type].tekst});
+
+/* tegningene i 3D-print-delen er de samme tingene */
+document.querySelectorAll('canvas[data-ting]').forEach(c=>{c.width=c.height=520;const g=c.getContext('2d');g.setTransform(3.4,0,0,3.4,260,260);TING[c.dataset.ting].tegn(g,c.dataset.farge)});
+})();
+
+</script>
 </body>
 </html>
