@@ -37,6 +37,7 @@ h3{font-size:22px;font-weight:800;letter-spacing:-.01em;line-height:1.2}
 .knapp:hover{background:#FFD55A}
 .knapp:active{transform:translateY(4px);box-shadow:0 1px 0 #B98A0A}
 .knapp.to{background:#33363F;color:var(--bein);box-shadow:0 5px 0 #08090B}.knapp.to:hover{background:#42464F}.knapp.to:active{box-shadow:0 1px 0 #08090B}
+.knapp.to.stopp,.knapp.to.stopp:hover,.knapp.to.stopp:active{background:#D8232F;color:#fff;box-shadow:none;transform:translateY(4px) rotate(-3deg);font-family:var(--navn);font-weight:900;cursor:not-allowed}
 .meny-rad .knapp{min-height:44px;padding:0 18px;font-size:17px;margin-bottom:4px}
 .meny{display:none;width:46px;height:46px;border:0;border-radius:12px;background:#33363F;color:var(--bein);cursor:pointer}
 .meny svg{display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
@@ -188,7 +189,7 @@ footer a{color:var(--kobber);text-underline-offset:5px}
   lenker.addEventListener('click', (e) => { if (e.target.closest('a')) sett(false); });
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && lenker.classList.contains('apen')) { sett(false); knapp.focus(); } });
 </script>
-<script src="/stoff-haug.js?v=3"></script>
+<script src="/stoff-haug.js?v=6"></script>
 <script src="/stoff-ting.js?v=2"></script>
 </body>
 </html>
