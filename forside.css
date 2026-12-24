@@ -71,7 +71,8 @@
   .f-navn{display:grid;row-gap:.2em;justify-items:start}
   .f-rad{display:flex;align-items:center;gap:.42em}
   .f-navn .ord{margin-right:-.16em}
-  .f-navn .tillegg{color:var(--rust-lys);justify-self:center}
+  /* sperret ut så TREFELLING er nøyaktig like bredt som DYRKOLBOTN */
+  .f-navn .tillegg{color:var(--rust-lys);justify-self:start;letter-spacing:.248em;margin-left:.09em;margin-right:-.248em}
   .s-merke{width:1.16em;height:1.2em}
   /* PC: beskrivelsen står under merket. Mobil: merket til venstre og beskrivelsen til høyre, trappet ned.
      På mobil flukter toppen av versalene i teksten med bunnen av merket, på PC er det litt luft imellom.
@@ -157,7 +158,7 @@
   .hjem .side-r{left:var(--r-x,75%);top:var(--r-y,70%)}
   .hjem .side .f-navn{grid-column:auto;justify-items:center}
   /* STUDIO starter der JOTAX starter, så merket stikker frem til venstre slik som hos Jotax (merket .5em + mellomrom .42em) */
-  .hjem .side .f-navn .tillegg{justify-self:start;margin-left:1.58em}
+  .hjem .side .f-navn .tillegg{justify-self:start;margin-left:1.67em}
   .hjem .side .f-navn .f-rad{justify-self:start}
   /* beskrivelsen står venstrejustert og starter der J-en i JOTAX (Skog) eller S-en i STUDIO starter. --inn måles i skriptet */
   .hjem .side .f-linje{grid-column:auto;position:absolute;top:100%;left:var(--inn,0px);text-align:left;width:min(13em,var(--maks,13em))}
@@ -178,6 +179,6 @@
   /* DYRKOLBOTN er langt: på PC settes størrelsen av skriptet så navnet holder seg på sin halvdel, på mobil står merket over navnet */
   .side-r .f-navn .ord{color:#A9CADB}
   .hjem:not(.inni) .side .f-rad{flex-direction:column;align-items:flex-start;gap:.5em}
-  .hjem:not(.inni) .side .f-navn .tillegg{margin-left:0}
+  .hjem:not(.inni) .side .f-navn .tillegg{margin-left:.09em}
   /* Støff skrives som på Støff-siden: tungt og tett, ikke sperrede versaler */
   .hjem .side-r .f-navn .ord{color:var(--bein);font-weight:900;font-size:1.45em;letter-spacing:-.045em;text-transform:none;margin-right:0}
