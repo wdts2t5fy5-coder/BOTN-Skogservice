@@ -24,6 +24,7 @@
     .foretter img{aspect-ratio:4/5}
     .under-bilder{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:22px;margin-top:clamp(26px,3.5vw,44px)}
     .om-tekst{display:grid;gap:20px}
+    .skjema{max-width:900px}
     .ring{text-align:center}
     .ring .lead{margin-inline:auto}
     .ring-nr{display:inline-block;margin:.16em 0 .2em;font-family:var(--display);font-variation-settings:'SOFT' 60,'WONK' 1;font-weight:500;font-size:clamp(58px,14vw,190px);line-height:1;letter-spacing:-.03em;white-space:nowrap;text-decoration:none;color:var(--accent);transition:color .2s ease}
@@ -134,7 +135,57 @@
     </div>
   </section>
 
-  <section class="sec g-fjell ring" id="kontakt">
+  <section class="sec g-skog" id="kontakt">
+    <div class="wrap skjema">
+        <form class="form rv" name="foresporsel">
+          <p class="sr-only" aria-hidden="true"><label>Ikke fyll ut dette feltet: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+
+          <div class="form-head">
+            <h2>Få en pris</h2>
+            <span class="hand">Uforpliktende, naturligvis.</span>
+          </div>
+
+          <div class="field-grid">
+            <div class="f"><label for="k-fornavn">Fornavn</label><input id="k-fornavn" name="Fornavn" autocomplete="given-name" required /></div>
+            <div class="f"><label for="k-etternavn">Etternavn</label><input id="k-etternavn" name="Etternavn" autocomplete="family-name" /></div>
+            <div class="f"><label for="k-telefon">Telefon</label><input id="k-telefon" name="Telefon" type="tel" inputmode="tel" autocomplete="tel" required /></div>
+            <div class="f"><label for="k-epost">E-post</label><input id="k-epost" name="email" type="email" autocomplete="email" /></div>
+            <div class="f"><label for="k-adresse">Adresse</label><input id="k-adresse" name="Gateadresse" autocomplete="street-address" /></div>
+            <div class="f"><label for="k-postnr">Postnummer</label><input id="k-postnr" name="Postkode" inputmode="numeric" maxlength="4" autocomplete="postal-code" /></div>
+            <div class="f f-full"><label for="k-sted">Sted</label><input id="k-sted" name="Sted" placeholder="Fylles inn automatisk" readonly /></div>
+            <div class="f f-full">
+              <label for="k-tjeneste">Hva gjelder det?</label>
+              <select id="k-tjeneste" name="Tjeneste">
+                <option>Trefelling</option>
+                <option>Klatring og seksjonsfelling</option>
+                <option>Krattrydding</option>
+                <option>Ungskogpleie</option>
+                <option>Kvisting og beskjæring</option>
+                <option>Bortkjøring</option>
+                <option>Hekk, spyling eller småjobber</option>
+                <option>Vet ikke, se på bildene</option>
+              </select>
+            </div>
+            <div class="f f-full">
+              <label for="k-beskrivelse">Kort om jobben</label>
+              <textarea id="k-beskrivelse" name="Beskrivelse" placeholder="Hvor mange trær, omtrent hvor høye, og hva står rundt?"></textarea>
+            </div>
+            <div class="f f-full">
+              <label>Bilder</label>
+              <p class="vedlegg-sum">Bildene legger du ved i e-posten som åpnes. To eller tre er nok.</p>
+            </div>
+          </div>
+
+          <div class="form-foot">
+            <button class="btn btn-rust" type="submit">Åpne e-post</button>
+            <p class="form-note">E-posten åpnes ferdig utfylt. Du trykker send selv.</p>
+          </div>
+          <p class="form-status" id="k-status" hidden></p>
+        </form>
+    </div>
+  </section>
+
+  <section class="sec g-fjell ring" id="ring">
     <div class="wrap rv">
       <h2>Har du et tre som skal ned?</h2>
       <a class="ring-nr" href="tel:+4792966000">929 66 000</a>
@@ -160,5 +211,97 @@
 </footer>
 
 <script src="/site.js?v=20261107q"></script>
+<script>
+  /* ---------- skjemaet apner en ferdig utfylt e-post ---------- */
+  (function () {
+    const form = document.querySelector('form[name="foresporsel"]');
+    const status = document.getElementById('k-status');
+    if (!form || !status) return;
+
+    const EPOST = 'kris@jotax.no';
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const d = new FormData(form);
+      const felt = (k) => (d.get(k) || '').toString().trim();
+      if (felt('bot-field')) return;              // utfylt av robot: lat som ingenting
+
+      const navn = [felt('Fornavn'), felt('Etternavn')].filter(Boolean).join(' ');
+      const adresse = [felt('Gateadresse'), [felt('Postkode'), felt('Sted')].filter(Boolean).join(' ')].filter(Boolean).join(', ');
+      const tjeneste = form.querySelector('select[name="Tjeneste"]').value;
+
+      const tekst = [
+        'Navn: ' + (navn || '–'),
+        'Telefon: ' + (felt('Telefon') || '–'),
+        'E-post: ' + (felt('email') || '–'),
+        'Adresse: ' + (adresse || '–'),
+        '',
+        'Hva det gjelder:',
+        tjeneste,
+        '',
+        'Om jobben:',
+        felt('Beskrivelse') || '–',
+        '',
+        '(Husk å legge ved bilder av tomten før du sender.)'
+      ].join('\r\n');
+
+      const emne = 'Forespørsel: ' + tjeneste + (navn ? ', ' + navn : '');
+      window.location.href = 'mailto:' + encodeURIComponent(EPOST) +
+        '?subject=' + encodeURIComponent(emne) + '&body=' + encodeURIComponent(tekst);
+
+      status.innerHTML = 'E-posten er klar i e-postprogrammet ditt. <strong>Legg ved bildene før du sender.</strong> ' +
+        'Åpnet det seg ingenting, bruker du kanskje e-post i nettleseren. Send da til ' +
+        '<a href="mailto:' + EPOST + '">' + EPOST + '</a>.';
+      status.hidden = false;
+    });
+  })();
+  /* ---------- poststed fylles inn fra postnummer ---------- */
+  (function () {
+    const postnr = document.getElementById('k-postnr');
+    const sted = document.getElementById('k-sted');
+    if (!postnr || !sted) return;
+
+    let registeret = null;
+
+    const les = (csv) => {
+      const kart = new Map();
+      csv.split(/\r?\n/).slice(1).forEach((linje) => {
+        if (!linje) return;
+        const [kode, poststed] = linje.split(',');
+        if (kode && poststed && !kart.has(kode)) kart.set(kode.trim(), poststed.trim());
+      });
+      return kart;
+    };
+
+    const hentRegister = () => {
+      if (!registeret) {
+        // forhandsvisningen far registeret lagt inn direkte; nettsiden henter fila
+        registeret = window.POSTNUMMER_CSV
+          ? Promise.resolve(les(window.POSTNUMMER_CSV))
+          : fetch('/postnummer.csv').then((r) => { if (!r.ok) throw new Error('ikke tilgjengelig'); return r.text(); }).then(les);
+      }
+      return registeret;
+    };
+
+    const manuelt = (melding) => { sted.readOnly = false; sted.placeholder = melding; sted.value = ''; };
+
+    let venter = null;
+    postnr.addEventListener('input', () => {
+      const kode = postnr.value.replace(/\D/g, '').slice(0, 4);
+      if (postnr.value !== kode) postnr.value = kode;
+      window.clearTimeout(venter);
+      if (kode.length < 4) { sted.value = ''; sted.readOnly = true; sted.placeholder = 'Fylles inn automatisk'; return; }
+      venter = window.setTimeout(() => {
+        hentRegister()
+          .then((kart) => {
+            const poststed = kart.get(kode);
+            if (poststed) { sted.value = poststed; sted.readOnly = true; sted.placeholder = 'Fylles inn automatisk'; }
+            else manuelt('Fant ikke poststed. Skriv inn selv');
+          })
+          .catch(() => manuelt('Kunne ikke hente poststed. Skriv inn selv'));
+      }, 150);
+    });
+  })();
+</script>
 </body>
 </html>
